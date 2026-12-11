@@ -1,0 +1,195 @@
+:root {
+  /* Base palette (dark default) */
+  --bg: #0a0a0b;
+  --surface: #141415;
+  --surface-raised: #1d1d1d;
+  --card: #1a1a1a;
+  --border: #252525;
+  --border-subtle: rgba(255, 255, 255, 0.04);
+  --accent: #ffb020;
+  --accent-hover: #e8a84a;
+  --accent-fg: #0a0a0b;
+  --accent-dim: rgba(255, 176, 32, 0.12);
+  /* Muted peach — backgrounds & small accents only, not large hero text */
+  --accent-soft: #c9a07a;
+  --accent-peach: #d4a574;
+  /* Legacy tokens — no longer drive page-level ambient orbs */
+  --accent-glow: transparent;
+  --accent-glow-soft: transparent;
+
+  /* Tactical noir dual-tone (Ghost palette) — atmosphere only, not primary CTAs */
+  --accent-cyan: #00d4ff;
+  --accent-cyan-deep: #0ea5e9;
+  --accent-crimson: #ff2d55;
+  --accent-crimson-deep: #e11d48;
+  --glow-cyan: rgba(0, 212, 255, 0.16);
+  --glow-crimson: rgba(255, 45, 85, 0.14);
+  --glow-cyan-soft: rgba(14, 165, 233, 0.1);
+  --glow-crimson-soft: rgba(225, 29, 72, 0.09);
+
+  /* Legacy gunmetal — auth accents only; logged-in light canvas uses --bg-grouped */
+  --canvas-gray: #282c31;
+  --bg-light-canvas: #2a2e34;
+  /* Apple cool gray canvas (light theme) — pre-parchment */
+  --bg-grouped: #f2f2f7;
+
+  /* Global Theory/TA bg fallback to resolve circular ref */
+  --ta-bg: #0a0c10;
+
+  /* Semantic tokens from Memory Bank style guide */
+  --color-bg-primary: var(--bg);
+  --color-bg-secondary: var(--surface);
+  --color-bg-elevated: var(--surface-raised);
+  --color-text-primary: var(--text);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--muted);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-default: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-destructive: var(--red);
+  --color-success: var(--green);
+  --color-warning: var(--orange);
+  /* Insight semantic tokens — wired to warm tint palette (--insight-*) */
+  --color-insight-bg: var(--insight-bg);
+  --color-insight-border: var(--insight-border);
+  --color-insight-text: var(--insight-text);
+  --color-insight-strong: var(--insight-strong);
+  --color-insight-code-bg: var(--insight-code-bg);
+
+  /* Text */
+  --text: #e8e8e9;
+  --text-secondary: #9a9a9c;
+  --text-strong: #ffffff;
+
+  /* Status colors (used by --color-success/warning/destructive) */
+  --green: #22c55e;
+  --orange: #f59e0b;
+  --red: #ef4444;
+
+  /* Plate colors for barbell diagram (global, so PlateDiagram works in any tab). */
+  --plate-25: #d93025;
+  --plate-20: #2563eb;
+  --plate-15: #facc15;
+  --plate-10: #22c55e;
+  --plate-5: #f8fafc;
+  --plate-2_5: #d93025;
+  --plate-1_25: #94a3b8;
+  --text-soft: #cccccc;
+  --text-placeholder: #555555;
+  --muted: #666;
+  --text-inverse: #ffffff;
+
+  /* Insight / note box (warm tint) */
+  --insight-bg: #1a100b;
+  --insight-border: #3a2218;
+  --insight-text: #c49070;
+  --insight-muted: #b8907a;
+  --insight-strong: #e8b080;
+  --insight-code-bg: #2a1810;
+
+  /* Deload / rest accent (green tint) */
+  --deload-bg: #0d1a09;
+  --deload-border: #1a3a1a;
+
+  /* Overlays (neutral tints over dark surfaces) */
+  --overlay-subtle: rgba(255, 255, 255, 0.02);
+  --overlay-hover: rgba(255, 255, 255, 0.04);
+  --overlay-soft: var(--overlay-hover);
+  --overlay-medium: rgba(255, 255, 255, 0.05);
+
+  /* Border widths — containers/cards/inputs use --border-width; row dividers use --border-width-hairline */
+  --border-width: 2px;
+  --border-width-hairline: 1px;
+
+  /* Radii */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-3xl: 28px;
+  /* Capsule only for true toggles (theme switch track). Chips/badges use --glass-radius-badge. */
+  --radius-pill: 999px;
+
+  /* Frosted glass etalon (TabNav) — squarer 8–12px scale, not pill 20px */
+  --glass-bg: color-mix(in srgb, var(--bg) 92%, transparent);
+  --glass-bg-card: color-mix(in srgb, var(--card) 92%, transparent);
+  /* Auth card — more see-through than panel etalon (92%); statue/wallpaper shows through */
+  --glass-bg-auth-shell: color-mix(in srgb, var(--bg) 78%, transparent);
+  --glass-bg-auth-card: color-mix(in srgb, var(--card) 78%, transparent);
+  --glass-blur: 20px;
+  --glass-blur-chrome: 12px;
+  --glass-border: var(--border-subtle);
+  --glass-radius-badge: 6px;
+  --glass-radius-tab: 4px;
+  --glass-radius-inner: var(--radius-sm);
+  --glass-radius-panel: var(--radius-md);
+  --section-inset-inline: var(--space-5);
+  --glass-shadow: none;
+  --glass-shadow-lift: 0 -8px 32px color-mix(in srgb, var(--bg) 48%, transparent);
+
+  /* Spacing (4px scale) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 48px;
+  --space-9: 64px;
+  --space-10: 96px;
+  --space-11: 128px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-micro: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --duration-micro: 150ms;
+  --duration-short: 250ms;
+  --duration-medium: 400ms;
+  --duration-long: 600ms;
+
+  /* iOS Safari safe-area insets. Requires viewport-fit=cover. */
+  --sat: env(safe-area-inset-top, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+
+  /* Shadows (3-layer Apple-style) */
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.12);
+  --shadow-2: 0 4px 12px rgba(0, 0, 0, 0.18);
+  --shadow-3: 0 16px 32px rgba(0, 0, 0, 0.24);
+  --shadow-layered: var(--shadow-1), var(--shadow-2), var(--shadow-3);
+
+  /* Section container elevation — gold: Theory `.ta-chapter-panel` */
+  --section-elevation: 0 8px 24px rgba(0, 0, 0, 0.2), 0 16px 48px rgba(0, 0, 0, 0.3);
+  --section-radius: var(--glass-radius-inner);
+
+  /* Theory palette — available globally so HeroSection works outside .theory-shell */
+  --theory-bg: #0a0c10;
+  --theory-surface: #151a22;
+  --theory-card: #1c222c;
+  --theory-border: #232934;
+  --theory-border-strong: #343c49;
+  --theory-text: #f3efe6;
+  --theory-muted: #99a1ad;
+  --theory-accent: #ffb020;
+  --theory-accent-soft: rgba(255, 176, 32, 0.1);
+  --theory-accent-border: rgba(255, 176, 32, 0.32);
+
+  /* Password strength meter */
+  --ta-meter-weak: #ef4444;
+  --ta-meter-fair: #f59e0b;
+  --ta-meter-good: #3b82f6;
+  --ta-meter-strong: #22c55e;
+  --ta-focus-glow: rgba(59, 130, 246, 0.2);
+  --ta-error: #ef4444;
+  --ta-text-muted: var(--theory-muted);
+
+  /* Toast */
+  --toast-error-text: #ffdede;
+}

@@ -1,0 +1,2985 @@
+/* Split constructor — extends shared app-tab-shell */
+
+.app-tab-shell--split {
+  container-name: split;
+  container-type: inline-size;
+}
+
+/*
+ * Soft accent atmosphere on the split shell — mirrors app-hero__glass washes.
+ * Light: Peak amber radials (Ghost cyan/crimson stay opacity 0 on other shells).
+ * Dark: whisper of split purple into the glass fill; Ghost bisect unchanged.
+ */
+html[data-theme='light'] .app-shell .ta-shell.ta-shell--split {
+  background: #f5f5f7;
+  border-color: rgba(0, 0, 0, 0.07);
+}
+
+html[data-theme='light'] .app-shell .ta-shell.ta-shell--split::before {
+  opacity: 0;
+  background: radial-gradient(
+    ellipse 72% 88% at 6% 18%,
+    color-mix(in srgb, var(--accent, #ffb020) 10%, transparent) 0%,
+    transparent 64%
+  );
+}
+
+html[data-theme='light'] .app-shell .ta-shell.ta-shell--split::after {
+  opacity: 0;
+  background: radial-gradient(
+    ellipse 58% 72% at 94% 82%,
+    color-mix(in srgb, var(--accent-soft, var(--accent, #ffb020)) 10%, transparent) 0%,
+    transparent 66%
+  );
+}
+
+html[data-theme='dark'] .app-shell .ta-shell.ta-shell--split {
+  background: color-mix(
+    in srgb,
+    var(--ta-sec-04, #d946ef) 7%,
+    color-mix(in srgb, var(--surface, #141415) 76%, transparent)
+  );
+}
+
+/* Бар «АТЛЕТ» и шапка сплита не должны стоять далеко друг от друга:
+   дефолт .ta-stack даёт margin-top 28px + padding-top 20px воздуха. */
+.app-shell .ta-shell.ta-shell--split > .ta-stack {
+  margin-top: var(--space-1);
+  padding-top: var(--space-3);
+}
+
+/* Первая секция сплита начинаем компактнее — воздух внутри её рамки
+   был 40px, что после сокращения внешних отступов смотрится дырой. */
+.app-shell .ta-shell.ta-shell--split > .ta-stack > .ta-calc-section:first-child .ta-section-inner {
+  padding-top: var(--space-5);
+}
+
+/* Первая секция (теперь «База упражнений») выравнивается по центру,
+   как остальные секции конструктора. */
+
+.split-validation {
+  margin: var(--space-4) 0 0;
+  font-size: var(--type-14);
+  line-height: 1.5;
+  color: var(--red);
+}
+
+/* Toolbar as app-tab-section */
+.split-toolbar {
+  container-name: split-toolbar;
+  container-type: inline-size;
+}
+
+.split-toolbar__layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* «Дней в неделю» — отдельный центрированный блок под названием сплита. */
+.split-toolbar__days {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  text-align: center;
+}
+
+.split-toolbar .split-toolbar__days .split-segment {
+  align-self: center;
+  width: min(360px, 100%);
+}
+
+/* Выбор сплита — в одной плоскости с блоком «ПРОФИЛИ»: центрированный узел,
+   выбранный сплит «карточкой» с ✎/«Удалить» на правом краю,
+   справа в той же линии — жёлтый «+ Новый сплит». */
+.split-toolbar__splits {
+  --split-toolbar-control-min: 2.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: min(520px, 100%);
+  margin-inline: auto;
+}
+
+.split-toolbar__splits .split-toolbar__splits-title {
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.split-toolbar__split-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.split-toolbar__split-inline {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+}
+
+/* Триггер меню растворяется в плоскости ряда — выглядит единым полем, */
+.split-toolbar__split-inline .split-picker {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.split-toolbar__split-inline .ew-trigger {
+  min-height: 2.75rem;
+  height: 100%;
+  border: none;
+  box-shadow: none;
+  background: transparent;
+  padding-inline: var(--space-3);
+}
+
+.split-toolbar__splits .split-hub__icon-btn {
+  align-self: stretch;
+  min-height: 2.75rem;
+}
+
+.split-toolbar__splits .split-toolbar__action--primary {
+  flex: 0 0 auto;
+  align-self: stretch;
+}
+
+.split-toolbar__splits .split-hub__icon-btn[disabled] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .split-toolbar__row .split-hub__icon-btn:hover:not(:disabled) {
+    color: var(--text-primary, var(--text));
+    border-color: var(--border-subtle, var(--border));
+    background: var(--overlay-subtle, transparent);
+  }
+
+  .split-toolbar__action--primary:hover:not(:disabled) {
+    opacity: 0.92;
+  }
+}
+
+.split-toolbar__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+/* «Название сплита» — отдельный контейнер-карточка, чтобы поле и подсказка
+   читались как единый блок, а не растворялись в фоне. */
+.split-toolbar__field--grow {
+  width: min(520px, 100%);
+  margin-inline: auto;
+  align-items: center;
+  padding: var(--space-4);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+}
+
+/* Подпись поля — свой блок, текст по центру. */
+.split-toolbar__field--grow .split-toolbar__label {
+  width: 100%;
+  text-align: center;
+}
+
+/* Подсказка — отдельный центрированный контейнер (больше не липнет к подписи). */
+.split-toolbar__field--grow .split-toolbar__help {
+  width: 100%;
+  max-width: 26rem;
+  margin: 0;
+  text-align: center;
+}
+
+.split-toolbar__label,
+.split-toolbar__legend {
+  font-size: var(--type-14);
+  font-weight: 600;
+  line-height: 1.33;
+  color: var(--text);
+}
+
+.split-toolbar__help {
+  max-width: 36rem;
+  margin: calc(var(--space-2) * -1) 0 0;
+  color: var(--text-secondary);
+  font-size: var(--type-14);
+  line-height: 1.45;
+}
+
+.split-toolbar__legend {
+  display: block;
+  margin: 0 0 var(--space-2);
+  padding: 0;
+}
+
+.split-toolbar__input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  border: var(--border-width) solid var(--border);
+  background: var(--surface-raised);
+  color: var(--text);
+  font-size: var(--type-16);
+  font-weight: 500;
+  transition:
+    border-color var(--duration-micro) var(--ease-in-out),
+    opacity var(--duration-micro) var(--ease-in-out);
+}
+
+.split-toolbar__input::placeholder {
+  color: var(--text-placeholder);
+  font-weight: 400;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .split-toolbar__input:hover {
+    border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
+  }
+}
+
+.split-toolbar__input:focus-visible {
+  border-color: var(--accent);
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.split-toolbar .split-picker .ew-trigger {
+  min-height: var(--split-toolbar-control-min, 2.75rem);
+  height: 100%;
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+  border-color: var(--border);
+  box-shadow: none;
+  padding: var(--space-3) var(--space-4);
+}
+
+.split-toolbar .split-picker .ew-trigger--placeholder .ew-trigger-name {
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .split-toolbar .split-picker .ew-trigger:hover {
+    border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
+  }
+}
+
+.split-toolbar .split-picker .ew-trigger:focus-visible {
+  border-color: var(--accent, #ffb020);
+  outline: 2px solid var(--accent, #ffb020);
+  outline-offset: 2px;
+}
+
+.split-toolbar .split-picker .ew-option {
+  min-height: 44px;
+}
+
+.split-toolbar .split-picker .ew-option.is-active {
+  background: color-mix(in srgb, var(--accent, #ffb020) 16%, transparent);
+  border-color: color-mix(in srgb, var(--accent, #ffb020) 40%, transparent);
+}
+
+.split-toolbar .split-picker .ew-option-check {
+  background: var(--accent, #ffb020);
+  color: #0a0a0b;
+}
+
+.split-toolbar__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: auto;
+  flex: 1 1 auto;
+  min-height: var(--split-toolbar-control-min, 2.75rem);
+  height: auto;
+  align-self: stretch;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-sm);
+  border: var(--border-width) solid var(--border);
+  background: var(--surface-raised);
+  color: var(--text);
+  font-size: var(--type-14);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform var(--duration-micro) var(--ease-out),
+    border-color var(--duration-micro) var(--ease-out),
+    background var(--duration-micro) var(--ease-out),
+    opacity var(--duration-micro) var(--ease-out);
+}
+
+.split-toolbar__row .split-toolbar__action {
+  align-self: flex-end;
+  flex: 0 0 auto;
+}
+
+.split-toolbar__action:active:not(:disabled) {
+  transform: scale(0.98);
+  opacity: 0.92;
+}
+
+.split-toolbar__action:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.split-toolbar__action:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.split-toolbar__action--ghost {
+  border-color: var(--border);
+  background: var(--surface-raised);
+  color: var(--text);
+}
+
+/* Жёлтая CTA — «+ Новый сплит», в тон «База силовых профиля». */
+.split-toolbar__action--primary {
+  border-color: var(--accent, #ffb020);
+  background: var(--accent, #ffb020);
+  color: var(--accent-fg, #0a0a0b);
+  font-weight: 600;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .split-toolbar__action--ghost:hover {
+    border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+  }
+
+  .split-toolbar__action--muted:hover:not(:disabled) {
+    color: var(--text);
+    border-color: color-mix(in srgb, var(--text) 20%, var(--border));
+  }
+
+  .split-toolbar__action--save:hover {
+    opacity: 0.92;
+  }
+}
+
+/* Повторить/Сохранить — отдельный ряд действий под строкой сплита. */
+.split-toolbar__actions {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.split-toolbar__actions .split-toolbar__action {
+  flex: 0 0 auto;
+}
+
+.split-toolbar__action--muted {
+  border-color: var(--border);
+  background: var(--surface-raised);
+  color: var(--text-secondary);
+}
+
+.split-toolbar__action--save {
+  border-color: var(--accent, #ffb020);
+  background: var(--accent, #ffb020);
+  color: var(--accent-fg, #0a0a0b);
+  font-weight: 600;
+}
+
+.split-toolbar__action-icon {
+  font-size: var(--type-16);
+  line-height: 1;
+}
+
+.split-toolbar__action-text-short {
+  display: none;
+}
+
+.split-toolbar__settings {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.split-toolbar__panel {
+  margin: 0;
+  padding: var(--space-3);
+  min-width: 0;
+  border: var(--border-width) solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+}
+
+.split-toolbar__panel--switch {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.split-segment {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  padding: var(--space-1);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.split-toolbar .split-segment {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  min-height: 2.75rem;
+  padding: 2px;
+  align-self: stretch;
+}
+
+.split-toolbar .split-segment__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  padding: 0 var(--space-2);
+  white-space: nowrap;
+}
+
+.split-segment--compact {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.split-segment__btn {
+  min-height: 2.5rem;
+  padding: var(--space-2) var(--space-3);
+  border: none;
+  border-radius: calc(var(--radius-sm) - 2px);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--type-14);
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background var(--duration-micro) var(--ease-out),
+    color var(--duration-micro) var(--ease-out);
+}
+
+.split-segment__btn[aria-checked='true'] {
+  background: var(--surface-raised);
+  color: var(--text);
+}
+
+.split-segment__btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.split-segment__label-short {
+  display: none;
+}
+
+.split-switch {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--space-1);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+}
+
+.split-switch:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.split-switch__track {
+  flex-shrink: 0;
+  position: relative;
+  width: 3rem;
+  height: 1.75rem;
+  border-radius: var(--radius-pill);
+  background: var(--border);
+  transition: background var(--duration-micro) var(--ease-out);
+}
+
+.split-switch--on .split-switch__track {
+  background: var(--accent);
+}
+
+.split-switch__thumb {
+  position: absolute;
+  top: var(--space-1);
+  left: var(--space-1);
+  width: 1.375rem;
+  height: 1.375rem;
+  border-radius: 50%;
+  background: var(--text);
+  transition: transform var(--duration-short) var(--ease-out);
+}
+
+.split-switch--on .split-switch__thumb {
+  transform: translateX(1.25rem);
+}
+
+.split-switch__copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.split-switch__title {
+  font-size: var(--type-14);
+  font-weight: 500;
+}
+
+.split-switch__state {
+  font-size: var(--type-12);
+  color: var(--text-secondary);
+}
+
+.split-switch--on .split-switch__state {
+  color: var(--accent);
+}
+
+@container split-toolbar (min-width: 26rem) {
+  .split-toolbar__days .split-segment {
+    width: min(360px, 100%);
+  }
+}
+
+@container split-toolbar (min-width: 32rem) {
+  .split-toolbar__settings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .split-toolbar__panel--wide {
+    grid-column: 1 / -1;
+  }
+}
+
+@container split-toolbar (min-width: 40rem) {
+  .split-toolbar__top {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .split-toolbar__top--solo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container split-toolbar (min-width: 48rem) {
+  .split-toolbar__top {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
+  }
+
+  .split-toolbar__top--solo {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .split-toolbar__settings {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+
+  .split-toolbar__panel--wide {
+    grid-column: auto;
+  }
+
+  .split-toolbar__panel--switch {
+    justify-content: space-between;
+  }
+}
+
+@container split-toolbar (max-width: 25rem) {
+  .split-segment--compact .split-segment__label-full {
+    display: none;
+  }
+
+  .split-segment--compact .split-segment__label-short {
+    display: inline;
+  }
+}
+
+@container split-toolbar (max-width: 480px) {
+  .split-toolbar__action-text-full {
+    display: none;
+  }
+
+  .split-toolbar__action-text-short {
+    display: inline;
+  }
+}
+
+@container split-toolbar (max-width: 430px) {
+  .split-toolbar .split-segment__btn {
+    font-size: var(--type-12);
+    padding: 0 var(--space-1);
+  }
+
+  /* Узкий экран: узел на всю ширину, «+ Новый сплит» — полноразмерной жёлтой. */
+  .split-toolbar__splits {
+    width: 100%;
+  }
+
+  .split-toolbar__split-inline {
+    flex: 1 1 100%;
+  }
+
+  .split-toolbar__splits .split-toolbar__action--primary {
+    flex: 1 1 100%;
+  }
+}
+
+/* Shared chip */
+.split-chip {
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--glass-radius-badge);
+  border: var(--border-width) solid var(--border);
+  background: var(--surface-raised);
+  color: var(--text);
+  font-size: var(--type-14);
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    border-color var(--duration-micro) var(--ease-in-out),
+    background var(--duration-micro) var(--ease-in-out),
+    opacity var(--duration-micro) var(--ease-in-out);
+}
+
+.split-chip--muscle {
+  cursor: grab;
+}
+
+.split-chip--muscle:active {
+  cursor: grabbing;
+  opacity: 0.9;
+}
+
+.split-chip--leg.is-active,
+.split-chip.is-active {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface-raised));
+}
+
+.split-chip:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Inputs */
+.split-input,
+.split-select {
+  min-height: 2.75rem;
+  border-radius: var(--radius-sm);
+  border: var(--border-width) solid var(--border);
+  background: var(--surface-raised);
+  color: var(--text);
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--type-14);
+}
+
+.split-input:focus-visible,
+.split-select:focus-visible {
+  border-color: var(--accent);
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Leg picker */
+.split-leg-picker__grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* Exercise grid — day cards + compact steppers */
+.split-exercises {
+  container-name: split-exercises;
+  container-type: inline-size;
+}
+
+.split-exercises__hint {
+  margin: 0;
+  font-size: var(--type-14);
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.split-day-grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.split-day-card {
+  container-name: split-day;
+  container-type: inline-size;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  /* Uniform Peak outline — equal thickness on all sides (no left rail) */
+  border: 2px solid var(--accent);
+  background: var(--surface-raised);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    0 4px 12px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+}
+
+.split-day-card__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-inline-start: var(--space-1);
+}
+
+.split-day-card__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--glass-radius-badge);
+  background: var(--accent-dim);
+  color: var(--accent);
+  font-size: var(--type-14);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.split-day-card__titles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.split-day-card__title {
+  margin: 0;
+  font-size: var(--type-16);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.split-day-card__count {
+  font-size: var(--type-12);
+  line-height: 1.33;
+  color: var(--text-secondary);
+}
+
+.split-day-card__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.split-exercise-card {
+  min-width: 0;
+  animation: split-exercise-enter var(--duration-medium) var(--ease-out) both;
+  animation-delay: calc(var(--split-card-index, 0) * 60ms);
+}
+
+@keyframes split-exercise-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.split-exercise-card__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  border: var(--border-width) solid var(--border-subtle);
+  background: var(--surface);
+  transition:
+    border-color var(--duration-micro) var(--ease-out),
+    box-shadow var(--duration-micro) var(--ease-out);
+}
+
+.split-exercise-card__headline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.split-exercise-card__actions {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: var(--space-1);
+  margin-inline-start: auto;
+}
+
+.split-exercise-card__remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: 0;
+  padding: 0;
+  border: var(--border-width) solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--type-20);
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color var(--duration-micro) var(--ease-out),
+    border-color var(--duration-micro) var(--ease-out),
+    background var(--duration-micro) var(--ease-out),
+    opacity var(--duration-micro) var(--ease-out);
+}
+
+.split-exercise-card__remove:active {
+  opacity: 0.88;
+  transform: scale(0.98);
+}
+
+.split-exercise-card__remove:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .split-exercise-card__remove:hover {
+    color: var(--red);
+    border-color: color-mix(in srgb, var(--red) 35%, var(--border-subtle));
+    background: color-mix(in srgb, var(--red) 6%, transparent);
+  }
+}
+
+.split-exercise-card__main:focus-within {
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--border-subtle));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.split-exercise-card__name-text {
+  flex: 1 1 auto;
+  min-width: min(100%, 5rem);
+  overflow-wrap: break-word;
+  word-break: normal;
+  hyphens: auto;
+  font-size: var(--type-14);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.split-exercise-card__duplicate {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: 2.75rem;
+  margin: 0;
+  padding: var(--space-1) var(--space-2);
+  border: var(--border-width) solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--type-12);
+  font-weight: 500;
+  line-height: 1.33;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color var(--duration-micro) var(--ease-out),
+    border-color var(--duration-micro) var(--ease-out),
+    background var(--duration-micro) var(--ease-out),
+    opacity var(--duration-micro) var(--ease-out);
+}
+
+.split-exercise-card__duplicate-icon {
+  color: var(--accent);
+  font-size: var(--type-14);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.split-exercise-card__duplicate:active:not(:disabled) {
+  opacity: 0.88;
+  transform: scale(0.98);
+}
+
+.split-exercise-card__duplicate:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.split-exercise-card__duplicate:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .split-exercise-card__duplicate:hover:not(:disabled) {
+    color: var(--accent);
+    border-color: color-mix(in srgb, var(--accent) 35%, var(--border-subtle));
+    background: color-mix(in srgb, var(--accent) 6%, transparent);
+  }
+}
+
+.split-exercise-card__rm {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.split-day-card__empty {
+  margin: 0 0 var(--space-2);
+  font-size: var(--type-12);
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.split-day-card__excluded {
+  list-style: none;
+  margin: var(--space-2) 0 0;
+  padding: var(--space-2) 0 0;
+  border-top: var(--border-width-hairline) solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.split-day-card__excluded-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+}
+
+.split-day-card__excluded-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: var(--type-12);
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+.split-day-card__restore {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: var(--border-width) solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color var(--duration-micro) var(--ease-out),
+    border-color var(--duration-micro) var(--ease-out),
+    background var(--duration-micro) var(--ease-out);
+}
+
+.split-day-card__restore:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .split-day-card__restore:hover {
+    color: var(--text);
+    border-color: color-mix(in srgb, var(--accent) 35%, var(--border-subtle));
+  }
+}
+
+.split-day-card__restore:active {
+  opacity: 0.88;
+}
+
+/* Compact unified stepper inside split exercises */
+.split-exercises .pi-group {
+  gap: 0;
+  min-width: 0;
+}
+
+.split-exercises .pi-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.split-exercises .pi-stepper {
+  gap: 0;
+  max-width: 100%;
+  border-radius: var(--radius-sm);
+  border: var(--border-width) solid var(--border-subtle);
+  background: var(--surface-raised);
+  overflow: hidden;
+}
+
+.split-exercises .pi-wrapper--stepper {
+  min-height: 2.75rem;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+}
+
+.split-exercises .pi-wrapper--stepper.pi-wrapper--focused,
+.split-exercises .pi-wrapper--stepper.pi-wrapper--error {
+  border: none;
+  box-shadow: none;
+  transform: none;
+}
+
+.split-exercises .pi-stepper:focus-within {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border-subtle));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+.split-exercises .pi-stepper:focus-within .pi-wrapper--stepper .pi-input {
+  transform: none;
+}
+
+.split-exercises .pi-stepper__btn {
+  width: 2.75rem;
+  min-width: 2.75rem;
+  height: 2.75rem;
+  border: none;
+  border-radius: 0;
+  border-right: var(--border-width-hairline) solid var(--border-subtle);
+  background: transparent;
+  color: var(--text);
+  font-size: var(--type-20);
+  font-weight: 500;
+  transition:
+    background var(--duration-micro) var(--ease-out),
+    opacity var(--duration-micro) var(--ease-out);
+}
+
+.split-exercises .pi-stepper__btn:last-of-type {
+  border-right: none;
+  border-left: var(--border-width-hairline) solid var(--border-subtle);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .split-exercises .pi-stepper__btn:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--accent) 8%, transparent);
+  }
+}
+
+.split-exercises .pi-stepper__btn:active:not(:disabled) {
+  opacity: 0.75;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.split-exercises .pi-stepper__btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  z-index: 1;
+}
+
+.split-exercises .pi-wrapper--stepper .pi-input,
+.split-exercises .split-one-rm-input.pi-input {
+  --pi-pl: 12px;
+  --pi-pr: 28px;
+  padding-block: 10px;
+  min-width: 0;
+}
+
+.split-exercises .pi-input {
+  font-size: var(--type-16);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: var(--text);
+}
+
+.split-exercises .pi-unit {
+  right: 8px;
+  font-size: var(--type-12);
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.split-exercises .pi-stepper {
+  min-width: 0;
+}
+
+.split-exercise-card__rm .pi-group {
+  width: 100%;
+}
+
+/* Per-day card width — compact horizontal cluster when column is wide enough */
+@container split-day (min-width: 22rem) {
+  .split-exercise-card__main {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+  }
+
+  .split-exercise-card__headline {
+    flex: 1 1 auto;
+    min-width: min(100%, 10rem);
+  }
+
+  .split-exercise-card__actions {
+    margin-inline-start: 0;
+  }
+
+  .split-exercise-card__rm {
+    flex: 0 1 auto;
+    min-width: 9rem;
+    max-width: 13rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .split-exercise-card__headline {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .split-exercise-card__actions {
+    margin-inline-start: 0;
+    justify-content: flex-start;
+  }
+
+  .split-exercise-card__rm {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+/*
+ * Day columns: stack on phone, auto-fit 2+ on tablet, 3 cols only when ≥280px each.
+ * minmax(17.5rem, 1fr) prevents squeeze below readable card width.
+ */
+@container split (min-width: 36rem) {
+  .split-day-grid {
+    grid-template-columns: repeat(auto-fit, minmax(17.5rem, 1fr));
+  }
+}
+
+@container split (min-width: 56rem) {
+  .split-day-grid.is-three-days {
+    grid-template-columns: repeat(3, minmax(17.5rem, 1fr));
+  }
+}
+
+@container split (min-width: 52rem) {
+  .split-day-grid {
+    gap: var(--space-5);
+  }
+
+  .split-day-card {
+    padding: var(--space-5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .split-exercise-card {
+    animation: none;
+  }
+}
+
+/* Legacy aliases (drag states) */
+.split-day-column.is-over {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+/* История расчётов — тихие карточки в едином стиле хаба. */
+.split-calculation-history {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  min-width: 0;
+}
+
+.split-calculation-history__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+/* Подпись блока — в одном ритме с «ПРОФИЛИ» из хаба. */
+.split-calculation-history__head h3 {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--type-12);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Счётчик расчётов — спокойный пиллюльный бейдж. */
+.split-calculation-history__head span {
+  min-width: 24px;
+  padding: 2px 9px;
+  border: var(--border-width-hairline) solid var(--border);
+  border-radius: 999px;
+  color: var(--text-secondary);
+  font-size: var(--type-12);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.split-calculation-history__list {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.split-calculation-card-wrap {
+  position: relative;
+  display: block;
+  min-width: 0;
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+}
+
+.split-calculation-card-wrap.is-active {
+  border-color: color-mix(in srgb, var(--accent) 42%, transparent);
+  background: color-mix(in srgb, var(--accent) 6%, var(--surface-raised));
+}
+
+.split-calculation-card {
+  appearance: none;
+  display: grid;
+  gap: var(--space-2);
+  width: 100%;
+  min-width: 0;
+  padding: var(--space-4) 52px var(--space-4) var(--space-4);
+  border: none;
+  border-radius: inherit;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.split-calculation-card:active:not(:disabled) {
+  transform: scale(0.995);
+}
+
+.split-calculation-card__top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.split-calculation-card__title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Прогресс расчёта: доля отмеченных недель правым титлом + мини-полоска. */
+.split-calculation-card__metric {
+  flex: 0 0 auto;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.split-calculation-card__metric-label {
+  margin-left: 1px;
+  color: var(--text-muted);
+  font-size: var(--type-12);
+  font-weight: 500;
+}
+
+/* /8 отмеченных недель читается одной полоской вместо строки текста. */
+.split-calculation-card__progress {
+  height: 3px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text) 8%, transparent);
+  overflow: hidden;
+}
+
+.split-calculation-card__progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--accent) 80%, transparent);
+  transition: width var(--duration-short) var(--ease-out);
+}
+
+/* Мета-информация — короткие чипы вместо «стены текста». */
+.split-calculation-card__chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.split-calculation-card__chip {
+  padding: 3px 10px;
+  border: var(--border-width-hairline) solid var(--border);
+  border-radius: 999px;
+  color: var(--text);
+  font-size: var(--type-12);
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.split-calculation-card__chip--state {
+  color: var(--text);
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
+}
+
+/* Дни программы: бейдж дня + плотная строка упражнений. */
+.split-calculation-card__program {
+  display: grid;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: var(--border-width-hairline) solid var(--border);
+}
+
+.split-calculation-card__program-row {
+  display: flex;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.split-calculation-card__program-day {
+  flex: 0 0 auto;
+  min-width: 26px;
+  padding: 2px 6px;
+  border: var(--border-width-hairline) solid var(--border);
+  border-radius: calc(var(--radius-sm) - 4px);
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.split-calculation-card__program-copy {
+  color: var(--text);
+  font-size: var(--type-12);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+/* Широкий экран: дни программы — в два столбца. */
+@media (min-width: 720px) {
+  .split-calculation-card__program {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2) var(--space-4);
+  }
+}
+
+.split-calculation-card:focus-visible {
+  outline: 2px solid var(--accent, #ffb020);
+  outline-offset: 2px;
+}
+
+.split-calculation-card__delete {
+  appearance: none;
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border: var(--border-width-hairline) solid transparent;
+  border-radius: calc(var(--radius-sm) - 2px);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.split-calculation-card__delete:focus-visible {
+  border-color: var(--destructive, #c0392b);
+  color: var(--destructive, #c0392b);
+  outline: 2px solid color-mix(in srgb, var(--destructive, #c0392b) 40%, transparent);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .split-calculation-card__delete:hover {
+    border-color: color-mix(in srgb, var(--destructive, #c0392b) 45%, var(--border));
+    color: var(--destructive, #c0392b);
+    background: color-mix(in srgb, var(--destructive, #c0392b) 6%, var(--surface-raised));
+  }
+}
+
+.split-calculation-delete-backdrop {
+  align-items: center;
+  background: color-mix(in srgb, var(--bg) 55%, transparent);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  padding: max(var(--space-4), env(safe-area-inset-top, 0px)) var(--space-4)
+    max(var(--space-4), calc(4.5rem + env(safe-area-inset-bottom, 0px)));
+  position: fixed;
+  z-index: 1200;
+}
+
+.split-calculation-delete-dialog {
+  animation: splitCalculationDeleteIn 240ms var(--ease-out) both;
+  background: var(--card);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    0 8px 24px rgba(0, 0, 0, 0.12);
+  max-width: 420px;
+  padding: var(--space-5);
+  width: 100%;
+}
+
+@keyframes splitCalculationDeleteIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.split-calculation-delete-dialog__title {
+  margin: 0 0 var(--space-3);
+  color: var(--text);
+  font-size: var(--type-20);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.split-calculation-delete-dialog__body {
+  margin: 0 0 var(--space-5);
+  color: var(--text-secondary);
+  font-size: var(--type-14);
+  line-height: 1.5;
+}
+
+.split-calculation-delete-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .split-calculation-card-wrap:hover:not(.is-active) {
+    border-color: var(--border-strong, color-mix(in srgb, var(--text) 22%, var(--border)));
+  }
+
+  .split-calculation-card-wrap.is-active:hover {
+    border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+  }
+}
+
+@media (max-width: 430px) {
+  .split-preview__frame {
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+  }
+
+  .split-week-stepper {
+    gap: var(--space-1);
+  }
+}
+
+.split-preview {
+  min-width: 0;
+}
+
+.split-preview__frame {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border: var(--border-width) solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  background: var(--surface-raised);
+}
+
+.split-preview__lede {
+  margin: 0;
+  font-size: var(--type-14);
+  line-height: 1.55;
+  color: var(--text-secondary);
+  max-width: none;
+}
+
+.split-preview__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-3);
+}
+
+.split-preview__legend-item {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.75rem;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--glass-radius-badge);
+  border: var(--border-width) solid var(--border-subtle);
+  font-size: var(--type-12);
+  font-weight: 500;
+  line-height: 1.33;
+}
+
+.split-preview__legend-item--passed {
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface-raised));
+  color: var(--text);
+}
+
+.split-preview__legend-item--current {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 16%, var(--surface-raised));
+  color: var(--text);
+}
+
+.split-preview__legend-item--upcoming {
+  background: var(--surface-raised);
+  color: var(--text-secondary);
+}
+
+.split-section-label {
+  display: block;
+  font-size: var(--type-12);
+  font-weight: 500;
+  line-height: 1.33;
+  color: var(--text-secondary);
+  margin: 0 0 var(--space-3);
+}
+
+.split-week-stepper {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: var(--space-2);
+  width: 100%;
+  margin-bottom: 0;
+}
+
+.split-week-btn {
+  aspect-ratio: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  border-radius: var(--radius-sm);
+  border: var(--border-width) solid var(--border);
+  background: var(--surface-raised);
+  color: var(--text-secondary);
+  font-size: var(--type-16);
+  font-weight: 600;
+  cursor: pointer;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0 0.55rem;
+  /* transform/opacity only — bg/border snap instantly to avoid light-theme flash */
+  transition:
+    transform var(--duration-micro) var(--ease-out),
+    opacity var(--duration-micro) var(--ease-out);
+}
+
+.split-week-btn--passed {
+  color: var(--text);
+  background: color-mix(in srgb, var(--accent) 7%, var(--surface-raised));
+}
+
+.split-week-btn--current {
+  border-color: var(--accent);
+  color: var(--text);
+  background: color-mix(in srgb, var(--accent) 15%, var(--surface-raised));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.split-week-btn--upcoming {
+  color: var(--text-secondary);
+  background: var(--surface-raised);
+}
+
+.split-week-btn:active {
+  transform: scale(0.96);
+  opacity: 0.88;
+}
+
+.split-week-btn.is-active {
+  border-color: var(--accent);
+  color: var(--text);
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface-raised));
+}
+
+.split-week-btn.is-done {
+  color: var(--text);
+}
+
+.split-week-btn.is-done::before {
+  content: '';
+  position: absolute;
+  top: 0.28rem;
+  right: 0.28rem;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+/* Partial: some days of the week marked — show progress in the square before full done. */
+.split-week-btn.is-partial {
+  color: var(--text);
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface-raised));
+}
+
+.split-week-btn.is-partial::before {
+  content: '';
+  position: absolute;
+  top: 0.28rem;
+  right: 0.28rem;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--accent);
+  background: transparent;
+  box-sizing: border-box;
+}
+
+.split-week-btn[data-status='passed']::after,
+.split-week-btn[data-status='current']::after,
+.split-week-btn[data-status='upcoming']::after {
+  content: '';
+  position: absolute;
+  inset-inline: 50%;
+  inset-block-end: 0.32rem;
+  width: 0.4rem;
+  height: 0.4rem;
+  margin-inline-start: -0.2rem;
+  border-radius: 999px;
+}
+
+.split-week-btn[data-status='passed']::after {
+  background: var(--accent);
+  opacity: 0.85;
+}
+
+.split-week-btn[data-status='current']::after {
+  background: var(--accent);
+}
+
+.split-week-btn[data-status='upcoming']::after {
+  background: var(--border);
+}
+
+.split-week-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.split-week-progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.split-week-progress__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  gap: var(--space-2);
+}
+
+.split-week-progress__days {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.split-week-progress__label {
+  margin: 0;
+  font-size: var(--type-12);
+  font-weight: 500;
+  color: var(--text-secondary);
+  width: 100%;
+}
+
+.split-day-done-btn {
+  appearance: none;
+  min-height: 2.5rem;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-sm);
+  border: var(--border-width) solid var(--border);
+  background: var(--surface-raised);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: var(--type-12);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.split-day-done-btn.is-done {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface-raised));
+  color: var(--text);
+}
+
+.split-day-done-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.split-fixed-weights {
+  margin-top: 0;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  border: var(--border-width) solid var(--border-subtle);
+  background: var(--surface);
+}
+
+.split-fixed-row {
+  display: grid;
+  gap: var(--space-2);
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  margin-bottom: var(--space-2);
+  font-size: var(--type-14);
+}
+
+@container split (min-width: 24rem) {
+  .split-fixed-row {
+    grid-template-columns: minmax(0, 1fr) 6.25rem;
+  }
+}
+
+.split-preview .training-card {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.split-preview .training-card--split-preview .training-card-head {
+  font-family: var(--font-system);
+}
+
+.split-preview .training-card--split-preview .training-card-day,
+.split-preview .training-card--split-preview .training-card-name,
+.split-preview .training-card--split-preview .training-card-week {
+  font-family: var(--font-system);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.split-preview .training-card--split-preview .pt th,
+.split-preview .training-card--split-preview .pt td {
+  font-family: var(--font-system);
+}
+
+/* Split preview — motion-safe table chrome (light + dark) */
+.split-preview .training-card--split-preview tr.training-row td {
+  background: var(--surface);
+  transition: none;
+}
+
+.split-preview .training-card--split-preview tr.training-row--stripe td {
+  background: var(--surface-raised);
+}
+
+.split-preview .training-card--split-preview tr.training-row.is-expanded td {
+  background: var(--surface-raised);
+}
+
+.split-preview .training-card--split-preview .training-exercise-trigger,
+.split-preview .training-card--split-preview .training-exercise-trigger__hint {
+  transition: none;
+}
+
+.split-preview .training-card--split-preview .training-exercise-trigger__hint {
+  background: var(--surface-raised);
+  border-color: var(--border);
+}
+
+.split-preview .training-card--split-preview .w-sr {
+  color: var(--text-secondary);
+}
+
+.split-preview .training-card--split-preview .v-md {
+  color: var(--text-secondary);
+}
+
+.split-preview .training-load-menu.ta-shell {
+  box-shadow: var(--shadow-2);
+}
+
+@media (hover: hover) {
+  .split-preview .training-card--split-preview table.pt tr.training-row:hover td {
+    background: color-mix(in srgb, var(--text-strong) 4%, var(--surface));
+  }
+
+  .split-preview .training-card--split-preview table.pt tr.training-row--stripe:hover td {
+    background: color-mix(in srgb, var(--text-strong) 4%, var(--surface-raised));
+  }
+
+  .split-preview
+    .training-card--split-preview
+    table.pt
+    tr.training-row:hover
+    .training-exercise-trigger,
+  .split-preview .training-card--split-preview .training-exercise-trigger:hover {
+    background: transparent;
+    color: var(--text);
+  }
+
+  .split-preview .training-card--split-preview table.pt tr.training-row:hover .w-kg {
+    color: var(--text-strong);
+  }
+
+  .split-preview .training-card--split-preview table.pt tr.training-row:hover .w-sr,
+  .split-preview .training-card--split-preview table.pt tr.training-row:hover .v-md {
+    color: var(--text-secondary);
+  }
+
+  .split-preview
+    .training-card--split-preview
+    table.pt
+    tr.training-row:hover
+    .training-exercise-trigger__hint,
+  .split-preview
+    .training-card--split-preview
+    .training-exercise-trigger:hover
+    .training-exercise-trigger__hint {
+    background: var(--highlight-inset-soft);
+    border-color: var(--border);
+    color: var(--text-secondary);
+  }
+}
+
+@media (max-width: 760px) {
+  .split-preview .training-card--split-preview tr.training-row td {
+    background: transparent;
+    transition: none;
+  }
+
+  .split-preview .training-card--split-preview tr.training-row {
+    background: var(--surface);
+    transition: none;
+  }
+
+  .split-preview .training-card--split-preview tr.training-row--stripe {
+    background: var(--surface-raised);
+  }
+
+  .split-preview .training-card--split-preview tr.training-row.is-expanded {
+    background: var(--surface-raised);
+  }
+
+  .split-preview .training-card--split-preview .training-exercise-trigger:hover {
+    background: transparent;
+  }
+
+  .split-preview .training-card--split-preview tr.training-row:active {
+    background: color-mix(in srgb, var(--text-strong) 6%, var(--surface));
+  }
+
+  .split-preview .training-card--split-preview tr.training-row--stripe:active {
+    background: color-mix(in srgb, var(--text-strong) 6%, var(--surface-raised));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .split-calculation-card,
+  .split-calculation-card__progress-fill,
+  .split-calculation-delete-dialog {
+    transition: none !important;
+    transform: none !important;
+    animation: none !important;
+  }
+
+  .split-preview .split-week-btn {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .split-preview .training-card--split-preview .training-exercise-trigger,
+  .split-preview .training-card--split-preview .training-exercise-trigger__hint,
+  .split-preview .training-card--split-preview tr.training-row td,
+  .split-preview .training-load-menu.ta-shell {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* Global Exercise Adder */
+.global-exercise-adder__layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.global-exercise-adder__suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+}
+
+.global-exercise-adder__suggestions-label {
+  font-size: var(--type-12);
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.global-exercise-adder__suggestion {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--text);
+  font-size: var(--type-12);
+  font-weight: 500;
+}
+
+.global-exercise-adder__suggestion.is-warn {
+  background: color-mix(in srgb, var(--color-warning, #f59e0b) 12%, transparent);
+}
+
+.global-exercise-adder__picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.global-exercise-adder__picker .calc-test {
+  gap: 0;
+  padding-bottom: 0;
+}
+
+.global-exercise-adder__weight-and-actions {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-5);
+  background: var(--surface);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-md);
+  border: var(--border-width) solid var(--border);
+  box-shadow: var(--shadow-1);
+}
+
+.global-exercise-adder__weight {
+  display: flex;
+  gap: var(--space-4);
+  align-items: flex-start;
+  flex: 1 1 auto;
+}
+
+.global-exercise-adder__weight .pi-group {
+  flex: 1 1 0px !important;
+  max-width: none !important;
+  min-width: 0 !important;
+}
+
+.global-exercise-adder .pi-wrapper--stepper {
+  height: 44px;
+}
+
+.global-exercise-adder .pi-wrapper--stepper .pi-input,
+.global-exercise-adder .split-one-rm-input.pi-input {
+  height: 100%;
+  padding-block: 0;
+  --pi-pl: 12px;
+  --pi-pr: 28px;
+  /* Поле должно вмещать 3-значное число (например 120 кг). */
+  min-width: 4.5rem;
+}
+
+.global-exercise-adder .pi-input {
+  font-size: var(--type-16);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: var(--text);
+}
+
+.global-exercise-adder .pi-unit {
+  right: 8px;
+  font-size: var(--type-12);
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.global-exercise-adder__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+.global-exercise-adder__actions .split-toolbar__label {
+  color: var(--theory-muted, var(--muted));
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.global-exercise-adder__buttons {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.global-exercise-adder__buttons .split-toolbar__action {
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border-radius: 12px;
+  background: var(--surface-raised);
+  border: var(--border-width) solid var(--border);
+  font-weight: 600;
+  font-size: var(--type-14);
+  color: var(--text);
+  transition:
+    border-color var(--duration-micro) var(--ease-micro),
+    background var(--duration-micro) var(--ease-micro),
+    color var(--duration-micro) var(--ease-micro),
+    transform var(--duration-micro) var(--ease-micro);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .global-exercise-adder__buttons .split-toolbar__action:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: var(--accent-dim);
+    color: var(--text-strong);
+  }
+}
+
+.global-exercise-adder__buttons .split-toolbar__action:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.global-exercise-adder__buttons .split-toolbar__action:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  border-color: var(--border-subtle);
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 680px) {
+  .global-exercise-adder__weight-and-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-4);
+  }
+  .global-exercise-adder__weight {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-3);
+  }
+  .global-exercise-adder__weight .pi-group {
+    max-width: none;
+    min-width: 100%;
+  }
+  .global-exercise-adder .pi-wrapper--stepper {
+    width: 100%;
+    min-width: 0;
+  }
+  .global-exercise-adder .pi-wrapper--stepper .pi-input,
+  .global-exercise-adder .split-one-rm-input.pi-input {
+    min-width: 5rem;
+  }
+}
+
+/* ===== OneRMDisplay (Calculated 1RM Display) ===== */
+.one-rm-display {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.one-rm-display__card {
+  box-sizing: border-box;
+  height: 44px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: var(--surface-raised) !important;
+  cursor: default;
+  transform: none !important;
+  transition: border-color var(--duration-micro) var(--ease-out);
+}
+
+.one-rm-display__card:hover {
+  border-color: var(--border) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.one-rm-display__card--empty {
+  background: var(--surface) !important;
+}
+
+.one-rm-display__value-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 0 28px 0 12px;
+  min-width: 0;
+}
+
+.one-rm-display__value {
+  font-size: var(--type-16);
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1;
+  font-variant-numeric: tabular-nums lining-nums;
+  text-align: center;
+  min-width: 0;
+}
+
+.one-rm-display__value--empty {
+  color: var(--text-tertiary, var(--theory-muted, var(--muted)));
+  font-weight: 500;
+  opacity: 0.55;
+}
+
+.one-rm-display__unit {
+  right: 8px;
+  font-size: var(--type-12);
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+html[data-theme='light'] .one-rm-display__card--empty {
+  background: var(--surface-raised) !important;
+}
+
+html[data-theme='light'] .one-rm-display__value--empty {
+  color: var(--text-tertiary, #6a7383);
+}
+
+@keyframes one-rm-pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .one-rm-display__value:not(.one-rm-display__value--empty) {
+    animation: one-rm-pulse 200ms var(--ease-micro);
+    transform-origin: center center;
+    display: inline-block;
+  }
+}
+
+@media (max-width: 430px) {
+  .global-exercise-adder__weight-and-actions {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .one-rm-display,
+  .one-rm-display__card {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+/* ===== Static Read-Only 1RM Display inside Day Cards ===== */
+.split-exercise-card__static-rm {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-2);
+  width: 100%;
+  padding: var(--space-1) var(--space-2);
+  background: var(--surface-raised);
+  border-radius: var(--radius-sm);
+  border: var(--border-width) solid var(--border-subtle);
+  font-size: var(--type-12);
+}
+
+.split-exercise-card__static-label {
+  color: var(--theory-muted, var(--muted));
+  font-weight: 500;
+}
+
+.split-exercise-card__static-value-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  gap: 0;
+}
+
+.split-exercise-card__static-value {
+  color: var(--text-strong, var(--text));
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.split-exercise-card__static-details {
+  color: var(--theory-muted, var(--muted));
+  font-weight: 400;
+  font-size: var(--type-12);
+}
+
+.split-exercise-card__static-value--none {
+  color: var(--theory-muted, var(--muted));
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* ===== Split primary CTAs =====
+   Fill/type come from Calculator `.btn.calc-test__submit`.
+   These rules only keep long RU labels wrapping on ≤430px. */
+.split-calculate-container {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin: var(--space-6) 0;
+  padding: 0;
+}
+
+.split-calculate-btn,
+.split-week-done-btn {
+  width: 100%;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+.split-week-done-btn.btn-ghost {
+  background: var(--overlay-subtle, transparent);
+  color: var(--text-soft, var(--muted));
+  border: var(--border-width) solid var(--border-subtle, var(--border));
+  box-shadow: none;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .split-week-done-btn.btn-ghost:hover {
+    background: var(--overlay-soft, var(--overlay-hover));
+    border-color: var(--border);
+    color: var(--text-strong, var(--text));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .split-week-done-btn:active {
+    transform: none;
+  }
+}
+
+/* Profile panel — same surface and tokens as the rest of the split section. */
+.split-profile {
+  background: transparent;
+  color: var(--text);
+  box-shadow: none;
+}
+
+.split-profile__form,
+.split-profile__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.split-profile__group {
+  padding: var(--space-4);
+}
+
+.split-profile__group + .split-profile__group,
+.split-profile .split-validation,
+.split-profile .split-calculation-history {
+  border-top: var(--border-width-hairline) solid var(--border);
+}
+
+.split-profile .split-validation,
+.split-profile .split-calculation-history {
+  margin: 0;
+  padding: var(--space-4);
+}
+
+.split-profile__label {
+  color: var(--text-secondary);
+  font-size: var(--type-12);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.split-profile__help,
+.split-profile__empty {
+  margin: 0;
+  max-width: 40rem;
+  color: var(--text-secondary);
+  font-size: var(--type-14);
+  line-height: 1.5;
+}
+
+.split-profile__input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+}
+
+.split-profile__input::placeholder {
+  color: var(--text-placeholder);
+}
+
+.split-profile__input:focus-visible,
+.split-profile__choice:focus-visible,
+.split-profile__segment-btn:focus-visible,
+.split-profile__secondary:focus-visible,
+.split-profile__save:focus-visible,
+.split-profile .split-calculation-card__delete:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.split-profile__choices {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.split-profile__choices li + li {
+  border-top: var(--border-width-hairline) solid var(--border);
+}
+
+.split-profile__choice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-1);
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.split-profile__choice[aria-pressed='true'] {
+  font-weight: 600;
+}
+
+.split-profile__choice-meta {
+  flex: 0 0 auto;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .split-profile__choice:hover {
+    background: var(--overlay-hover);
+  }
+}
+
+.split-profile__split-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(168px, 220px);
+  gap: var(--space-4);
+  align-items: end;
+}
+
+.split-profile__days {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.split-profile__segment {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+}
+
+.split-profile__segment-btn {
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: var(--type-14);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.split-profile__segment-btn[aria-checked='true'] {
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: var(--shadow-1);
+}
+
+.split-profile__group > .split-profile__secondary {
+  align-self: flex-start;
+}
+
+.split-profile__actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.split-profile__secondary,
+.split-profile__save {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: center;
+  cursor: pointer;
+}
+
+.split-profile__actions > .split-profile__secondary,
+.split-profile__actions > .split-profile__save {
+  flex: 0 0 88px;
+  width: 88px;
+  height: 88px;
+  min-width: 88px;
+  min-height: 88px;
+  padding: var(--space-1);
+  font-size: 13px;
+  white-space: normal;
+}
+
+.split-profile__secondary {
+  border: var(--border-width) solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.split-profile__secondary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.split-profile__save {
+  border: none;
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+.split-profile__save:active,
+.split-profile__secondary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+@media (max-width: 680px) {
+  .split-profile__split-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 360px) {
+  .split-profile__actions > .split-profile__secondary,
+  .split-profile__actions > .split-profile__save {
+    flex-basis: 72px;
+    width: 72px;
+    height: 72px;
+    min-width: 72px;
+    min-height: 72px;
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .split-profile__save:active,
+  .split-profile__secondary:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────
+   Модальное окно «Создание сплита» (bottom sheet) — открывается
+   кнопкой «Новый» в тулбаре. Форма создания + имеющиеся расчёты.
+   ─────────────────────────────────────────────────────────────── */
+.split-create-dialog__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  background: color-mix(in srgb, var(--surface, #0a0a0b) 40%, transparent);
+}
+
+.split-create-dialog {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1201;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-height: min(92vh, 720px);
+  overflow: auto;
+  padding: var(--space-4);
+  padding-bottom: max(var(--space-4), env(safe-area-inset-bottom, 0px));
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  border: var(--border-width) solid var(--border);
+  background: var(--surface-raised);
+}
+
+/* Inside AppSheet the family keeps form/segment rules; the old shell is the sheet. */
+.app-sheet .split-create-dialog {
+  position: static;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  z-index: auto;
+  max-height: none;
+  overflow: visible;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.split-create-dialog__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.split-create-dialog__title {
+  margin: 0;
+  font-size: var(--type-18);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.split-create-dialog__hint {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--type-14);
+}
+
+.split-create-dialog__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+/* Название сплита в окне пишется по центру поля, не от левого края */
+.split-create-dialog__form .split-toolbar__input {
+  text-align: center;
+}
+
+.split-create-dialog__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.split-create-dialog__label {
+  color: var(--text);
+  font-size: var(--type-14);
+  font-weight: 500;
+}
+
+.split-create-dialog .split-segment {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.split-create-dialog .split-segment__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: 100%;
+  padding: 0 var(--space-2);
+  white-space: nowrap;
+}
+
+.split-create-dialog__submit {
+  margin-top: var(--space-1);
+}
+
+.split-create-dialog__block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.split-create-dialog__block-title {
+  margin: var(--space-2) 0 0;
+  color: var(--text-secondary);
+  font-size: var(--type-12);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.split-create-dialog__item {
+  margin: 0;
+  padding: 0;
+}
+
+.split-create-dialog__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.split-create-dialog__row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width-hairline) solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background var(--duration-micro) var(--ease-out),
+    border-color var(--duration-micro) var(--ease-out);
+}
+
+.split-create-dialog__row:hover {
+  background: color-mix(in srgb, var(--accent) 7%, var(--surface-raised));
+}
+
+.split-create-dialog__row:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.split-create-dialog__row.is-active {
+  border-color: var(--accent);
+}
+
+.split-create-dialog__row-title {
+  font-size: var(--type-14);
+  font-weight: 600;
+}
+
+.split-create-dialog__row-check {
+  color: var(--accent);
+}
+
+.split-create-dialog__row-meta {
+  color: var(--text-secondary);
+  font-size: var(--type-12);
+}
+
+/* ============================================================
+   S1: пресеты сплита и схема подходов в дне
+   ============================================================ */
+.split-preset-list {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.split-preset-option {
+  align-items: flex-start;
+  background: var(--surface);
+  border: var(--border-width) solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  text-align: left;
+  transition:
+    border-color var(--duration-micro) var(--ease-out),
+    background-color var(--duration-micro) var(--ease-out);
+}
+
+.split-preset-option:hover {
+  border-color: var(--border);
+}
+
+.split-preset-option.is-active {
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+  border-color: var(--accent);
+}
+
+.split-preset-option__title {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  font-size: var(--type-14);
+  font-weight: 600;
+  gap: var(--space-2);
+}
+
+.split-preset-option__badge {
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-pill);
+  color: var(--text-secondary);
+  font-size: var(--type-12);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  padding: 0 var(--space-2);
+  text-transform: uppercase;
+}
+
+.split-preset-option__summary {
+  color: var(--text-secondary);
+  font-size: var(--type-12);
+  line-height: 1.45;
+}
+
+.split-exercise-card__scheme {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.split-exercise-card__scheme-title {
+  color: var(--text-secondary);
+  font-size: var(--type-12);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.split-scheme-stepper {
+  align-items: center;
+  background: var(--surface);
+  border: var(--border-width) solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  gap: var(--space-1);
+  padding: 2px var(--space-2);
+}
+
+.split-scheme-stepper__label {
+  color: var(--text-secondary);
+  font-size: var(--type-12);
+}
+
+.split-scheme-stepper__btn {
+  align-items: center;
+  background: var(--surface-raised);
+  border: var(--border-width) solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  color: var(--text);
+  cursor: pointer;
+  display: inline-flex;
+  font-size: var(--type-16, 16px);
+  height: 44px;
+  justify-content: center;
+  line-height: 1;
+  min-width: 44px;
+  padding: 0;
+  width: 44px;
+}
+
+.split-scheme-stepper__btn:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+.split-scheme-stepper__value {
+  font-size: var(--type-14);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  min-width: 1.25rem;
+  text-align: center;
+}
+
+.split-exercise-card__scheme-reset {
+  background: none;
+  border: 0;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: var(--type-12);
+  min-height: 44px;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ============================================================
+   S3: связка двух упражнений дня
+   ============================================================ */
+.split-exercise-card__pair {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.split-exercise-card__pair-label {
+  align-items: center;
+  color: var(--text-secondary);
+  display: inline-flex;
+  font-size: var(--type-12);
+  gap: var(--space-2);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.split-exercise-card__pair-select {
+  background: var(--surface);
+  border: var(--border-width) solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-size: var(--type-14);
+  min-height: 44px;
+  padding: 0 var(--space-2);
+  text-transform: none;
+}
+
+.split-exercise-card__pair-hint {
+  color: var(--text-secondary);
+  font-size: var(--type-12);
+}
+
+/* S1-остаток: пометка «из пресета» в списке сплитов */
+.ew-option-badge {
+  color: var(--text-secondary);
+  font-size: var(--type-12, 12px);
+  margin-left: var(--space-2);
+  opacity: 0.8;
+}
+
+/* S1-остаток: мягкие подсказки по объёму дня */
+.split-day-card__volume-hint {
+  margin: 8px 0 0;
+  padding: 6px 10px;
+  border-left: 2px solid var(--text-secondary);
+  background: color-mix(in srgb, var(--text-secondary) 6%, transparent);
+  color: var(--text-secondary);
+  font-size: var(--type-12, 12px);
+  line-height: 1.45;
+}

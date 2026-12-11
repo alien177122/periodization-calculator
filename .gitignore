@@ -1,0 +1,153 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+desktop-dist
+dist-ssr
+*.local
+.env
+.env.*
+!.env*.example
+docker-data/
+gym.db
+gym.db.*
+*.sqlite
+.blackbox/
+workspace-files/
+.skillspector-reports/
+
+# Local personal notes / scratch briefs
+TODO.md
+TODO_GRADIENT.md
+BLACKBOXAI.md
+PROJECT_ANALYSIS.md
+CLAUDE.md
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.expo/
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Fastlane / native (paths under _archive-non-web after 2026-08-27)
+vendor/bundle/
+_archive-non-web/fastlane/report.xml
+_archive-non-web/fastlane/Preview.html
+_archive-non-web/fastlane/screenshots
+_archive-non-web/fastlane/test_output
+
+_archive-non-web/ios/App/Pods/
+_archive-non-web/ios/App/build/
+_archive-non-web/ios/DerivedData/
+_archive-non-web/android/.gradle/
+_archive-non-web/android/app/build/
+_archive-non-web/android/build/
+_archive-non-web/android/local.properties
+# Note: `_archive-non-web/` itself is NOT ignored — move is visible in git.
+
+# Local dev caches and credentials (never commit)
+.sofa/
+.vite/
+.playwright-mcp/
+playwright-report/
+test-results/
+scripts/__pycache__/
+*.keystore
+*.jks
+*.p12
+debug.keystore
+
+# Dev screenshots and artifacts (not for repo)
+iphone-*.png
+preview-*.png
+split-stepper-*.png
+olx_*.png
+screenshot-*.png
+mobile_390*.png
+
+# Wallpaper pipeline intermediates (4× PNG — large; delivery in public/backgrounds/)
+public/backgrounds/intermediate/
+
+# Agent / browser QA artifacts (local only)
+.logs/
+.codex-tmp/
+audit/
+data/state_store.db/
+data/stream_store/
+VENUS-AGENT-LOG.md
+_extracted/
+agent/
+
+# Alternate package managers (canon: npm / package-lock.json)
+yarn.lock
+bun.lock
+pnpm-lock.yaml
+
+# Dev helper scripts (local-only)
+scripts/dev-set-password.mjs
+
+# Local YouTube audio extracts for Theory reading articles (not for git)
+data/reading-audio/*.m4a
+data/reading-audio/*.mp3
+data/reading-audio/*.wav
+data/reading-audio/*.mp4
+data/reading-audio/*.vtt
+
+
+# Sibling canon (2026-09-08)
+# Real trees live in ../React_Project_Журнал_Сплит.canon
+# Root audit, _archive-non-web, memory-bank are symlinks. Canon is outside this repo and is not versioned.
+# memory-bank was tracked; do not commit this swap until that is an explicit decision.
+*.secret.md
+
+# — Agent workspaces & local archives (untracked 2026-11-07, decision owner ee3474ab) —
+# Файлы остаются на диске и в истории git; индекс больше их не содержит.
+canon/
+/imagePhone/
+/_archive-non-web
+/audit
+/memory-bank
+.claude/
+.cursor/
+.codex/
+.claire/
+.agents/
+.obsidian/
+prompts/
+subagents/
+skills-lock.json
+.mcp.json
+
+# — Локальные QA-артефакты и захваты экрана (2026-11-07) —
+brag-output-*/
+.hallmark/
+.hyperframes/
+previews/
+_tmp_etalon_screenshots.mjs
+**/.cap-ios-deps/
+*.local-shot.png
+
+# — Релизные tarball (исходники остаются в истории, бинарники — вне git) —
+releases/**/*.tar.gz
+
+# — CI-workflow: создан локально, но требует OAuth-скоуп `workflow` для пуша
+# (gh auth refresh -s workflow). Файл остаётся на диске и в истории git. —
+.github/workflows/ci.yml
+
+# — Кэхи инструментов —
+__pycache__/
+*.pyc
+*.pyo

@@ -1,0 +1,146 @@
+/* === Scroll-reveal / stagger tokens ===
+ * Core easings (--ease-out, --ease-in-out, --ease-micro) live in variables.css.
+ * Only the extra-long reveal durations and layout-specific values are defined here.
+ */
+:root {
+  --dur-fast: var(--duration-short); /* 250ms */
+  --dur-medium: var(--duration-long); /* 600ms */
+  --dur-slow: 800ms;
+  --dur-slower: 1200ms;
+
+  /* Aliases kept so existing rules keep working without churn */
+  --ease-reveal: var(--ease-out);
+  --ease-standard: var(--ease-in-out);
+
+  --reveal-offset-y: 24px;
+  --stagger-base-delay: 80ms;
+}
+
+/* === RevealSection === */
+.reveal-section {
+  opacity: 0;
+  transform: translate3d(0, var(--reveal-offset-y), 0);
+  transition:
+    opacity var(--dur-slow) var(--ease-reveal),
+    transform var(--dur-slow) var(--ease-reveal);
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* === StaggerGrid === */
+.stagger-grid > * {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition:
+    opacity var(--dur-medium) var(--ease-reveal),
+    transform var(--dur-medium) var(--ease-reveal);
+}
+
+.stagger-grid.is-visible > * {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.stagger-grid.is-visible > *:nth-child(1) {
+  transition-delay: 0ms;
+}
+.stagger-grid.is-visible > *:nth-child(2) {
+  transition-delay: calc(var(--stagger-base-delay) * 1);
+}
+.stagger-grid.is-visible > *:nth-child(3) {
+  transition-delay: calc(var(--stagger-base-delay) * 2);
+}
+.stagger-grid.is-visible > *:nth-child(4) {
+  transition-delay: calc(var(--stagger-base-delay) * 3);
+}
+.stagger-grid.is-visible > *:nth-child(5) {
+  transition-delay: calc(var(--stagger-base-delay) * 4);
+}
+.stagger-grid.is-visible > *:nth-child(6) {
+  transition-delay: calc(var(--stagger-base-delay) * 5);
+}
+.stagger-grid.is-visible > *:nth-child(7) {
+  transition-delay: calc(var(--stagger-base-delay) * 6);
+}
+.stagger-grid.is-visible > *:nth-child(8) {
+  transition-delay: calc(var(--stagger-base-delay) * 7);
+}
+.stagger-grid.is-visible > *:nth-child(9) {
+  transition-delay: calc(var(--stagger-base-delay) * 8);
+}
+.stagger-grid.is-visible > *:nth-child(n + 10) {
+  transition-delay: calc(var(--stagger-base-delay) * 9);
+}
+
+/* === TimelineConnector === */
+.timeline-connector {
+  position: relative;
+  padding-left: 32px;
+}
+
+.timeline-connector::before {
+  content: '';
+  position: absolute;
+  left: 10px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: var(--timeline-gradient, linear-gradient(to bottom, #ffb020, #5ba4ff, #3affb8));
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform var(--dur-slower) var(--ease-reveal);
+}
+
+.timeline-connector.is-visible::before {
+  transform: scaleY(1);
+}
+
+/* Timeline step */
+.timeline-step {
+  position: relative;
+  padding: 0 0 24px 20px;
+}
+
+.timeline-step:last-child {
+  padding-bottom: 0;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -26px;
+  top: 4px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--text) 8%, transparent);
+}
+
+/* === Hover micro-interactions === */
+.reveal-card {
+  transition:
+    transform var(--dur-fast) var(--ease-micro),
+    box-shadow var(--dur-fast) var(--ease-standard);
+}
+
+.reveal-card:hover {
+  transform: translate3d(0, -4px, 0);
+  box-shadow:
+    0 12px 24px rgba(0, 0, 0, 0.25),
+    0 0 0 1px color-mix(in srgb, var(--text) 5%, transparent);
+}
+
+/* === Reduced motion === */
+@media (prefers-reduced-motion: reduce) {
+  .reveal-section,
+  .stagger-grid > *,
+  .timeline-connector::before,
+  .reveal-card {
+    transition: none !important;
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

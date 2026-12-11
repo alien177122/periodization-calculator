@@ -1,0 +1,624 @@
+.progression-controls {
+  background: var(--card);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px rgba(0, 0, 0, 0.08);
+  margin-bottom: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+}
+
+.progression-controls__row {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  justify-content: center;
+  min-height: 36px;
+}
+
+.progression-controls__label {
+  color: var(--text-secondary);
+  flex: 0 0 auto;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.progression-controls__actions {
+  align-items: center;
+  display: flex;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  justify-content: center;
+  min-width: 0;
+}
+
+.progression-controls__segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.progression-controls__option {
+  appearance: none;
+  background: var(--surface-raised);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  min-height: 32px;
+  padding: var(--space-2) var(--space-3);
+  transition:
+    background var(--duration-micro) var(--ease-micro),
+    border-color var(--duration-micro) var(--ease-micro),
+    color var(--duration-micro) var(--ease-micro);
+}
+
+@media (hover: hover) {
+  .progression-controls__option:hover {
+    border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+  }
+}
+
+.progression-controls__option:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+.progression-controls__option.is-active {
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface-raised));
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
+  color: var(--text-strong);
+}
+
+.progression-pyramid-help {
+  align-items: center;
+  appearance: none;
+  background: transparent;
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: inline-flex;
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 600;
+  gap: var(--space-2);
+  min-height: 32px;
+  padding: var(--space-2) var(--space-3);
+  transition:
+    border-color var(--duration-micro) var(--ease-micro),
+    color var(--duration-micro) var(--ease-micro);
+}
+
+@media (hover: hover) {
+  .progression-pyramid-help:hover {
+    border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+    color: var(--text);
+  }
+}
+
+.progression-pyramid-help:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+.progression-pyramid-help__icon {
+  color: var(--accent);
+  font-size: 14px;
+  line-height: 1;
+}
+
+.progression-dialog-backdrop {
+  align-items: center;
+  background: color-mix(in srgb, var(--bg) 55%, transparent);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  /* Tab bar + home indicator — keep sheet fully readable on iPhone */
+  padding: max(var(--space-4), env(safe-area-inset-top, 0px)) var(--space-4)
+    max(var(--space-4), calc(4.5rem + env(safe-area-inset-bottom, 0px)));
+  position: fixed;
+  z-index: 1200;
+}
+
+.progression-dialog {
+  animation: progressionDialogIn 280ms var(--ease-out) both;
+  background: var(--card);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    0 8px 24px rgba(0, 0, 0, 0.12);
+  max-height: min(88dvh, 640px);
+  max-width: 480px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-5);
+  width: 100%;
+}
+
+.progression-dialog__head {
+  align-items: flex-start;
+  display: flex;
+  gap: var(--space-3);
+  justify-content: space-between;
+  margin-bottom: var(--space-4);
+}
+
+.progression-dialog__eyebrow {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.progression-dialog__title {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+  margin-top: var(--space-1);
+}
+
+.progression-dialog__close {
+  appearance: none;
+  background: var(--surface-raised);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  cursor: pointer;
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 600;
+  min-height: 36px;
+  padding: var(--space-2) var(--space-3);
+}
+
+.progression-dialog__steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.progression-dialog__step {
+  align-items: flex-start;
+  background: var(--surface-raised);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-md);
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-3);
+}
+
+.progression-dialog__step-num {
+  align-items: center;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  border-radius: var(--radius-sm);
+  color: var(--accent);
+  display: inline-flex;
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 600;
+  height: 28px;
+  justify-content: center;
+  width: 28px;
+}
+
+.progression-dialog__step h3 {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.progression-dialog__step p {
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.5;
+  margin-top: var(--space-1);
+}
+
+.progression-dialog__note {
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.5;
+  margin-top: var(--space-4);
+}
+
+@keyframes progressionDialogIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Calculator tab preset picker — Theory/calc tokens (see calc-test-approach-standard) */
+.ta-shell--calc-settings .progression-controls.program-settings {
+  --text-primary: var(--ta-text, #f3efe6);
+  --text-secondary: var(--ta-text-muted, #99a1ad);
+  --color-accent: var(--ta-calc-accent, var(--ta-sec-01));
+  --surface-elevated: var(--ta-surface-2, #1c222c);
+  --border-subtle: var(--ta-calc-border, var(--ta-border, #232934));
+  --shadow-elevated:
+    0 1px 0 color-mix(in srgb, var(--text-inverse) 4%, transparent) inset,
+    0 8px 24px -12px color-mix(in srgb, #000 48%, transparent);
+
+  background: var(--ta-calc-surface, var(--ta-surface-1));
+  border: var(--border-width) solid var(--border-subtle);
+  border-radius: 16px;
+  margin-bottom: var(--space-4);
+  padding: clamp(1rem, 3vw, 1.25rem) clamp(1rem, 3vw, 1.5rem);
+}
+
+.ta-shell--calc-settings .program-settings__label,
+.ta-shell--calc-settings .progression-controls__label {
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.ta-shell--calc-settings .progression-controls__option {
+  background: var(--surface-elevated);
+  border: var(--border-width) solid var(--border-subtle);
+  border-radius: 12px;
+  box-shadow: var(--shadow-elevated);
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  transition:
+    background 200ms cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),
+    color 200ms cubic-bezier(0.4, 0, 0.2, 1),
+    transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ta-shell--calc-settings .progression-controls__option:hover {
+    border-color: color-mix(in srgb, var(--color-accent) 35%, var(--border-subtle));
+  }
+}
+
+.ta-shell--calc-settings .progression-controls__option:active {
+  opacity: 0.88;
+  transform: scale(0.99);
+}
+
+.ta-shell--calc-settings .progression-controls__option:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--ta-bg),
+    0 0 0 4px color-mix(in srgb, var(--color-accent) 72%, transparent);
+  outline: none;
+}
+
+.ta-shell--calc-settings .progression-controls__option.is-active {
+  background: color-mix(in srgb, var(--color-accent) 14%, var(--surface-elevated));
+  border-color: color-mix(in srgb, var(--color-accent) 50%, var(--border-subtle));
+  color: var(--text-primary);
+}
+
+.ta-shell--calc-settings .program-settings__hint {
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Calculator preset picker — aligned label/control columns */
+.program-settings__fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.program-settings__field {
+  align-items: start;
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: minmax(108px, 132px) minmax(0, 1fr);
+}
+
+.program-settings__label {
+  padding-top: var(--space-2);
+}
+
+.program-settings__control {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.program-settings .progression-controls__actions {
+  justify-content: flex-start;
+  width: 100%;
+}
+
+.program-settings__hint {
+  color: var(--text-secondary, var(--muted));
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 0;
+  max-width: 52ch;
+}
+
+@media (max-width: 480px) {
+  .ta-shell--calc-settings .progression-controls.program-settings {
+    padding: 12px;
+  }
+
+  .progression-controls__row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .progression-controls__actions {
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  .program-settings__field {
+    gap: var(--space-2);
+    grid-template-columns: 1fr;
+  }
+
+  .program-settings__label {
+    padding-top: 0;
+  }
+
+  .program-settings__hint {
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progression-dialog {
+    animation: none !important;
+  }
+
+  .ta-shell--calc-settings .progression-controls__option:active {
+    transform: none;
+  }
+}
+
+/* Inline progression preview below preset picker — horizontal sibling of .ta-period etalon */
+.ta-shell--calc-settings .progression-controls.program-settings .progression-preview {
+  background: var(--ta-preview-bg, #000000);
+  border: var(--border-width) solid var(--ta-calc-border, var(--ta-border));
+  border-radius: 16px;
+  margin: var(--space-4) 0 0;
+  padding: var(--space-4);
+}
+
+.ta-shell--calc-settings .progression-preview.ta-period {
+  margin-bottom: 0;
+}
+
+/* Collapsible preview — default closed, slide-down via grid 0fr/1fr */
+.ta-shell--calc-settings .progression-preview__details {
+  display: block;
+}
+
+.ta-shell--calc-settings .progression-preview__summary {
+  align-items: center;
+  cursor: pointer;
+  display: flex;
+  gap: var(--space-3);
+  justify-content: space-between;
+  list-style: none;
+  min-height: 44px;
+  padding: var(--space-1) 0;
+  user-select: none;
+}
+
+.ta-shell--calc-settings .progression-preview__summary::-webkit-details-marker {
+  display: none;
+}
+
+.ta-shell--calc-settings .progression-preview__summary::after {
+  border-bottom: 2px solid var(--ta-text-muted, #99a1ad);
+  border-right: 2px solid var(--ta-text-muted, #99a1ad);
+  content: '';
+  flex-shrink: 0;
+  height: 8px;
+  margin-left: var(--space-2);
+  transform: rotate(45deg);
+  transition: transform 280ms cubic-bezier(0.4, 0, 0.2, 1);
+  width: 8px;
+}
+
+.ta-shell--calc-settings .progression-preview__details[open] .progression-preview__summary::after {
+  transform: rotate(225deg);
+}
+
+.ta-shell--calc-settings .progression-preview__summary:focus-visible {
+  border-radius: 8px;
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--ta-bg),
+    0 0 0 4px color-mix(in srgb, var(--ta-calc-accent, var(--ta-sec-01)) 72%, transparent);
+}
+
+.ta-shell--calc-settings .progression-preview__summary-text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.ta-shell--calc-settings .progression-preview__summary-action {
+  color: var(--ta-text-muted, #99a1ad);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.ta-shell--calc-settings .progression-preview__summary-title {
+  color: var(--ta-text, #f3efe6);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.ta-shell--calc-settings .progression-preview__summary-meta {
+  color: var(--ta-text-muted, #99a1ad);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.ta-shell--calc-settings .progression-preview__content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 280ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ta-shell--calc-settings .progression-preview__details[open] .progression-preview__content {
+  grid-template-rows: 1fr;
+}
+
+.ta-shell--calc-settings .progression-preview__inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.ta-shell--calc-settings .progression-preview__details[open] .progression-preview__inner {
+  padding-top: var(--space-3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ta-shell--calc-settings .progression-preview__content,
+  .ta-shell--calc-settings .progression-preview__summary::after {
+    transition: none;
+  }
+}
+
+@supports not (grid-template-rows: 0fr) {
+  .ta-shell--calc-settings .progression-preview__content {
+    transition: none;
+  }
+}
+
+.ta-shell--calc-settings .progression-preview .ta-period__bar.is-deload {
+  opacity: 0.55;
+}
+
+.ta-shell--calc-settings .progression-preview .ta-period-week.is-deload {
+  border-color: var(--ta-sec-03);
+}
+
+.ta-shell--calc-settings .progression-preview .ta-period-week.is-deload em {
+  color: var(--ta-sec-03);
+}
+
+/* Week listbox: нед / кг / схема / повт / фаза (справа, цвет фазы) */
+.ta-shell--calc-settings .progression-preview .ta-period__weeks--preview {
+  margin-top: var(--space-3);
+}
+
+.ta-shell--calc-settings .progression-preview .ta-period-week {
+  grid-template-columns: 54px minmax(72px, 1fr) 72px 72px minmax(96px, 140px);
+}
+
+.ta-shell--calc-settings .progression-preview .ta-period-week em {
+  color: var(--phase-color, var(--ta-text-dim));
+  font-size: 14px;
+  font-weight: 600;
+  justify-self: end;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .ta-shell--calc-settings .progression-controls.program-settings .progression-preview {
+    padding: var(--space-3);
+    border-radius: 12px;
+    margin-top: var(--space-3);
+  }
+
+  /* On mobile screens, collapse to a clean 2-column layout to prevent horizontal scroll */
+  .ta-shell--calc-settings .progression-preview .ta-period__weeks--preview {
+    overflow-x: visible;
+  }
+
+  .ta-shell--calc-settings .progression-preview .ta-period-week {
+    grid-template-columns: 1fr 1fr;
+    min-width: 0;
+    gap: var(--space-2) var(--space-4);
+    padding: var(--space-3);
+  }
+
+  .ta-shell--calc-settings .progression-preview .ta-period-week > *:nth-child(even) {
+    text-align: right;
+    justify-self: end;
+  }
+
+  .ta-shell--calc-settings .progression-preview .ta-period-week em {
+    grid-column: 1 / -1;
+    justify-self: start;
+    font-size: 12px;
+    margin-top: var(--space-1);
+  }
+}
+
+.ta-shell--calc-settings .progression-preview__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-bottom: var(--space-3);
+}
+
+.ta-shell--calc-settings .progression-preview__details:not([open]) .progression-preview__head {
+  display: none;
+}
+
+.ta-shell--calc-settings .progression-preview__title {
+  color: var(--ta-text, #f3efe6);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.ta-shell--calc-settings .progression-preview__meta {
+  color: var(--ta-text-muted, #99a1ad);
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.ta-shell--calc-settings .progression-preview__note {
+  color: var(--ta-text-muted, #99a1ad);
+  font-size: 14px;
+  line-height: 1.5;
+  margin: var(--space-1) 0 0;
+  max-width: 56ch;
+}
+
+.ta-shell--calc-settings .progression-preview__sr-only {
+  border: 0;
+  clip: rect(0 0 0 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}

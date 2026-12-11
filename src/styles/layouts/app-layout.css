@@ -1,0 +1,969 @@
+/* CONNECTION */
+.connection-status {
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 4px 16px;
+  padding-top: calc(4px + env(safe-area-inset-top, 0px));
+  background: var(--bg);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  text-align: start;
+}
+
+@supports (padding: env(safe-area-inset-top)) {
+  #root .connection-status {
+    padding-top: 4px;
+  }
+}
+
+.connection-status--online {
+  color: var(--color-success, #3f9d62);
+}
+
+.connection-status--offline {
+  color: var(--text-secondary);
+}
+
+.connection-status--pending,
+.connection-status--syncing {
+  color: var(--color-warning, #d97706);
+}
+
+/* SECTION */
+.section {
+  margin-bottom: 56px;
+}
+.section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: var(--border-width-hairline) solid var(--border);
+}
+.section-num {
+  font-family: var(--font-system);
+  font-size: 12px;
+  color: var(--accent);
+  letter-spacing: 0.2em;
+}
+.section-title {
+  font-family: var(--font-system);
+  font-size: 32px;
+  letter-spacing: 0.05em;
+  color: var(--text-strong);
+}
+
+/* USER BAR */
+.user-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  row-gap: var(--space-2);
+  margin-block: 0;
+  padding: var(--space-4) var(--space-5);
+  background: var(--glass-bg-card);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: var(--border-width) solid var(--glass-border);
+  border-radius: var(--glass-radius-inner);
+  box-shadow: var(--glass-shadow);
+}
+.user-bar-identity {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  flex: 0 1 auto;
+}
+.user-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+  margin-left: auto;
+}
+.user-bar-label {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.user-bar-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-strong);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.user-bar .btn-sm {
+  letter-spacing: 0;
+  min-height: 44px;
+  min-width: 44px;
+  height: auto;
+  aspect-ratio: auto;
+  padding: 0 12px;
+  font-size: var(--type-12);
+  border-radius: var(--radius-sm);
+  text-transform: none;
+  white-space: nowrap;
+}
+.user-bar__billing-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  font-size: var(--type-12);
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--glass-radius-badge);
+}
+.user-bar .btn-ghost {
+  background: var(--overlay-subtle);
+  border-color: var(--border-subtle);
+  color: var(--text-soft);
+}
+@media (max-width: 480px) {
+  /* Держим шапку в одну строку и разводим элементы по всей ширине:
+     имя слева, действия — по центру и справа. */
+  .user-bar {
+    flex-wrap: nowrap;
+  }
+  .user-bar-actions {
+    display: contents;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .user-bar .btn-ghost:hover {
+    background: var(--overlay-soft);
+    border-color: var(--border);
+    color: var(--text-strong);
+  }
+}
+
+/* INPUTS LAYOUT */
+.input-grid {
+  display: grid;
+  grid-template-columns: minmax(220px, 2fr) minmax(110px, 1fr) minmax(110px, 1fr) auto;
+  gap: 12px;
+  align-items: end;
+}
+@media (max-width: 600px) {
+  .input-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .input-grid > :first-child,
+  .input-grid > :last-child {
+    grid-column: 1 / -1;
+  }
+}
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* TABLE SCROLL */
+.table-scroll {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.scrollable-container {
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.horizontal-snap {
+  overflow-x: auto;
+  overscroll-behavior-x: none;
+  scroll-snap-type: x mandatory;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tabs-scroll {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  touch-action: pan-x;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tabs-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.tab-item {
+  flex-shrink: 0;
+  scroll-snap-align: start;
+}
+
+/* ===== TAB BAR ===== */
+.tab-bar.ta-mode-nav {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: var(--border-width) solid var(--glass-border);
+  border-radius: var(--glass-radius-panel);
+  box-shadow: var(--glass-shadow);
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--space-1, 4px);
+  isolation: isolate;
+  margin: 0 0 24px;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  padding: var(--space-1, 4px);
+  /* position from .app-shell__nav — sticky (desktop) / fixed (mobile); do not set relative here */
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tab-bar.ta-mode-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.tab-btn {
+  align-items: center;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  color: var(--ta-text-dim, var(--muted));
+  cursor: pointer;
+  display: flex;
+  flex: 1 1 0;
+  font-family: var(
+    --ta-display-font,
+    -apple-system,
+    BlinkMacSystemFont,
+    'SF Pro Display',
+    'Inter Display',
+    'Inter',
+    system-ui,
+    sans-serif
+  );
+  font-size: var(--type-12, 12px);
+  font-weight: 600;
+  justify-content: center;
+  letter-spacing: 0;
+  line-height: 1.2;
+  min-height: 44px;
+  min-width: max(4.75rem, min-content);
+  overflow: visible;
+  padding: var(--space-2, 8px);
+  position: relative;
+  scroll-snap-align: center;
+  text-align: center;
+  touch-action: manipulation;
+  transition:
+    color var(--ta-duration-micro, var(--duration-micro)) var(--ta-ease-micro, var(--ease-micro)),
+    opacity var(--ta-duration-micro, var(--duration-micro)) var(--ta-ease-micro, var(--ease-micro)),
+    transform var(--ta-duration-micro, var(--duration-micro))
+      var(--ta-ease-micro, var(--ease-micro));
+}
+.tab-btn::before {
+  background: var(--ta-surface-2, var(--surface-raised));
+  border: var(--border-width-hairline) solid var(--border-subtle, rgba(255, 255, 255, 0.1));
+  border-radius: inherit;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ta-text, var(--text)) 5%, transparent);
+  content: '';
+  inset: 0;
+  opacity: 0;
+  position: absolute;
+  transform: scale(0.98);
+  transition:
+    opacity var(--ta-duration-micro, var(--duration-short)) var(--ta-ease, var(--ease-out)),
+    transform var(--ta-duration-micro, var(--duration-short)) var(--ta-ease, var(--ease-out));
+  z-index: -1;
+}
+.tab-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ta-calc-accent, var(--accent)) 24%, transparent);
+}
+.tab-btn-label,
+.tab-btn-meta {
+  position: relative;
+  z-index: 1;
+}
+.tab-btn-stack {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1, 4px);
+  justify-content: center;
+  max-width: 100%;
+  min-width: 0;
+  padding-block: var(--space-2, 8px);
+}
+
+.tab-btn-icon {
+  align-items: center;
+  color: inherit;
+  display: inline-flex;
+  flex-shrink: 0;
+  justify-content: center;
+  line-height: 0;
+  transition: color var(--ta-duration-micro, var(--duration-micro))
+    var(--ta-ease-micro, var(--ease-micro));
+}
+
+.tab-btn-icon__svg {
+  display: block;
+  height: 16px;
+  width: 16px;
+}
+
+.tab-active .tab-btn-icon {
+  color: var(--ta-calc-accent, var(--accent));
+}
+.tab-btn:has(.tab-btn-meta) {
+  min-width: 5.5rem;
+}
+.tab-btn-label {
+  display: block;
+  max-width: 100%;
+  overflow: visible;
+  text-overflow: clip;
+  white-space: nowrap;
+}
+.tab-btn-meta {
+  align-items: center;
+  background: color-mix(in srgb, var(--ta-text-muted, var(--muted)) 10%, transparent);
+  border: var(--border-width) solid var(--ta-border, var(--border));
+  border-radius: var(--glass-radius-badge, 6px);
+  color: var(--ta-text-dim, var(--muted));
+  display: inline-flex;
+  flex-shrink: 0;
+  font-size: var(--type-12, 12px);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  line-height: 1.2;
+  padding: var(--space-1, 4px) var(--space-2, 8px);
+}
+
+@media (min-width: 900px) {
+  .tab-bar.ta-mode-nav {
+    display: grid;
+    gap: 4px;
+    grid-template-columns: repeat(2, minmax(5.5rem, 1fr));
+    margin: 0 auto 40px;
+    max-width: 720px;
+    overflow-x: visible;
+    scroll-snap-type: none;
+  }
+
+  .tab-btn {
+    flex: initial;
+    font-size: 16px;
+    line-height: 1.2;
+    min-height: 64px;
+    min-width: 0;
+    overflow: hidden;
+    padding: 12px 18px;
+  }
+
+  .tab-btn-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+@media (hover: hover) {
+  .tab-btn:hover {
+    color: var(--ta-text-muted, var(--text-soft));
+  }
+  .tab-btn:not(.tab-locked):hover {
+    transform: translateY(-1px);
+  }
+}
+.tab-btn:active {
+  transform: scale(0.98);
+}
+.tab-active {
+  color: var(--ta-text, var(--text));
+}
+.tab-active::before {
+  border-color: color-mix(
+    in srgb,
+    var(--ta-calc-accent, var(--accent)) 28%,
+    var(--border-subtle, rgba(255, 255, 255, 0.1))
+  );
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ta-text, var(--text)) 6%, transparent);
+  opacity: 1;
+  transform: scale(1);
+}
+.tab-locked {
+  color: var(--ta-text-dim, var(--muted));
+  cursor: not-allowed;
+  opacity: 0.58;
+}
+.tab-locked .tab-btn-meta {
+  color: var(--ta-text-dim, var(--muted));
+}
+.tab-locked:hover {
+  color: var(--ta-text-dim, var(--muted));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab-btn,
+  .tab-btn::before {
+    transition: none !important;
+  }
+  .tab-btn,
+  .tab-btn:hover,
+  .tab-btn:active {
+    transform: none !important;
+  }
+}
+.tab-locked .tab-btn-meta {
+  color: var(--ta-text-dim, var(--muted));
+}
+.tab-locked:hover {
+  color: var(--ta-text-dim, var(--muted));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab-btn,
+  .tab-btn::before {
+    transition: none !important;
+  }
+  .tab-btn,
+  .tab-btn:hover,
+  .tab-btn:active {
+    transform: none !important;
+  }
+}
+
+/* ===== TRAINING PROGRESS BAR =====
+ * ProgressHeader sits outside SectionBlock. At ≤899px the stack is full-bleed
+ * (padding-inline: 0) so this block must carry the same 16px gutter as
+ * .ta-calc-section__inner — otherwise both label spans and the bar hug the edges.
+ */
+.training-progress {
+  box-sizing: border-box;
+  margin-bottom: 32px;
+  min-width: 0;
+  padding-inline: max(var(--space-4), var(--sal)) max(var(--space-4), var(--sar));
+  width: 100%;
+}
+@media (min-width: 900px) {
+  /* Desktop stack already applies --ta-section-inset; don't double-pad. */
+  .training-progress {
+    padding-inline: 0;
+  }
+}
+.training-progress-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+  min-width: 0;
+}
+.training-progress-label > span:first-child {
+  min-width: 0;
+}
+.training-progress-label > span:last-child {
+  flex-shrink: 0;
+  text-align: right;
+  white-space: nowrap;
+}
+.training-progress-bar {
+  height: 6px;
+  background: var(--surface);
+  border: var(--border-width) solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  min-width: 0;
+}
+.training-progress-fill {
+  height: 100%;
+  width: 100%;
+  background: var(--accent);
+  border-radius: 8px;
+  transform-origin: left center;
+  transform: scaleX(var(--progress, 0));
+  transition: transform var(--duration-medium) var(--ease-out);
+  min-width: 0;
+}
+
+/* Next day label */
+.next-day-label {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+/* ===== LOCKED VIEW ===== */
+.locked-view {
+  text-align: center;
+  padding: 64px 20px;
+}
+.locked-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+.locked-title {
+  font-family: var(--font-system);
+  font-size: 24px;
+  letter-spacing: 0.05em;
+  color: var(--text-strong);
+  margin-bottom: 8px;
+}
+.locked-desc {
+  font-size: 12px;
+  color: var(--muted);
+  max-width: 420px;
+  margin: 0 auto 24px;
+  line-height: 1.6;
+}
+.locked-missing {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 320px;
+  margin: 0 auto;
+}
+.locked-missing-item {
+  font-size: 12px;
+  color: var(--red);
+  font-weight: 400;
+}
+
+/* ===== PROGRAM COMPLETE ===== */
+.program-complete {
+  text-align: center;
+  padding: 48px 20px;
+  background: var(--card);
+  border: var(--border-width) solid var(--border);
+  border-radius: 8px;
+}
+.program-complete-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+.program-complete-title {
+  font-family: var(--font-system);
+  font-size: 32px;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+.program-complete-stat {
+  font-family: var(--font-system);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  letter-spacing: var(--tracking-caps);
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+.program-complete-desc {
+  font-size: 12px;
+  color: var(--muted);
+  max-width: 440px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* ===== Mobile bottom tab bar (iOS-style) ===== */
+@media (max-width: 899px) {
+  /*
+   * Dock chrome (position, safe-area padding, glass fill) lives in ios-adaptation.css
+   * on `.app-shell > nav.tab-bar.ta-mode-nav.app-shell__nav` — do NOT reset padding /
+   * background here or the bar floats above a content gap on iPhone.
+   * This block only tunes inner tab layout (gap, buttons).
+   */
+  .app-shell > nav.tab-bar.ta-mode-nav.app-shell__nav {
+    gap: 0;
+    border-radius: 0;
+    overflow-x: visible;
+    scroll-snap-type: none;
+  }
+
+  .tab-btn {
+    border-radius: 4px;
+    flex: 1 1 0;
+    min-height: 64px;
+    min-width: 0;
+    padding: var(--space-2, 8px) var(--space-1, 4px);
+  }
+
+  .tab-btn::before {
+    inset: var(--space-1, 4px);
+    border-radius: 4px;
+  }
+
+  .tab-btn-icon__svg {
+    height: 20px;
+    width: 20px;
+  }
+
+  .tab-btn-label {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    line-height: 1.2;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .tab-btn-meta {
+    font-size: 12px;
+    padding: 4px 8px;
+  }
+}
+
+/* ===== iPhone / mobile touch improvements ===== */
+@media (max-width: 430px) {
+  /* Layout — horizontal gutters owned by ≤899 full-bleed rule in ios-adaptation */
+  #root {
+    padding-top: max(32px, calc(var(--sat) + 16px));
+    padding-bottom: max(32px, var(--sab));
+  }
+
+  #root:has(.app-shell) {
+    padding-left: max(0px, var(--sal));
+    padding-right: max(0px, var(--sar));
+    padding-bottom: 0;
+  }
+
+  /* Hero — заголовок не обрезается */
+  .hero {
+    margin-bottom: 28px;
+    padding-left: 16px;
+  }
+  .hero h1 {
+    font-size: 32px;
+    letter-spacing: 0;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  .hero-label {
+    font-size: 12px;
+    letter-spacing: 0.25em;
+    margin-bottom: 8px;
+  }
+  .hero p {
+    font-size: 12px;
+    line-height: 1.5;
+    max-width: 100%;
+  }
+
+  /* Auth */
+  .auth-card {
+    padding: 24px 18px;
+    max-width: 100%;
+    border-radius: 8px;
+  }
+  .auth-tabs {
+    margin-bottom: 22px;
+  }
+  .auth-tab {
+    font-size: 16px;
+    padding: 10px 16px;
+  }
+
+  /* Inputs — 16px prevents iOS zoom */
+  .input-field {
+    padding: 14px;
+    font-size: 16px;
+    border-radius: 8px;
+  }
+  .input-label {
+    font-size: 12px;
+    letter-spacing: 0.15em;
+  }
+  .input-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  /* Buttons */
+  .btn {
+    padding: 14px 24px;
+    font-size: 12px;
+    border-radius: 8px;
+    min-height: 44px;
+  }
+  .btn-sm {
+    padding: 8px 14px;
+    font-size: 12px;
+  }
+  .btn-complete {
+    padding: 0.75rem 1.5rem;
+    font-size: 14px;
+    border-radius: 0.75rem;
+    min-height: 44px;
+  }
+
+  /* User bar */
+  .user-bar {
+    padding: 10px 12px;
+    margin-block: 0;
+    border-radius: 8px;
+    gap: 8px;
+  }
+  .user-bar-label {
+    font-size: 12px;
+    letter-spacing: 0.16em;
+  }
+  .user-bar-name {
+    font-size: 13px;
+  }
+  .user-bar .btn-sm {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 12px;
+    font-size: 12px;
+  }
+
+
+  /* Sections */
+  .section {
+    margin-bottom: 36px;
+  }
+  .section-header {
+    gap: 10px;
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+  }
+  .section-num {
+    font-size: 12px;
+  }
+  .section-title {
+    font-size: 20px;
+  }
+}
+
+/* iPhone SE / 8 / mini. */
+@media (max-width: 375px) {
+  #root {
+    padding-top: max(40px, calc(var(--sat) + 16px));
+  }
+
+  .hero h1 {
+    font-size: 40px;
+  }
+
+  .section-title {
+    font-size: 24px;
+  }
+}
+
+/* Current standard-width iPhones. Keep a fixed size instead of viewport-scaled type. */
+@media (min-width: 390px) and (max-width: 429px) {
+  .hero h1 {
+    font-size: 48px;
+  }
+}
+
+/* iPad portrait. */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .theory-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (orientation: landscape) and (max-width: 932px) {
+  /* Auth / guest may keep framed gutters; logged-in shell stays full-bleed */
+  #root:not(:has(.app-shell)) {
+    padding-left: max(24px, calc(var(--sal) + 16px));
+    padding-right: max(24px, calc(var(--sar) + 16px));
+  }
+}
+
+@media (min-width: 768px) and (pointer: coarse) {
+  .btn {
+    min-height: 48px;
+    min-width: 48px;
+  }
+}
+
+/* Tablet tabnav adjustments to prevent clipping */
+@media (min-width: 768px) and (max-width: 900px) {
+  .tab-btn {
+    font-size: 11px;
+    padding: 10px 6px;
+  }
+}
+
+
+/* APP DOCK — theme + account, pinned to the top-right corner.
+   One compact pill instead of a fixed toggle plus a floating account bar. */
+.app-dock {
+  position: fixed;
+  top: max(12px, var(--sat, env(safe-area-inset-top, 0px)));
+  right: max(12px, var(--sar, env(safe-area-inset-right, 0px)));
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  background: var(--glass-bg-card, color-mix(in srgb, var(--surface, #141415) 82%, transparent));
+  backdrop-filter: blur(var(--glass-blur, 12px));
+  -webkit-backdrop-filter: blur(var(--glass-blur, 12px));
+  border: 1px solid var(--border, var(--glass-border));
+  border-radius: var(--radius-md, 12px);
+  box-shadow: var(--glass-shadow, 0 4px 20px rgba(0, 0, 0, 0.2));
+}
+
+/* Theme toggle becomes an inline segment of the dock. */
+.app-dock .theme-toggle {
+  position: static;
+  top: auto;
+  right: auto;
+  left: auto;
+  z-index: auto;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 2px;
+}
+
+.app-dock .theme-toggle__track {
+  width: 48px;
+  height: 28px;
+  border-radius: 6px;
+}
+
+.app-dock .theme-toggle__thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+}
+
+.app-dock .theme-toggle__thumb.is-light {
+  transform: translateX(0);
+}
+
+.app-dock .theme-toggle__thumb.is-dark {
+  transform: translateX(20px);
+}
+
+.app-dock .theme-toggle:active .theme-toggle__thumb.is-dark {
+  transform: translateX(20px) scale(0.92);
+}
+
+/* Account controls ride inside the same pill — no second surface. */
+.app-dock .account-menu,
+.account-menu {
+  position: static;
+  z-index: auto;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0;
+  background: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 0;
+  box-shadow: none;
+}
+
+.account-menu__avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-left: 2px;
+  border-radius: var(--radius-sm, 8px);
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  color: var(--text-strong);
+  font-size: var(--type-12, 12px);
+  font-weight: 600;
+  text-transform: uppercase;
+  flex: 0 0 auto;
+}
+
+.account-menu__name {
+  font-size: var(--type-12, 12px);
+  font-weight: 600;
+  color: var(--text-secondary);
+  max-width: 72px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0 4px;
+}
+
+.account-menu__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  font-size: var(--type-14, 14px);
+  font-weight: 600;
+  color: var(--color-success);
+  background: color-mix(in srgb, var(--color-success) 12%, transparent);
+  border-radius: var(--radius-sm, 8px);
+  flex: 0 0 auto;
+}
+
+.account-menu__exit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm, 8px);
+  color: var(--text-secondary);
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+
+.account-menu__exit:hover {
+  color: var(--text-strong);
+  background: var(--overlay-hover, color-mix(in srgb, var(--text) 4%, transparent));
+}
+
+.account-menu__exit:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.app-dock .account-menu .btn-sm {
+  min-height: 44px;
+  min-width: 0;
+  padding: 0 10px;
+  font-size: var(--type-12, 12px);
+}
+
+@media (max-width: 600px) {
+  .account-menu__name {
+    display: none;
+  }
+}

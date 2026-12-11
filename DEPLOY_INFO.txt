@@ -1,0 +1,23 @@
+=== Telegram Mini App — данные для развёртывания ===
+
+Bot Token: 9290272629:AAGbjT7DnJvqMLPxy5o9jc7dHM1Ztxet5jo
+Bot Username: @training_calc_test_bot
+Bot Link: https://t.me/training_calc_test_bot
+
+=== Быстрый старт (Windows) ===
+1. Установите Node.js v22 и cloudflared.
+2. В папке проекта: npm install
+3. npm run build
+4. npm run preview -- --port 4173 --host 127.0.0.1
+5. В новом терминале: cloudflared tunnel --url http://localhost:4173
+   -> скопируйте URL в bot/.env (WEBAPP_URL)
+6. В папке bot: npm install
+7. Запустите бота: set BOT_TOKEN=... && set WEBAPP_URL=... && npm start
+8. Настройте Menu Button (команда в WINDOWS_RUN.md)
+
+=== Файлы ===
+- WINDOWS_RUN.md — пошаговая инструкция для Windows
+- TUNNEL_TELEGRAM.md — инструкция по туннелям (Tailscale / Cloudflare)
+- README-TELEGRAM.md — общее описание
+- CHANGELOG.md — история изменений
+- bot/.env — токен и URL (заполните WEBAPP_URL)

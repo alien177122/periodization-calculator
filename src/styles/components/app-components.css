@@ -1,0 +1,23 @@
+/**
+ * Legacy entry point — styles live in modular files imported from main.css.
+ * Keep this file for backward compatibility with external references.
+ */
+@import './shared/hero.css';
+@import './shared/inputs.css';
+@import './shared/buttons.css';
+@import './shared/files.css';
+@import './shared/insight.css';
+@import './shared/note-box.css';
+@import './shared/premium-input.css';
+@import './shared/stepper.css';
+@import './shared/motion-focus.css';
+@import './calculator/progression-table.css';
+@import './calculator/volume-colors.css';
+@import './calculator/exercise-select.css';
+@import './calculator/volume-breakdown.css';
+@import './training/complete-button.css';
+@import './training/training-day-card.css';
+@import './training/rest-card.css';
+@import './auth/auth.css';
+@import './theory/theory-web.css';
+@import './seo/seo.css';

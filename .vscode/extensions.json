@@ -1,0 +1,14 @@
+{
+  // Рекомендации для веб-версии Журнала (Vite + React + Express).
+  "recommendations": [
+    "esbenp.prettier-vscode",
+    "dbaeumer.vscode-eslint",
+    "usernamehw.errorlens",
+    "bradlc.vscode-tailwindcss",
+    "vscode-icons-team.vscode-icons",
+    "dsznajder.es7-react-js-snippets",
+    "eamodio.gitlens"
+  ],
+  // RN-инструменты не нужны в веб-корне.
+  "unwantedRecommendations": ["msjsdiag.vscode-react-native", "swmansion.radon-ide"]
+}

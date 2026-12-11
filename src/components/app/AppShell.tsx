@@ -1,0 +1,270 @@
+import {lazy, Suspense, useCallback, useMemo, useState, useEffect, type CSSProperties} from 'react';
+import {connectionStatusLabel, type ConnectionPhase} from '@training/shared/utils/offlineOutbox';
+import {resolveProgramSettings} from '@training/shared/program/resolveProgramSettings';
+import {useKeyboardAvoid} from '../../hooks/useKeyboardAvoid';
+import {HeroSection} from '../ui/HeroSection';
+import {OpenGraph} from '../seo/OpenGraph';
+import {useAuthSession} from '../../hooks/useAuthSession';
+import {useServerConnection} from '../../hooks/useServerConnection';
+import {useCalculatorState} from '../../hooks/useCalculatorState';
+import {useBilling} from '../../hooks/useBilling';
+import {useURLState, navigateSearch} from '../../hooks/useURLState';
+import {PROGRAM_DAYS_PER_WEEK} from '../../types';
+import {LoadingView} from './LoadingView';
+import {TabNav} from './TabNav';
+import {TabPanel} from './TabPanel';
+import {AccountMenu} from './AccountMenu';
+import {normalizeTab, LEGACY_TRAINING_TAB, LEGACY_CALCULATOR_TAB, type AppTab} from './tabs';
+import {usePageMeta} from '../../hooks/usePageMeta';
+import {ThemeToggle} from '../shared/ThemeToggle';
+import {AppAmbientBackground} from './AppAmbientBackground';
+import '../../styles/animations.css';
+
+const AuthScreen = lazy(() => import('../../screens/AuthScreen'));
+
+function ConnectionStatus({phase, pending}: {phase: ConnectionPhase; pending: boolean}) {
+  if (phase !== 'syncing' && phase !== 'offline') return null;
+
+  const label = connectionStatusLabel(phase, pending);
+  const tone = phase === 'syncing' ? 'syncing' : phase === 'offline' && pending ? 'pending' : phase;
+
+  return (
+    <p className={`connection-status connection-status--${tone}`} role="status" aria-live="polite">
+      {label}
+    </p>
+  );
+}
+
+export function AppShell() {
+  const pageMeta = usePageMeta();
+  const auth = useAuthSession();
+  const connection = useServerConnection(auth.userName ?? '');
+  const [saveToast, setSaveToast] = useState('');
+  const {keyboardHeight} = useKeyboardAvoid();
+  const tabState = useURLState('tab');
+  const {value: paymentValue, setValue: setPaymentValue} = useURLState<'success' | 'failed'>(
+    'payment',
+  );
+  const activeTab = normalizeTab(tabState.value) ?? 'split';
+
+  // S2: старые ссылки на отдельную вкладку «Тренировка» ведут в объединённую.
+  useEffect(() => {
+    if (tabState.value !== LEGACY_TRAINING_TAB) return;
+    navigateSearch({tab: 'split', view: 'program'});
+  }, [tabState.value]);
+  // M0: старые ссылки на отдельную вкладку «Калькулятор» ведут в «Разбор».
+  useEffect(() => {
+    if (tabState.value !== LEGACY_CALCULATOR_TAB) return;
+    navigateSearch({tab: 'split', view: 'breakdown'});
+  }, [tabState.value]);
+  const shellStyle = {
+    '--keyboard-inset': `${keyboardHeight}px`,
+  } as CSSProperties;
+
+  const billing = useBilling(auth.token ?? '');
+
+  const calculator = useCalculatorState({
+    token: auth.token ?? '',
+    userName: auth.userName ?? '',
+    userData: auth.userData,
+    setUserData: auth.setUserData,
+    onLimitReached: () => {
+      void billing.refresh();
+    },
+    onCalculateSuccess: () => {
+      void billing.refresh();
+    },
+  });
+
+  const programSettings = resolveProgramSettings(auth.userData);
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-active-tab', activeTab);
+  }, [activeTab]);
+
+  useEffect(() => {
+    if (!auth.token || !paymentValue) return;
+    billing.handleReturnFromPayment(paymentValue);
+    setPaymentValue(null);
+  }, [auth.token, billing, paymentValue, setPaymentValue]);
+
+  const billingReady = billing.state.status === 'ready' ? billing.state.billing : null;
+  const billingError = billing.state.status === 'error' ? billing.state.message : null;
+  const {clearPaywallLock} = calculator;
+
+  const handleCheckout = useCallback(() => {
+    void billing.openCheckout();
+  }, [billing]);
+
+  const handleRefreshBilling = useCallback(() => {
+    void billing.refresh();
+  }, [billing]);
+
+  useEffect(() => {
+    if (billingReady?.premium) {
+      clearPaywallLock();
+    }
+  }, [billingReady?.premium, clearPaywallLock]);
+
+  const heroCopy = useMemo(() => {
+    switch (activeTab) {
+      case 'theory':
+        return {
+          label: 'Справочник',
+          title: 'ТЕОРИЯ ТРЕНИНГА',
+          subtitle: 'Прогрессия · mTOR · ориентиры и tier-лист добавок в одном месте',
+        };
+      case 'split':
+        return {
+          label: 'Программа',
+          title: 'ТРЕНИРОВКА ДНЯ',
+          subtitle: 'Текущая · сплит недели · следующая',
+        };
+      default:
+        return {
+          label: 'Тренировочный калькулятор',
+          title: 'ПЕРИОДИЗАЦИЯ RPE–RIR',
+          subtitle: `Оптимальная · ${PROGRAM_DAYS_PER_WEEK} дня · волновая прогрессия`,
+        };
+    }
+  }, [activeTab]);
+
+  const handleSaveError = useCallback((message: string) => {
+    setSaveToast(message || 'Не удалось сохранить данные');
+    window.setTimeout(() => setSaveToast(''), 4000);
+  }, []);
+
+  function changeTab(tab: AppTab) {
+    tabState.setValue(tab);
+  }
+
+  function handleLogout() {
+    void auth.handleLogout();
+    calculator.resetCalculatorState();
+    changeTab('split');
+  }
+
+  const connectionStatus = (
+    <ConnectionStatus phase={connection.phase} pending={connection.pending} />
+  );
+  if (auth.sessionLoading) {
+    return (
+      <>
+        {connectionStatus}
+        <AppAmbientBackground activeTab={activeTab} />
+        <ThemeToggle />
+        <LoadingView message="Восстанавливаем сессию…" />
+      </>
+    );
+  }
+
+  if (!auth.userName || !auth.token) {
+    return (
+      <>
+        {connectionStatus}
+        <ThemeToggle />
+        <OpenGraph {...pageMeta} />
+        <Suspense fallback={<LoadingView message="Открываем форму входа…" />}>
+          <AuthScreen
+            authMode={auth.authMode}
+            setAuthMode={auth.setAuthMode}
+            nameInput={auth.nameInput}
+            setNameInput={auth.setNameInput}
+            passInput={auth.passInput}
+            setPassInput={auth.setPassInput}
+            pass2Input={auth.pass2Input}
+            setPass2Input={auth.setPass2Input}
+            authError={auth.authError}
+            setAuthError={auth.setAuthError}
+            authLoading={auth.authLoading}
+            handleAuth={auth.handleAuth}
+          />
+        </Suspense>
+      </>
+    );
+  }
+
+  if (!auth.userData) {
+    return (
+      <>
+        {connectionStatus}
+        <AppAmbientBackground activeTab={activeTab} />
+        <ThemeToggle />
+        <LoadingView message={auth.sessionError || 'Загружаем данные…'} />
+      </>
+    );
+  }
+
+  const userData = auth.userData;
+
+  return (
+    <div className="app-shell" style={shellStyle}>
+      {connectionStatus}
+      <AppAmbientBackground activeTab={activeTab} />
+      <OpenGraph {...pageMeta} />
+      <div className="app-hero-container" style={{width: '100%', overflow: 'hidden'}}>
+        <div key={activeTab} className="app-hero-swap app-hero-swap--enter">
+          <HeroSection
+            className="app-hero"
+            label={heroCopy.label}
+            title={heroCopy.title}
+            subtitle={heroCopy.subtitle}
+            tab={activeTab}
+          />
+        </div>
+      </div>
+      <div className="app-dock" role="group" aria-label="Аккаунт и тема">
+        <ThemeToggle />
+        <AccountMenu
+          userName={auth.userName ?? ''}
+          billingState={billing.state}
+          isPolling={billing.isPolling}
+          checkoutDisabled={billing.state.status !== 'ready' || Boolean(billingReady?.premium)}
+          onLogout={handleLogout}
+          onOpenCheckout={handleCheckout}
+          onRefreshBilling={handleRefreshBilling}
+        />
+      </div>
+      <main className="app-shell__main">
+        <TabPanel
+          activeTab={activeTab}
+          userData={userData}
+          programSettings={programSettings}
+          calculator={{
+            ...calculator,
+            token: auth.token,
+            billingStatus: billingReady,
+            billingLoading: billing.state.status === 'loading',
+            billingError,
+            billingPolling: billing.isPolling,
+            checkoutDisabled: billing.state.status !== 'ready' || Boolean(billingReady?.premium),
+            onCheckout: handleCheckout,
+            onRefreshBilling: handleRefreshBilling,
+          }}
+          training={{
+            token: auth.token,
+            setUserData: value => auth.setUserData(value),
+            onGoCalculator: () => navigateSearch({tab: 'split', view: 'breakdown'}),
+            programSubtitle: `8 недель · ${PROGRAM_DAYS_PER_WEEK} дня · волновая прогрессия`,
+          }}
+          split={{
+            setUserData: value => auth.setUserData(value),
+            token: auth.token,
+            onSaveError: handleSaveError,
+          }}
+          theory={{
+            setUserData: value => auth.setUserData(value),
+            token: auth.token,
+            onSaveError: handleSaveError,
+          }}
+        />
+      </main>
+      <TabNav activeTab={activeTab} onTabChange={changeTab} />
+      {saveToast ? (
+        <p className="app-toast" role="alert">
+          {saveToast}
+        </p>
+      ) : null}
+    </div>
+  );
+}
