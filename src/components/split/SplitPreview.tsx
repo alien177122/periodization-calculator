@@ -1,5 +1,7 @@
+import {useState} from 'react';
 import TrainingDayCard from '../TrainingDayCard.tsx';
 import '../../styles/components/training/training-day-card.css';
+import '../../styles/components/split/split-week-slide.css';
 import {CATALOG_EXERCISES} from '../../data/exercises.ts';
 import type {CustomSplit, SplitDayConfig, TrainingDayDef} from '../../types';
 import type {TrainingExerciseRow} from '../../utils/training';
@@ -72,6 +74,14 @@ export function SplitPreview({
   showHead = true,
 }: SplitPreviewProps) {
   const hideWeights = split.weightMode === 'scheme_only';
+
+  // Направление анимации при смене недели (слайд влево/вправо).
+  const [slideDirection, setSlideDirection] = useState<'none' | 'left' | 'right'>('none');
+  const handleWeekChange = (week: number) => {
+    setSlideDirection(week > previewWeek ? 'right' : week < previewWeek ? 'left' : 'none');
+    onWeekChange(week);
+  };
+
   const weekDone = isWeekEffectivelyDone(split, previewWeek);
   const doneWeekCount = Array.from({length: WEEK_COUNT}, (_, index) => index).filter(week =>
     isWeekEffectivelyDone(split, week),
@@ -122,14 +132,17 @@ export function SplitPreview({
                 aria-selected={previewWeek === index}
                 aria-current={previewWeek === index ? 'step' : undefined}
                 aria-label={`Неделя ${index + 1}: ${statusLabel}`}
-                onClick={() => onWeekChange(index)}>
+                onClick={() => handleWeekChange(index)}>
                 {index + 1}
               </button>
             );
           })}
         </div>
 
-        <div className="split-week-progress">
+        <div
+          key={previewWeek}
+          className={`split-week-slide split-week-slide--${slideDirection}`}>
+          <div className="split-week-progress">
           <div className="split-week-progress__actions">
             <button
               type="button"
@@ -175,6 +188,7 @@ export function SplitPreview({
             onRemoveExercise={onRemoveExercise}
           />
         ))}
+        </div>
 
         {split.weightMode === 'fixed' && onFixedWeightChange ? (
           <FixedWeightsEditor

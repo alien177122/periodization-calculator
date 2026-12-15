@@ -1,4 +1,5 @@
 import {useState, type FocusEvent} from 'react';
+import {createPortal} from 'react-dom';
 import {CATALOG_EXERCISES, TYPE_LABELS} from '../data/exercises';
 import {EXERCISES_V3} from '@training/shared/program/v3';
 import {PlateDiagram} from './PlateDiagram';
@@ -319,9 +320,15 @@ export default function TrainingDayCard({
                       </button>
                     )}
 
-                    {isOpen && (
+                    {isOpen && createPortal(
                       <div
-                        className="ta-shell training-load-menu"
+                        className="training-load-modal-backdrop"
+                        onClick={() => setOpenExerciseKey(null)}>
+                        <div
+                          className="training-load-modal"
+                          onClick={event => event.stopPropagation()}>
+                          <div
+                            className="ta-shell training-load-menu"
                         role="region"
                         aria-label={`Схема и разминка: ${ex.name}`}>
                         <div className="training-load-menu__head">
@@ -489,7 +496,19 @@ export default function TrainingDayCard({
                           )}
                         </div>
                       </div>
-                    )}
+
+                      <div className="training-load-modal__actions">
+                        <button
+                          type="button"
+                          className="btn calc-test__submit"
+                          onClick={() => setOpenExerciseKey(null)}>
+                          Готово
+                        </button>
+                      </div>
+                    </div>
+                  </div>,
+                  document.body,
+                )}
                   </div>
                 );
               })}

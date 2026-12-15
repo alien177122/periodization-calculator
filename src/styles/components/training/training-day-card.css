@@ -761,3 +761,45 @@
     transition: none !important;
   }
 }
+
+/* Модалка разбора упражнения (та же карточка, центрирована и листается) */
+.training-load-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: color-mix(in srgb, var(--ta-bg, var(--bg)) 60%, transparent);
+}
+
+.training-load-modal {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  max-height: min(88dvh, 640px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: 16px;
+  background: var(--ta-surface, var(--surface));
+  box-shadow: 0 18px 44px color-mix(in srgb, var(--ta-bg, var(--bg)) 52%, transparent);
+}
+
+.training-load-modal .training-load-menu {
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.training-load-modal__actions {
+  display: flex;
+  justify-content: center;
+  padding: 12px 16px 16px;
+}
+
+.training-load-modal__actions .btn {
+  min-width: 160px;
+  min-height: 44px;
+}

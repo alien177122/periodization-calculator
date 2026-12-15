@@ -1,0 +1,45 @@
+/* Анимация смены недели: старый контент слайдится, новый появляется со стороны клика. */
+.split-week-slide {
+  min-width: 0;
+}
+
+.split-week-slide--right {
+  animation: splitSlideFromRight 260ms var(--ease-out, ease-out) both;
+}
+
+.split-week-slide--left {
+  animation: splitSlideFromLeft 260ms var(--ease-out, ease-out) both;
+}
+
+.split-week-slide--none {
+  animation: none;
+}
+
+@keyframes splitSlideFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes splitSlideFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .split-week-slide--right,
+  .split-week-slide--left {
+    animation: none;
+  }
+}

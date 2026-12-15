@@ -18,6 +18,7 @@ export default defineConfig([
     'public',
     'scripts',
     'workspace-files',
+    'previews',
     '.blackbox',
   ]),
   {
@@ -31,6 +32,16 @@ export default defineConfig([
     languageOptions: {
       ecmaVersion: 2020,
       globals: globals.browser,
+    },
+    rules: {
+      '@typescript-eslint/no-unused-vars': [
+        'error',
+        {
+          args: 'all',
+          argsIgnorePattern: '^_',
+          varsIgnorePattern: '^_',
+        },
+      ],
     },
   },
   // Uncle Bob CRAP-lite pilot: complexity ceiling on calc/metrics pure modules.

@@ -32,8 +32,8 @@ function normalizeView(value: string | null): SplitView {
   if (value === 'program') {
     return 'program';
   }
-  // По умолчанию — сплит (конструктор/распределение по дням); тренировка дня свёрнута.
-  return 'constructor';
+  // По умолчанию — тренировка дня (программа), а не конструктор.
+  return 'program';
 }
 
 interface SplitTabProps {
@@ -182,6 +182,7 @@ export function SplitTab({
               setUserData={setUserData}
               token={token}
               onSaveError={onSaveError}
+              onGoProgram={() => go('program')}
             />
           )}
         </Suspense>

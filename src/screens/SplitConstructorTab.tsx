@@ -14,6 +14,7 @@ interface SplitConstructorTabProps {
   setUserData: (value: UserData) => void;
   token: string;
   onSaveError: (message: string) => void;
+  onGoProgram?: () => void;
 }
 
 export function SplitConstructorTab({
@@ -21,6 +22,7 @@ export function SplitConstructorTab({
   setUserData,
   token,
   onSaveError,
+  onGoProgram,
 }: SplitConstructorTabProps) {
   const splitState = useURLState('split');
 
@@ -128,8 +130,18 @@ export function SplitConstructorTab({
               <div className="split-calculate-container">
                 <button
                   type="button"
+                  className="btn btn-ghost"
+                  onClick={() => void constructor.saveSplit()}>
+                  Сохранить сплит
+                </button>
+                <button
+                  type="button"
                   className="btn calc-test__submit"
-                  onClick={() => void constructor.calculateSplit()}>
+                  onClick={() =>
+                    void constructor.calculateSplit().then(id => {
+                      if (id) onGoProgram?.();
+                    })
+                  }>
                   {calculateLabel}
                 </button>
               </div>

@@ -34,7 +34,6 @@ import {CalculatorApiError} from '../types/billing.ts';
 import {JOURNAL_LIMITS} from './journalLimits.ts';
 import {clearOutboxIfNotNewer, isRetryableNetworkError, writeOutbox} from './offlineOutbox.ts';
 import {ensureTrainingProfiles} from './training-profiles.ts';
-import {migrateUserData} from './migrate-user.ts';
 
 const AUTH_EXPIRED = 'AUTH_EXPIRED';
 const API_UNAVAILABLE = 'API_UNAVAILABLE';
@@ -305,7 +304,8 @@ export function normalizeLoadedUser(input: unknown, fallbackName: string): UserD
   if (activeSplitCalculationId) base.activeSplitCalculationId = activeSplitCalculationId;
   if (learningProgress) base.learningProgress = learningProgress;
 
-  return migrateUserData(base);
+  // Миграция отключена: сохраняем все поля as-is, чтобы не терять данные пользователей.
+  return base;
 }
 
 const SPLIT_MUSCLES = new Set<SplitMuscleId>([
