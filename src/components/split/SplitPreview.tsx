@@ -12,6 +12,7 @@ import {
   type WeekProgressVisual,
 } from '@training/shared/utils/split-progress';
 import {blocksOfDay} from '@training/shared/data/split-blocks';
+import {HintCard} from '../ui/HintCard';
 
 interface DayPreview {
   day: SplitDayConfig;
@@ -106,11 +107,11 @@ export function SplitPreview({
       ) : null}
 
       <div className="split-preview__frame">
-        <p className="split-preview__lede">
+        <HintCard className="split-preview__lede">
           Рабочий вес считается на уровне недели и не меняется внутри неё. Отмечайте пройденные дни
           — когда все дни недели отмечены, квадрат сверху становится выполненным. Отметки
           сохраняются в этом расчёте.
-        </p>
+        </HintCard>
 
         <div className="split-week-stepper" role="tablist" aria-label="Неделя">
           {Array.from({length: WEEK_COUNT}, (_, index) => {
@@ -138,6 +139,11 @@ export function SplitPreview({
             );
           })}
         </div>
+
+        <HintCard className="split-preview__hint">
+          Нажмите на упражнение — откроется полный разбор: схема блинов, разминка и переключатель
+          режима подходов (константа, пирамида или блоковая).
+        </HintCard>
 
         <div
           key={previewWeek}

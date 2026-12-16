@@ -1605,6 +1605,10 @@ html[data-theme='dark'] .app-shell .ta-shell.ta-shell--split {
   }
 }
 
+.split-constructor__hint {
+  margin-bottom: var(--space-3, 12px);
+}
+
 .split-preview {
   min-width: 0;
 }
@@ -1672,9 +1676,10 @@ html[data-theme='dark'] .app-shell .ta-shell.ta-shell--split {
   margin: 0 0 var(--space-3);
 }
 
+/* Два ряда по 4 — крупные квадраты для тапа */
 .split-week-stepper {
   display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-2);
   width: 100%;
   margin-bottom: 0;
@@ -1682,6 +1687,7 @@ html[data-theme='dark'] .app-shell .ta-shell.ta-shell--split {
 
 .split-week-btn {
   aspect-ratio: 1;
+  max-height: 6.5rem;
   width: 100%;
   min-width: 0;
   min-height: 2.75rem;
@@ -1689,7 +1695,7 @@ html[data-theme='dark'] .app-shell .ta-shell.ta-shell--split {
   border: var(--border-width) solid var(--border);
   background: var(--surface-raised);
   color: var(--text-secondary);
-  font-size: var(--type-16);
+  font-size: var(--type-20, 20px);
   font-weight: 600;
   cursor: pointer;
   position: relative;

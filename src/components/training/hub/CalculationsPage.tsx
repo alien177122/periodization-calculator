@@ -1,5 +1,6 @@
 import {SplitCalculationHistory} from '../../split/SplitCalculationHistory';
 import {Button} from '../../ui/Button';
+import {HintCard} from '../../ui/HintCard';
 import type {UserData} from '../../../types';
 
 interface CalculationsPageProps {
@@ -29,6 +30,11 @@ export function CalculationsPage({
 
   return (
     <div className="training-calculations">
+      <HintCard className="training-calculations__hint">
+        <strong>Стандартный расчёт</strong> — готовая база на 8 недель. Добавьте свой расчёт, чтобы
+        указать рабочие веса и получить личный план с прогрессией.
+      </HintCard>
+
       <article
         className={`training-calculation-standard-wrap${standardActive ? ' is-active' : ''}`}>
         <button

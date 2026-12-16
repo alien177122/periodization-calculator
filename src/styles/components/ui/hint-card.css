@@ -1,0 +1,43 @@
+/* Выделенная подсказка: отдельный контейнер с акцентом */
+.hint-card {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3, 12px);
+  margin: 0;
+  padding: var(--space-3, 12px) var(--space-4, 16px);
+  border: var(--border-width, 1px) solid
+    color-mix(in srgb, var(--accent, #ffb020) 26%, var(--border, var(--color-border-subtle)));
+  border-radius: var(--radius-md, 12px);
+  background: color-mix(
+    in srgb,
+    var(--accent, #ffb020) 8%,
+    var(--surface-raised, var(--color-bg-secondary))
+  );
+  color: var(--text-secondary, var(--color-text-secondary));
+  font-family: var(--font-system, inherit);
+  font-size: var(--type-14, 14px);
+  line-height: 1.55;
+  text-align: left;
+}
+
+.hint-card__icon {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-top: 1px;
+  border-radius: 999px;
+  color: var(--accent, #ffb020);
+  background: color-mix(in srgb, var(--accent, #ffb020) 14%, transparent);
+}
+
+.hint-card__text {
+  min-width: 0;
+}
+
+.hint-card__text strong {
+  color: var(--text, var(--color-text-primary));
+  font-weight: 600;
+}

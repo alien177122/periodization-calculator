@@ -8,6 +8,7 @@ import {useURLState} from '../hooks/useURLState.ts';
 import {saveUser} from '../utils/api.ts';
 import type {UserData} from '../types';
 import {SectionBlock} from '../components/SectionBlock';
+import {HintCard} from '../components/ui/HintCard';
 
 interface SplitConstructorTabProps {
   userData: UserData;
@@ -99,6 +100,10 @@ export function SplitConstructorTab({
         {showWorkSections ? (
           <>
             <SectionBlock num="01" title="Конструктор сплита" variant="apple">
+              <HintCard className="split-constructor__hint">
+                Выберите дни недели и упражнения, затем нажмите «Сохранить и рассчитать план».
+                Веса подхода можно ввести прямо в карточке упражнения.
+              </HintCard>
               <div className="split-days-inline">
                 <span className="split-days-inline__label">Дней в неделю</span>
                 <div className="split-segment" role="radiogroup" aria-label="Дней в неделю">

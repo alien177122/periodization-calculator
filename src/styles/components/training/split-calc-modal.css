@@ -123,6 +123,10 @@
 }
 
 .split-week-section--bare .split-preview__lede,
+.split-week-section--bare .split-preview__hint {
+  margin-inline: var(--space-4, 16px);
+}
+
 .split-week-section--bare .split-week-stepper {
   padding-inline: var(--space-4, 16px);
 }
