@@ -401,6 +401,64 @@
   background: color-mix(in srgb, var(--color-accent) 6%, var(--color-bg-secondary));
 }
 
+/* Стандартный расчёт: карточка + выбор «Главный»/«Выбрать» */
+.training-calculation-standard-wrap {
+  position: relative;
+}
+
+.training-calculation-standard-wrap .training-calculation-card {
+  padding-right: 92px;
+}
+
+.training-calculation-card__select {
+  appearance: none;
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 0 10px;
+  border: var(--border-width, 1px) solid var(--color-border-subtle);
+  border-radius: calc(var(--radius-sm) - 2px);
+  background: var(--surface-raised, var(--color-bg));
+  color: var(--color-text-primary);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.training-calculation-card__select:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .training-calculation-card__select:hover {
+    border-color: color-mix(in srgb, var(--color-accent) 45%, var(--color-border-subtle));
+  }
+}
+
+.training-calculation-card__main-badge {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 10px;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 45%, var(--color-border-subtle));
+  border-radius: calc(var(--radius-sm) - 2px);
+  background: color-mix(in srgb, var(--color-accent) 10%, var(--color-bg-secondary));
+  color: var(--color-text-primary);
+  font-size: 12px;
+  font-weight: 600;
+  pointer-events: none;
+}
+
 .training-calculation-card__eyebrow {
   grid-column: 1 / -1;
   font-size: var(--type-12);

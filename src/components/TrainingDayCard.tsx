@@ -1,5 +1,6 @@
-import {useState, type FocusEvent} from 'react';
+import {useCallback, useRef, useState, type FocusEvent} from 'react';
 import {createPortal} from 'react-dom';
+import {useFocusTrap} from '../hooks/useFocusTrap';
 import {CATALOG_EXERCISES, TYPE_LABELS} from '../data/exercises';
 import {EXERCISES_V3} from '@training/shared/program/v3';
 import {PlateDiagram} from './PlateDiagram';
@@ -190,6 +191,13 @@ export default function TrainingDayCard({
   const [openExerciseKey, setOpenExerciseKey] = useState<string | null>(null);
   const [plateHovered, setPlateHovered] = useState<PlateFocus | null>(null);
   const [plateLocked, setPlateLocked] = useState<PlateFocus | null>(null);
+  const loadModalRef = useRef<HTMLDivElement>(null);
+  const closeLoadModal = useCallback(() => {
+    setOpenExerciseKey(null);
+    setPlateHovered(null);
+    setPlateLocked(null);
+  }, []);
+  useFocusTrap(openExerciseKey !== null, loadModalRef, closeLoadModal);
 
   const cardClass = [
     'training-card',
@@ -293,40 +301,55 @@ export default function TrainingDayCard({
 
                 return (
                   <div key={ex.key} className={`stack__exercise ${isOpen ? 'is-expanded' : ''}`}>
-                    <button
-                      type="button"
-                      className="stack__ex"
-                      aria-expanded={isOpen}
-                      onClick={toggleExercise}>
-                      <span className="stack__dot" />
-                      <span className="stack__name">{ex.name}</span>
-                      <span className="stack__kg u-num">{formatDisplayWeight(ex, !!hideWeights)} кг</span>
-                      <span className="stack__scheme">
-                        {isPyramid ? schemeLabel(ex) : `${ex.scheme.sets} × ${ex.scheme.reps}`}
-                      </span>
-                      <span className="stack__reps u-num">{ex.totalReps} повт</span>
-                    </button>
-
-                    {onRemoveExercise && (
+                    <div className="stack__ex-row">
                       <button
                         type="button"
-                        className="stack__remove"
-                        aria-label={`Удалить упражнение ${ex.name}`}
-                        onClick={e => {
-                          e.stopPropagation();
-                          onRemoveExercise(ex.key, dayDef.dayNumber);
-                        }}>
-                        ×
+                        className="stack__ex"
+                        aria-expanded={isOpen}
+                        onClick={toggleExercise}>
+                        <span className="stack__dot" />
+                        <span className="stack__name">{ex.name}</span>
+                        <span className="stack__kg u-num">{formatDisplayWeight(ex, !!hideWeights)} кг</span>
+                        <span className="stack__scheme">
+                          {isPyramid ? schemeLabel(ex) : `${ex.scheme.sets} × ${ex.scheme.reps}`}
+                        </span>
+                        <span className="stack__reps u-num">{ex.totalReps} повт</span>
                       </button>
-                    )}
+
+                      {onRemoveExercise && (
+                        <button
+                          type="button"
+                          className="stack__remove"
+                          aria-label={`Удалить упражнение ${ex.name}`}
+                          onClick={e => {
+                            e.stopPropagation();
+                            onRemoveExercise(ex.key, dayDef.dayNumber);
+                          }}>
+                          ×
+                        </button>
+                      )}
+                    </div>
 
                     {isOpen && createPortal(
                       <div
                         className="training-load-modal-backdrop"
-                        onClick={() => setOpenExerciseKey(null)}>
+                        onClick={closeLoadModal}>
                         <div
+                          ref={loadModalRef}
                           className="training-load-modal"
+                          role="dialog"
+                          aria-modal="true"
+                          aria-label={`Схема и разминка: ${ex.name}`}
+                          tabIndex={-1}
                           onClick={event => event.stopPropagation()}>
+                          <div className="training-load-modal__head">
+                            <button
+                              type="button"
+                              className="training-load-modal__back"
+                              onClick={closeLoadModal}>
+                              Назад
+                            </button>
+                          </div>
                           <div
                             className="ta-shell training-load-menu"
                         role="region"

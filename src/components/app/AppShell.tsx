@@ -241,12 +241,6 @@ export function AppShell() {
             onCheckout: handleCheckout,
             onRefreshBilling: handleRefreshBilling,
           }}
-          training={{
-            token: auth.token,
-            setUserData: value => auth.setUserData(value),
-            onGoCalculator: () => navigateSearch({tab: 'split', view: 'breakdown'}),
-            programSubtitle: `8 недель · ${PROGRAM_DAYS_PER_WEEK} дня · волновая прогрессия`,
-          }}
           split={{
             setUserData: value => auth.setUserData(value),
             token: auth.token,

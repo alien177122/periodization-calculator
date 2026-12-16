@@ -50,16 +50,10 @@ interface TabPanelProps {
     handleDelete: (key: string) => void;
     handleSelectSaved: (saved: SavedExercise) => void;
   };
-  training: {
-    token: string;
-    setUserData: (value: UserData | null) => void;
-    onGoCalculator: () => void;
-    programSubtitle?: string;
-  };
 }
 
 function renderActiveTab(activeTab: AppTab, props: TabPanelProps) {
-  const {userData, training, split, theory} = props;
+  const {userData, split, theory} = props;
 
   switch (activeTab) {
     case 'theory':
@@ -77,10 +71,7 @@ function renderActiveTab(activeTab: AppTab, props: TabPanelProps) {
           userData={userData}
           token={split.token}
           setUserData={split.setUserData}
-          setTrainingUserData={training.setUserData}
           onSaveError={split.onSaveError}
-          onGoCalculator={training.onGoCalculator}
-          programSubtitle={training.programSubtitle}
           programSettings={props.programSettings}
           calculator={props.calculator}
         />

@@ -11,6 +11,9 @@ import {exerciseKeysForDay} from '@training/shared/utils/split-constructor';
 interface SplitCalculationHistoryProps {
   calculations: SplitCalculation[];
   activeId?: string;
+  /** Клик по карточке — открыть модалку расчёта. */
+  onOpen: (id: string) => void;
+  /** Кнопка «Выбрать» — сделать главным тренировочным расчётом. */
   onSelect: (id: string) => void;
   onDelete: (id: string) => void | Promise<void>;
 }
@@ -97,6 +100,7 @@ function DeleteConfirmDialog({calculation, onCancel, onConfirm}: DeleteConfirmDi
 export function SplitCalculationHistory({
   calculations,
   activeId,
+  onOpen,
   onSelect,
   onDelete,
 }: SplitCalculationHistoryProps) {
@@ -131,7 +135,7 @@ export function SplitCalculationHistory({
                 type="button"
                 className="split-calculation-card"
                 aria-pressed={selected}
-                onClick={() => onSelect(calculation.id)}>
+                onClick={() => onOpen(calculation.id)}>
                 <span className="split-calculation-card__top">
                   <span className="split-calculation-card__title">{calculation.split.name}</span>
                   <span className="split-calculation-card__metric">
@@ -160,11 +164,6 @@ export function SplitCalculationHistory({
                       отмечено {completedDays} дн.
                     </span>
                   ) : null}
-                  {selected ? null : (
-                    <span className="split-calculation-card__chip split-calculation-card__chip--state">
-                      Открыть
-                    </span>
-                  )}
                 </span>
 
                 <span className="split-calculation-card__program">
@@ -192,6 +191,19 @@ export function SplitCalculationHistory({
                 onClick={() => setPendingDelete(calculation)}>
                 <DeleteIcon />
               </button>
+              {selected ? (
+                <span className="split-calculation-card__select is-active" title="Главный тренировочный расчёт">
+                  Главный
+                </span>
+              ) : (
+                <button
+                  type="button"
+                  className="split-calculation-card__select"
+                  aria-label={`Сделать «${calculation.split.name}» главным тренировочным расчётом`}
+                  onClick={() => onSelect(calculation.id)}>
+                  Выбрать
+                </button>
+              )}
             </article>
           );
         })}

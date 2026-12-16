@@ -24,6 +24,8 @@ interface SplitWeekSectionProps {
     setMode: 'linear' | 'pyramid' | 'cluster',
     cluster?: { miniReps: number; intraRestSec: number },
   ) => void;
+  /** Без секционной обёртки (для модалки расчёта). */
+  bare?: boolean;
 }
 
 function clampWeek(value: number): number {
@@ -41,6 +43,7 @@ export function SplitWeekSection({
   initialWeek,
   onSplitChange,
   onSetModeChange,
+  bare = false,
 }: SplitWeekSectionProps) {
   const [previewWeek, setPreviewWeek] = useState(() => clampWeek(initialWeek));
 
@@ -85,19 +88,25 @@ export function SplitWeekSection({
     });
   };
 
+  const preview = (
+    <SplitPreview
+      split={split}
+      previewWeek={previewWeek}
+      dayPreviews={dayPreviews}
+      onWeekChange={setPreviewWeek}
+      onToggleWeekDone={handleToggleWeek}
+      onToggleDayDone={handleToggleDay}
+      onFixedWeightChange={handleFixedWeight}
+      onSetModeChange={onSetModeChange}
+      showHead={false}
+    />
+  );
+
+  if (bare) return <div className="split-week-section--bare">{preview}</div>;
+
   return (
     <SectionBlock num="03" title="Сплит недели" variant="apple" className="training-section">
-      <SplitPreview
-        split={split}
-        previewWeek={previewWeek}
-        dayPreviews={dayPreviews}
-        onWeekChange={setPreviewWeek}
-        onToggleWeekDone={handleToggleWeek}
-        onToggleDayDone={handleToggleDay}
-        onFixedWeightChange={handleFixedWeight}
-        onSetModeChange={onSetModeChange}
-        showHead={false}
-      />
+      {preview}
     </SectionBlock>
   );
 }

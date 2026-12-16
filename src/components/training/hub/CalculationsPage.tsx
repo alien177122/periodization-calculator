@@ -1,67 +1,67 @@
-import {useSplitConstructor} from '../../../hooks/useSplitConstructor';
 import {SplitCalculationHistory} from '../../split/SplitCalculationHistory';
 import {Button} from '../../ui/Button';
-import {saveUser} from '../../../utils/api';
 import type {UserData} from '../../../types';
 
 interface CalculationsPageProps {
   userData: UserData;
-  setUserData: (value: UserData) => void;
-  token: string;
-  onSaveError?: (message: string) => void;
-  onOpenWorkout: () => void;
+  /** Сделать стандартный расчёт главным тренировочным. */
+  onSelectStandard: () => void;
+  /** Сделать сохранённый расчёт главным тренировочным (без открытия модалки). */
+  onSelectMainCalculation: (id: string) => void;
+  onDeleteCalculation: (id: string) => void;
+  /** Открыть модалку расчёта (null — стандартный расчёт). */
+  onOpenCalculation: (calcId: string | null) => void;
+  /** Открыть конструктор расчёта модалкой. */
   onOpenConstructor: () => void;
 }
 
 export function CalculationsPage({
   userData,
-  setUserData,
-  token,
-  onSaveError,
-  onOpenWorkout,
+  onSelectStandard,
+  onSelectMainCalculation,
+  onDeleteCalculation,
+  onOpenCalculation,
   onOpenConstructor,
 }: CalculationsPageProps) {
-  const constructor = useSplitConstructor({
-    userData,
-    setUserData,
-    saveUser,
-    token,
-    onSaveError,
-  });
-
+  const calculations = userData.splitCalculations ?? [];
   const activeId = userData.activeSplitCalculationId ?? undefined;
-
-  function handleStandard() {
-    const updated: UserData = {
-      ...userData,
-      activeSplitId: null,
-      activeSplitCalculationId: null,
-    };
-    setUserData(updated);
-    void saveUser(updated, token);
-    onOpenWorkout();
-  }
+  const standardActive = !activeId;
 
   return (
     <div className="training-calculations">
-      <button
-        type="button"
-        className={`training-calculation-card training-calculation-card--standard${!activeId ? ' is-active' : ''}`}
-        onClick={handleStandard}>
-        <span className="training-calculation-card__eyebrow">Стандарт</span>
-        <span className="training-calculation-card__title">Стандартный расчёт</span>
-        <span className="training-calculation-card__meta">Базовые 8 недель · 3 дня</span>
-      </button>
+      <article
+        className={`training-calculation-standard-wrap${standardActive ? ' is-active' : ''}`}>
+        <button
+          type="button"
+          className={`training-calculation-card training-calculation-card--standard${
+            standardActive ? ' is-active' : ''
+          }${standardActive ? '' : ' has-select'}`}
+          onClick={() => onOpenCalculation(null)}>
+          <span className="training-calculation-card__eyebrow">Стандарт</span>
+          <span className="training-calculation-card__title">Стандартный расчёт</span>
+          <span className="training-calculation-card__meta">Базовые 8 недель · 3 дня</span>
+          {standardActive ? (
+            <span className="training-calculation-card__main-badge">Главный</span>
+          ) : null}
+        </button>
+        {standardActive ? null : (
+          <button
+            type="button"
+            className="training-calculation-card__select"
+            aria-label="Сделать «Стандартный расчёт» главным тренировочным расчётом"
+            onClick={onSelectStandard}>
+            Выбрать
+          </button>
+        )}
+      </article>
 
-      {constructor.calculations.length > 0 ? (
+      {calculations.length > 0 ? (
         <SplitCalculationHistory
-          calculations={constructor.calculations}
+          calculations={calculations}
           activeId={activeId}
-          onSelect={id => {
-            constructor.selectCalculation(id);
-            onOpenWorkout();
-          }}
-          onDelete={id => void constructor.deleteCalculation(id)}
+          onOpen={id => onOpenCalculation(id)}
+          onSelect={id => onSelectMainCalculation(id)}
+          onDelete={id => onDeleteCalculation(id)}
         />
       ) : (
         <p className="training-calculations__empty">

@@ -39,6 +39,7 @@ import {
   isWeekEffectivelyDone,
 } from '../utils/split-progress.ts';
 import {resolveDeepLinkSplit, resolveSavedSplitSelection} from '../utils/split-selection.ts';
+import {STANDARD_SPLIT_ID} from '../utils/split-tab-state.ts';
 import {
   DEFAULT_PROFILE_ID,
   DEFAULT_PROFILE_NAME,
@@ -95,15 +96,21 @@ export function useSplitConstructor({
   );
   const activeProfileId = profileBundle.activeProfileId ?? profiles[0]?.id ?? DEFAULT_PROFILE_ID;
   const allSplits = profileBundle.splits;
+  // «Стандартный расчёт» хранится в splits отдельно и не участвует в конструкторе/миграции.
+  const selectableSplits = useMemo(
+    () => allSplits.filter(split => split.id !== STANDARD_SPLIT_ID),
+    [allSplits],
+  );
   const activeSplitId = userData.activeSplitId ?? null;
   const savedSplits = useMemo(
-    () => allSplits.filter(split => split.profileId === activeProfileId),
-    [activeProfileId, allSplits],
+    () => selectableSplits.filter(split => split.profileId === activeProfileId),
+    [activeProfileId, selectableSplits],
   );
   const allCalculations = useMemo(() => {
     if (profileBundle.splitCalculations.length > 0) return profileBundle.splitCalculations;
 
-    const legacySplit = allSplits.find(split => split.id === activeSplitId) ?? allSplits[0];
+    const legacySplit =
+      selectableSplits.find(split => split.id === activeSplitId) ?? selectableSplits[0];
     const hasLegacyProgress =
       (legacySplit?.completedWeeks?.length ?? 0) > 0 ||
       (legacySplit?.completedDays?.length ?? 0) > 0;
@@ -118,7 +125,7 @@ export function useSplitConstructor({
         exercises: getProfileExercises(userData, activeProfileId).map(exercise => ({...exercise})),
       },
     ];
-  }, [activeProfileId, activeSplitId, allSplits, profileBundle.splitCalculations, userData]);
+  }, [activeProfileId, activeSplitId, profileBundle.splitCalculations, selectableSplits, userData]);
   const calculations = useMemo(
     () =>
       allCalculations
@@ -184,7 +191,7 @@ export function useSplitConstructor({
   );
 
   const [draft, setDraft] = useState<CustomSplit>(() => {
-    const fromUrl = resolveDeepLinkSplit(allSplits, initialSplitId);
+    const fromUrl = resolveDeepLinkSplit(selectableSplits, initialSplitId);
     if (fromUrl) return cloneSplit(fromUrl);
     const existing = resolveSavedSplit(initialSplitId);
     if (existing) return cloneSplit(existing);
@@ -223,7 +230,7 @@ export function useSplitConstructor({
       hydratedUrlIdRef.current = null;
       return;
     }
-    const found = resolveDeepLinkSplit(allSplits, initialSplitId);
+    const found = resolveDeepLinkSplit(selectableSplits, initialSplitId);
     if (!found) return;
     const current = userDataRef.current;
     const profileId = found.profileId ?? current.activeProfileId ?? activeProfileId;
@@ -259,6 +266,7 @@ export function useSplitConstructor({
     initialSplitId,
     onSplitIdChange,
     saveUser,
+    selectableSplits,
     setUserData,
     token,
   ]);
@@ -379,11 +387,11 @@ export function useSplitConstructor({
   }, [activeProfileId, allCalculations, allSplits, draft, namedProfiles, onSaveError, saveUser, setUserData, token, userData]);
 
 
-  const saveSplit = useCallback(async () => {
+  const saveSplit = useCallback(async (): Promise<boolean> => {
     const error = validateSplit(draft);
     if (error) {
       onSaveError?.(error);
-      return;
+      return false;
     }
 
     const stamped = {...draft, profileId: activeProfileId, updatedAt: new Date().toISOString()};
@@ -408,6 +416,7 @@ export function useSplitConstructor({
           'error' in result && typeof result.error === 'string' ? result.error : 'Failed to save';
         throw new Error(errMsg);
       }
+      return true;
     } catch (e) {
       console.error('saveSplit error:', e);
       const isNetworkError =
@@ -428,6 +437,7 @@ export function useSplitConstructor({
       } else {
         console.warn('Network error during saveSplit (changes saved locally):', e);
       }
+      return false;
     }
   }, [
     activeProfileId,
@@ -1052,7 +1062,7 @@ export function useSplitConstructor({
     const stored = ensured.splitCalculations;
     if (stored.length > 0) return stored;
 
-    const splits = ensured.splits;
+    const splits = ensured.splits.filter(split => split.id !== STANDARD_SPLIT_ID);
     const legacySplit =
       splits.find(split => split.id === (data.activeSplitId ?? null)) ?? splits[0];
     const hasLegacyProgress =
