@@ -199,7 +199,10 @@ export function SplitTab({
 
   const constructorModal =
     modal?.kind === 'constructor' ? (
-      <SplitModalShell title="Конструктор расчёта" onClose={closeModal}>
+      <SplitModalShell
+        title="Конструктор расчёта"
+        onClose={closeModal}
+        bodyClassName="split-calc-modal__body--constructor">
         <Suspense fallback={<TabPanelFallback tab="split" />}>
           <SplitConstructorTab
             userData={userData}

@@ -98,7 +98,7 @@ export function SplitConstructorTab({
 
 
         {showWorkSections ? (
-          <>
+          <div className="split-constructor__layout">
             <SectionBlock num="01" title="Конструктор сплита" variant="apple">
               <HintCard className="split-constructor__hint">
                 Выберите дни недели и упражнения, затем нажмите «Сохранить и рассчитать план».
@@ -181,7 +181,7 @@ export function SplitConstructorTab({
                 }
               />
             </SectionBlock>
-          </>
+          </div>
         ) : null}
       </main>
     </div>
