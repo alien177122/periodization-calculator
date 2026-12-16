@@ -108,3 +108,33 @@
   font-weight: 600;
   flex: 0 0 auto;
 }
+
+/* Фрейм расчёта тянется до контейнера A (section.split-preview), стеки — на всю его ширину */
+.split-week-section--bare .split-preview {
+  padding: var(--space-4, 16px) 0;
+}
+
+.split-week-section--bare .split-preview__frame {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.split-week-section--bare .split-preview__lede,
+.split-week-section--bare .split-week-stepper {
+  padding-inline: var(--space-4, 16px);
+}
+
+.split-week-section--bare .split-week-slide > .split-week-progress,
+.split-week-section--bare .split-fixed-weights {
+  margin-inline: var(--space-4, 16px);
+}
+
+.split-week-section--bare .training-card {
+  border-left: 0;
+  border-right: 0;
+  border-radius: 0;
+  box-shadow: none;
+}

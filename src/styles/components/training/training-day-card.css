@@ -232,7 +232,9 @@
 }
 
 .training-load-menu__work {
-  align-items: flex-end;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
   border: var(--border-width) solid color-mix(in srgb, var(--ta-calc-accent, var(--accent)) 26%, transparent);
   border-radius: 16px;
   display: flex;
@@ -665,7 +667,8 @@
   }
 
   .training-load-menu__work {
-    align-items: flex-start;
+    align-items: center;
+    text-align: center;
     width: 100%;
   }
 
