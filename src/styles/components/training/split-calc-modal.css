@@ -88,7 +88,7 @@
   --stack-tone-color: var(--color-success, #34c759);
   padding: 12px 16px;
   border: 2px solid color-mix(in srgb, var(--stack-tone-color) 55%, var(--ta-border, var(--border)));
-  border-radius: 18px;
+  border-radius: 22px;
   background: color-mix(in srgb, var(--stack-tone-color) 6%, var(--ta-surface, var(--surface)));
   box-shadow: 0 10px 24px -20px color-mix(in srgb, var(--ta-text, var(--text)) 45%, transparent);
 }
@@ -126,12 +126,13 @@
 }
 
 .split-week-section--bare .stack__body {
-  gap: 0;
+  gap: 8px;
 }
 
+/* Каждое упражнение — самостоятельная карточка-квадратик внутри стека */
 .split-week-section--bare .stack__exercise {
-  padding: 10px 0;
-  border-top: 1px solid color-mix(in srgb, var(--ta-text, var(--text)) 8%, transparent);
+  padding: 0;
+  border-top: none;
 }
 
 .split-week-section--bare .stack__exercise:first-child {
@@ -153,15 +154,19 @@
   row-gap: 4px;
   align-items: center;
   justify-content: normal;
-  padding: 8px 6px;
+  padding: 10px 12px 10px 10px;
   min-height: 48px;
-  border-radius: 12px;
+  border: 1px solid
+    color-mix(in srgb, var(--stack-tone-color) 26%, var(--ta-border, var(--border)));
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--ta-surface, var(--surface)) 62%, transparent);
   font-size: inherit;
   cursor: pointer;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
   transition:
     background 150ms ease,
+    border-color 150ms ease,
     transform 120ms ease;
 }
 
@@ -183,12 +188,14 @@
 
 @media (hover: hover) and (pointer: fine) {
   .split-week-section--bare .stack__ex:hover {
-    background: color-mix(in srgb, var(--stack-tone-color) 8%, transparent);
+    border-color: color-mix(in srgb, var(--stack-tone-color) 42%, var(--ta-border, var(--border)));
+    background: color-mix(in srgb, var(--stack-tone-color) 9%, var(--ta-surface, var(--surface)));
   }
 }
 
 .split-week-section--bare .stack__ex:active {
-  background: color-mix(in srgb, var(--stack-tone-color) 14%, transparent);
+  border-color: color-mix(in srgb, var(--stack-tone-color) 52%, var(--ta-border, var(--border)));
+  background: color-mix(in srgb, var(--stack-tone-color) 15%, var(--ta-surface, var(--surface)));
   transform: scale(0.995);
 }
 
