@@ -78,8 +78,9 @@
 }
 
 .split-week-section--bare {
-  max-width: 980px;
-  margin: 0 auto;
+  width: 100%;
+  max-width: none;
+  margin: 0;
 }
 
 /* Стек упражнений в модалке расчёта: iPhone-first, лаконично и выразительно */
@@ -241,6 +242,8 @@
 }
 
 .split-week-section--bare .training-card {
+  /* Стандартный отступ стеков от краёв контейнера A */
+  margin-inline: var(--space-4, 16px);
   border-left: 0;
   border-right: 0;
   border-radius: 0;
