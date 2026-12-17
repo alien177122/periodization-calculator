@@ -24,6 +24,12 @@ export interface PairVerdict {
 const TYPE_ORDER: Record<string, number> = {A: 0, B: 1, C: 2, D: 3};
 /** Ключи икроножных упражнений (икры — всегда подсобка в конце дня). */
 const CALF_KEYS = new Set(['seatedCalfRaise']);
+/** Изолирующая подсобка на верх: в паре с икрами она предпочтительнее базы. */
+const ISOLATION_KEYS = new Set(['curl', 'lyingTricepExt', 'lateralRaise']);
+/** Изоляция (подсобка), а не многосуставное базовое движение? */
+function isIsolation(key: string): boolean {
+  return ISOLATION_KEYS.has(key);
+}
 /** Икроножное упражнение? Проверяем и ключ, и название для новых упражнений. */
 export function isCalfExercise(key: string): boolean {
   if (CALF_KEYS.has(key)) return true;
@@ -83,6 +89,7 @@ export function suggestPartners(a: string, dayKeys: string[]): string[] {
     if (aIsCalf) {
       // Икры — подсобка: в пару лучше лёгкая подсобка (махи, бицепс), чем база.
       score += bCfg.type === 'A' ? -1 : 2 + typeRank(b) * 0.5;
+      if (isIsolation(b)) score += 2;
     } else if (aCfg.type === 'A' && !isCalfExercise(b) && bCfg.type === 'A') {
       // Тяжёлая база хорошо чередуется с другой базой.
       score += 1;
@@ -126,26 +133,57 @@ export function orderDayBlocks(pairs: Block[], singles: Block[]): Block[] {
   ];
 }
 /**
+ * Максимальное паросочетание «низ → верх» по совместимости.
+ * Жадный выбор здесь неоптимален: например, при [присед, становая, жим, тяга]
+ * становая несовместима с тягой (обе грузят поясницу), и после пары
+ * «присед + жим» остались бы два одиночных упражнения. Алгоритм Куна
+ * перестраивает пары и находит второй вариант — «присед + тяга»,
+ * «становая + жим». Порядок lowers/uppers задаёт приоритет выбора.
+ */
+function matchLowersToUppers(lowers: string[], uppers: string[]): [string, string][] {
+  const matchedLower: Array<string | null> = uppers.map(() => null);
+  const tryAssign = (lower: string, seen: boolean[]): boolean => {
+    for (let i = 0; i < uppers.length; i += 1) {
+      if (seen[i] || !verdictPair(lower, uppers[i]).ok) continue;
+      seen[i] = true;
+      const previous = matchedLower[i];
+      if (previous === null || tryAssign(previous, seen)) {
+        matchedLower[i] = lower;
+        return true;
+      }
+    }
+    return false;
+  };
+  for (const lower of lowers) {
+    tryAssign(lower, uppers.map(() => false));
+  }
+  return lowers.flatMap(lower => {
+    const upperIndex = matchedLower.indexOf(lower);
+    return upperIndex === -1 ? [] : [[lower, uppers[upperIndex]] as [string, string]];
+  });
+}
+
+/**
  * Автосборка дня: тяжёлый низ + верх первыми связками, затем остальные
  * совместимые пары, затем одиночные; икры — последними (в паре с верхом,
  * если есть свободный партнёр, иначе одиночным упражнением).
  */
 export function autoPairDay(keys: string[]): Block[] {
-  const valid = keys.filter(k => CATALOG_EXERCISES[k]);
+  const valid = [...new Set(keys)].filter(k => CATALOG_EXERCISES[k]);
   if (valid.length === 0) return [];
   const calves = valid.filter(isCalfExercise);
   const main = valid.filter(k => !isCalfExercise(k));
   const lowers = sortByPriority(main.filter(isLower));
-  const uppers = sortByPriority(main.filter(k => !isLower(k)));
+  // Верх для тяжёлого низа: сначала многосуставные, затем по типу (A→D).
+  // Подсобка (бицепс, махи) остаётся свободной для икроножной связки.
+  const uppers = [...main.filter(k => !isLower(k))].sort((a, b) => {
+    const compoundDiff = Number(isIsolation(a)) - Number(isIsolation(b));
+    return compoundDiff !== 0 ? compoundDiff : typeRank(a) - typeRank(b);
+  });
   const mainPairs: [string, string][] = [];
   const used = new Set<string>();
   // 1. База: низ + верх, тяжёлые раньше; в паре — две разные станции.
-  const uppersLeft = [...uppers];
-  for (const lower of lowers) {
-    const partnerIndex = uppersLeft.findIndex(upper => verdictPair(lower, upper).ok);
-    if (partnerIndex === -1) continue;
-    const upper = uppersLeft[partnerIndex];
-    uppersLeft.splice(partnerIndex, 1);
+  for (const [lower, upper] of matchLowersToUppers(lowers, uppers)) {
     mainPairs.push([lower, upper]);
     used.add(lower);
     used.add(upper);
@@ -171,7 +209,10 @@ export function autoPairDay(keys: string[]): Block[] {
   for (const calf of calves) {
     const candidates = main
       .filter(k => !used.has(k) && !isLower(k) && verdictPair(calf, k).ok)
-      .sort((a, b) => typeRank(b) - typeRank(a));
+      .sort((a, b) => {
+        const isolationDiff = Number(isIsolation(b)) - Number(isIsolation(a));
+        return isolationDiff !== 0 ? isolationDiff : typeRank(b) - typeRank(a);
+      });
     const partner = candidates[0];
     if (partner) {
       used.add(calf);

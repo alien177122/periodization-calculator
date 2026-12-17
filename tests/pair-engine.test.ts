@@ -55,6 +55,27 @@ test('autoPairDay: calves pair with accessory upper and stay last', () => {
     'pair:seatedCalfRaise+lateralRaise',
   ]);
 });
+test('autoPairDay: max matching keeps two pairs when deadlift cannot pair with row', () => {
+  const blocks = autoPairDay(['squat', 'deadlift', 'bench', 'row']);
+  assert.equal(blocks.length, 2);
+  assert.ok(blocks.every(b => b.type === 'pair'));
+  const pairKeys = blocks.flatMap(b => b.exerciseKeys).sort();
+  assert.deepEqual(pairKeys, ['bench', 'deadlift', 'row', 'squat']);
+  // Тяжёлый низ в каждой связке, вертикальная тяга не с парной поясницей.
+  assert.ok(blocks.every(b => b.exerciseKeys.some(k => k === 'squat' || k === 'deadlift')));
+  assert.ok(!blocks.some(b => b.id === 'pair:deadlift+row'));
+});
+test('autoPairDay: heavy lower pairs with compound upper, calves get accessory', () => {
+  const blocks = autoPairDay(['squat', 'dbPress', 'curl', 'seatedCalfRaise']);
+  assert.deepEqual(blocks.map(b => b.id), [
+    'pair:squat+dbPress',
+    'pair:seatedCalfRaise+curl',
+  ]);
+});
+test('autoPairDay: duplicate keys do not duplicate blocks', () => {
+  const blocks = autoPairDay(['squat', 'squat', 'bench']);
+  assert.deepEqual(blocks.map(b => b.id), ['pair:squat+bench']);
+});
 test('autoPairDay: calves alone after single lower', () => {
   const blocks = autoPairDay(['seatedCalfRaise', 'squat']);
   assert.deepEqual(blocks.map(b => b.id), ['single:squat', 'single:seatedCalfRaise']);
@@ -96,6 +117,10 @@ test('suggestPartners prefers accessory partner for calves', () => {
   const partners = suggestPartners('seatedCalfRaise', ['squat', 'bench', 'curl', 'lateralRaise']);
   assert.equal(partners[0], 'lateralRaise');
   assert.ok(!partners.includes('squat'));
+});
+test('suggestPartners puts calf accessories before compound uppers', () => {
+  const partners = suggestPartners('seatedCalfRaise', ['bench', 'dbPress', 'curl']);
+  assert.deepEqual(partners, ['curl', 'dbPress', 'bench']);
 });
 
 test('suggestPartners returns up to 3', () => {
