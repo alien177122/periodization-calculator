@@ -157,29 +157,33 @@ export function SplitConstructorTab({
             </SectionBlock>
 
             <SectionBlock num="02" title="Превью сплита" variant="apple">
-              <SplitPreview
-                split={constructor.previewSplit}
-                previewWeek={constructor.previewWeek}
-                dayPreviews={constructor.dayPreviews}
-                onWeekChange={constructor.setPreviewWeek}
-                onToggleWeekDone={
-                  constructor.activeCalculation
-                    ? constructor.toggleCompletedWeek
-                    : (() => {}) as (week: number) => void
-                }
-                onToggleDayDone={
-                  constructor.activeCalculation
-                    ? constructor.toggleCompletedDay
-                    : (() => {}) as (week: number, day: 1 | 2 | 3 | 4) => void
-                }
-                onFixedWeightChange={constructor.activeCalculation ? constructor.setFixedWeight : undefined}
-                onSetModeChange={(day, blockId, mode, cluster) =>
-                  constructor.setBlockSetMode(day, blockId, mode, cluster)
-                }
-                onRemoveExercise={(exerciseKey, dayNumber) =>
-                  constructor.removeExercise(exerciseKey, dayNumber as 1 | 2 | 3 | 4)
-                }
-              />
+              <div className="split-week-section--bare">
+                <SplitPreview
+                  split={constructor.previewSplit}
+                  previewWeek={constructor.previewWeek}
+                  dayPreviews={constructor.dayPreviews}
+                  onWeekChange={constructor.setPreviewWeek}
+                  onToggleWeekDone={
+                    constructor.activeCalculation
+                      ? constructor.toggleCompletedWeek
+                      : (() => {}) as (week: number) => void
+                  }
+                  onToggleDayDone={
+                    constructor.activeCalculation
+                      ? constructor.toggleCompletedDay
+                      : (() => {}) as (week: number, day: 1 | 2 | 3 | 4) => void
+                  }
+                  onFixedWeightChange={
+                    constructor.activeCalculation ? constructor.setFixedWeight : undefined
+                  }
+                  onSetModeChange={(day, blockId, mode, cluster) =>
+                    constructor.setBlockSetMode(day, blockId, mode, cluster)
+                  }
+                  onRemoveExercise={(exerciseKey, dayNumber) =>
+                    constructor.removeExercise(exerciseKey, dayNumber as 1 | 2 | 3 | 4)
+                  }
+                />
+              </div>
             </SectionBlock>
           </div>
         ) : null}

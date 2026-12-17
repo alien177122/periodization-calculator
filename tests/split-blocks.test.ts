@@ -26,6 +26,27 @@ test('blocksOfDay groups a pair into one pair block', () => {
   assert.deepEqual(pair!.exerciseKeys.sort(), ['deadlift', 'dips']);
 });
 
+test('blocksOfDay manual pairs: pairs first, singles after, calves last', () => {
+  const split = withExercisePair({split: baseSplit(), dayNumber: 1, a: 'deadlift', b: 'dips'});
+  const blocks = blocksOfDay(split, 1);
+  assert.equal(blocks[0].type, 'pair');
+  assert.deepEqual(blocks[0].exerciseKeys, ['deadlift', 'dips']);
+  assert.equal(blocks[blocks.length - 1].id, 'single:seatedCalfRaise');
+  const firstSingle = blocks.findIndex(b => b.type === 'single' && !b.exerciseKeys.includes('seatedCalfRaise'));
+  const pairIdx = blocks.findIndex(b => b.type === 'pair');
+  assert.ok(pairIdx < firstSingle);
+});
+test('blocksOfDay manual pairs: calf pair stays after main singles', () => {
+  let split = withExercisePair({split: baseSplit(), dayNumber: 1, a: 'deadlift', b: 'dips'});
+  split = withExercisePair({split, dayNumber: 1, a: 'seatedCalfRaise', b: 'lateralRaise'});
+  const blocks = blocksOfDay(split, 1);
+  assert.deepEqual(blocks.map(b => b.id), [
+    'pair:deadlift+dips',
+    'single:bench',
+    'single:row',
+    'pair:seatedCalfRaise+lateralRaise',
+  ]);
+});
 test('withBlockSetMode writes setModes', () => {
   const split = baseSplit();
   const blocks = blocksOfDay(split, 1);
