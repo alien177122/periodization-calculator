@@ -2,9 +2,9 @@
  * Интенсивность → тон (Фаза 1 плана training-minimal-plan).
  *
  * Цвета маппятся на существующие токены (не новые HEX):
- *   light  → --color-success / зелёный
- *   medium → --color-warning / оранжевый
- *   peak   → --color-danger  / красный
+ *   light  → --accent-soft / коричневый
+ *   medium → --color-warning / жёлтый-оранжевый
+ *   peak   → --color-destructive / красный
  * Фон стека/чипа дня — tint-вариант токена.
  */
 

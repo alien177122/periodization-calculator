@@ -85,7 +85,7 @@
 
 /* Стек упражнений в модалке расчёта: iPhone-first, лаконично и выразительно */
 .split-week-section--bare .stack {
-  --stack-tone-color: var(--color-success, #34c759);
+  --stack-tone-color: var(--accent-soft, #c9a07a);
   padding: 12px 16px;
   border: 3px solid color-mix(in srgb, var(--stack-tone-color) 65%, var(--ta-border, var(--border)));
   border-radius: 22px;

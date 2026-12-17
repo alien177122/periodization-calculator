@@ -20,10 +20,10 @@
 .stack[data-tone='light'] {
   background: color-mix(
     in srgb,
-    var(--color-success) var(--stack-tint),
+    var(--accent-soft, #c9a07a) var(--stack-tint),
     var(--ta-surface, var(--surface))
   );
-  border-color: color-mix(in srgb, var(--color-success) 26%, var(--ta-border, var(--border)));
+  border-color: color-mix(in srgb, var(--accent-soft, #c9a07a) 26%, var(--ta-border, var(--border)));
 }
 
 .stack[data-tone='medium'] {
