@@ -89,7 +89,7 @@
   padding: 12px 16px;
   border: 3px solid color-mix(in srgb, var(--stack-tone-color) 65%, var(--ta-border, var(--border)));
   border-radius: 22px;
-  background: color-mix(in srgb, var(--stack-tone-color) 6%, var(--ta-surface, var(--surface)));
+  background: color-mix(in srgb, var(--stack-tone-color) 3%, var(--ta-surface, var(--surface)));
   box-shadow: 0 10px 24px -20px color-mix(in srgb, var(--ta-text, var(--text)) 45%, transparent);
 }
 
@@ -159,7 +159,7 @@
   border: 2px solid
     color-mix(in srgb, var(--stack-tone-color) 34%, var(--ta-border, var(--border)));
   border-radius: 18px;
-  background: color-mix(in srgb, var(--ta-surface, var(--surface)) 62%, transparent);
+  background: color-mix(in srgb, var(--ta-surface, var(--surface)) 78%, transparent);
   font-size: inherit;
   cursor: pointer;
   touch-action: manipulation;
