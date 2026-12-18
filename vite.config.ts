@@ -1,27 +1,11 @@
-import {existsSync, rmSync} from 'node:fs';
-import {join} from 'node:path';
 import {defineConfig} from 'vite';
 import react from '@vitejs/plugin-react-swc';
 import {fileURLToPath, URL} from 'node:url';
-import {iphoneHarness} from './dev/iphone-harness/plugin';
 
 const apiProxyTarget =
   process.env.VITE_API_PROXY_TARGET?.trim() ||
   process.env.API_PROXY_TARGET?.trim() ||
   'http://127.0.0.1:3002';
-
-/** Keep dist ≤ 5 MB: auth triptych (`imagePhone`) is unused on the guest screen. */
-function omitHeavyPublicSources() {
-  return {
-    name: 'omit-heavy-public-sources',
-    apply: 'build' as const,
-    closeBundle() {
-      const distDir = fileURLToPath(new URL('./dist', import.meta.url));
-      const triptych = join(distDir, 'imagePhone');
-      if (existsSync(triptych)) rmSync(triptych, {recursive: true, force: true});
-    },
-  };
-}
 
 /**
  * Cloudflare quick tunnels terminate TLS on 443. Vite leaves the HMR port empty,
@@ -47,7 +31,7 @@ function tunnelHmrPortPlugin() {
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tunnelHmrPortPlugin(), omitHeavyPublicSources(), iphoneHarness()],
+  plugins: [react(), tunnelHmrPortPlugin()],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),

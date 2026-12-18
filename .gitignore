@@ -151,3 +151,4 @@ releases/**/*.tar.gz
 __pycache__/
 *.pyc
 *.pyo
+.vercel

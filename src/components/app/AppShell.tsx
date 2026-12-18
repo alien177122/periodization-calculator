@@ -2,6 +2,7 @@ import {lazy, Suspense, useCallback, useMemo, useState, useEffect, type CSSPrope
 import {connectionStatusLabel, type ConnectionPhase} from '@training/shared/utils/offlineOutbox';
 import {resolveProgramSettings} from '@training/shared/program/resolveProgramSettings';
 import {useKeyboardAvoid} from '../../hooks/useKeyboardAvoid';
+import {useSwipeBack} from '../../hooks/useSwipeBack';
 import {HeroSection} from '../ui/HeroSection';
 import {OpenGraph} from '../seo/OpenGraph';
 import {useAuthSession} from '../../hooks/useAuthSession';
@@ -41,6 +42,8 @@ export function AppShell() {
   const connection = useServerConnection(auth.userName ?? '');
   const [saveToast, setSaveToast] = useState('');
   const {keyboardHeight} = useKeyboardAvoid();
+  // Свайп от левого края вправо = «назад» (модалки, экраны вкладки, история).
+  useSwipeBack(Boolean(auth.userData));
   const tabState = useURLState('tab');
   const {value: paymentValue, setValue: setPaymentValue} = useURLState<'success' | 'failed'>(
     'payment',

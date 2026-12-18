@@ -1601,7 +1601,7 @@ html[data-theme='dark'] .app-shell .ta-shell.ta-shell--split {
   }
 
   .split-week-stepper {
-    gap: var(--space-1);
+    --split-week-gap: var(--space-1);
   }
 }
 
@@ -1676,18 +1676,34 @@ html[data-theme='dark'] .app-shell .ta-shell.ta-shell--split {
   margin: 0 0 var(--space-3);
 }
 
-/* Два ряда по 4 — крупные квадраты для тапа */
+/* Два контейнера по 4 квадрата: на узком экране — друг под другом,
+   на широком — в одну линию из 8. Размер квадрата — до 6.5rem, всегда 1:1. */
 .split-week-stepper {
+  --split-week-gap: var(--space-2);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--split-week-gap);
+  width: 100%;
+  margin-inline: auto;
+  margin-bottom: 0;
+}
+
+.split-week-group {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--space-2);
-  width: 100%;
-  margin-bottom: 0;
+  gap: var(--split-week-gap);
+  flex: 1 1 17.5rem;
+  min-width: 0;
+  max-width: calc(4 * 6.5rem + 3 * var(--split-week-gap));
 }
 
 .split-week-btn {
   aspect-ratio: 1;
   max-height: 6.5rem;
+  max-width: 6.5rem;
+  justify-self: center;
   width: 100%;
   min-width: 0;
   min-height: 2.75rem;

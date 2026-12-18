@@ -114,30 +114,36 @@ export function SplitPreview({
         </HintCard>
 
         <div className="split-week-stepper" role="tablist" aria-label="Неделя">
-          {Array.from({length: WEEK_COUNT}, (_, index) => {
-            const visual = getWeekProgressVisual(split, index);
-            const dayDoneCount = countCompletedDaysInWeek(split, index);
-            const status = getWeekStatus(index, previewWeek, visual);
-            const statusLabel = getWeekStatusLabel(status, visual, dayDoneCount, daysPerWeek);
+          {Array.from({length: 2}, (_, groupIndex) => (
+            <div key={groupIndex} className="split-week-group" role="presentation">
+              {Array.from({length: 4}, (_, btnIndex) => {
+                const index = groupIndex * 4 + btnIndex;
+                if (index >= WEEK_COUNT) return null;
+                const visual = getWeekProgressVisual(split, index);
+                const dayDoneCount = countCompletedDaysInWeek(split, index);
+                const status = getWeekStatus(index, previewWeek, visual);
+                const statusLabel = getWeekStatusLabel(status, visual, dayDoneCount, daysPerWeek);
 
-            return (
-              <button
-                key={index}
-                type="button"
-                role="tab"
-                className={`split-week-btn split-week-btn--${status}${
-                  previewWeek === index ? ' is-active' : ''
-                }${visual === 'done' ? ' is-done' : ''}${visual === 'partial' ? ' is-partial' : ''}`}
-                data-status={status}
-                data-progress={visual}
-                aria-selected={previewWeek === index}
-                aria-current={previewWeek === index ? 'step' : undefined}
-                aria-label={`Неделя ${index + 1}: ${statusLabel}`}
-                onClick={() => handleWeekChange(index)}>
-                {index + 1}
-              </button>
-            );
-          })}
+                return (
+                  <button
+                    key={index}
+                    type="button"
+                    role="tab"
+                    className={`split-week-btn split-week-btn--${status}${
+                      previewWeek === index ? ' is-active' : ''
+                    }${visual === 'done' ? ' is-done' : ''}${visual === 'partial' ? ' is-partial' : ''}`}
+                    data-status={status}
+                    data-progress={visual}
+                    aria-selected={previewWeek === index}
+                    aria-current={previewWeek === index ? 'step' : undefined}
+                    aria-label={`Неделя ${index + 1}: ${statusLabel}`}
+                    onClick={() => handleWeekChange(index)}>
+                    {index + 1}
+                  </button>
+                );
+              })}
+            </div>
+          ))}
         </div>
 
         <HintCard className="split-preview__hint">
