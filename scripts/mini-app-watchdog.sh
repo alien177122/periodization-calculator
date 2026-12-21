@@ -5,7 +5,7 @@
 #    иначе localhost.run — без Serveo и его warning-страницы);
 #  - при смене URL обновляет bot/.env (+ зеркало telegram-mini-app), перезапускает бота
 #    и обновляет постоянную кнопку меню в Telegram;
-#  - НЕ присылает сообщения «Приложение готово» в чат (уведомления отключены, чтобы не спамить);
+#  - присылает «Приложение готово» в чат только ОДИН раз при запуске сторожа (ротации не спамят);
 #  - следит, чтобы бот был запущен.
 # Запускается в фоне (detached, setsid); лог: /tmp/mini-app-watchdog.log
 set -u
@@ -20,6 +20,7 @@ CHAT_ID_FILE="$ROOT/bot/chat_id.txt"
 BOT_PID_FILE="$ROOT/bot/bot.pid"
 API_SCRIPT="$ROOT/scripts/mini-app-api.sh"
 NOTIFIED_FILE=/tmp/mini-app-notified-url
+NOTIFIED_ONCE=0
 FAIL_FILE=/tmp/mini-app-tunnel-fails
 LOCK_DIR=/tmp/mini-app-watchdog.lock
 LOCAL_HEALTH="http://localhost:3002/api/health"
@@ -226,20 +227,20 @@ set_menu_button() { # set_menu_button URL
   return 1
 }
 
-maybe_notify() { # maybe_notify URL — по умолчанию выключено, чтобы не спамить в чат
-  local url="$1" chat_id token prev resp
-  [ "${NOTIFY_ON_READY:-0}" = "1" ] || return 0
+maybe_notify() { # maybe_notify URL — одно сообщение при запуске сторожа, без повторов
+  local url="$1" chat_id token resp
+  [ "${NOTIFY_ON_READY:-1}" = "1" ] || return 0
+  [ "$NOTIFIED_ONCE" = "1" ] && return 0
   [ -s "$CHAT_ID_FILE" ] || return 0
   chat_id="$(tr -d '[:space:]' < "$CHAT_ID_FILE")"
   [ -n "$chat_id" ] || return 0
-  prev="$(cat "$NOTIFIED_FILE" 2>/dev/null || true)"
-  [ "$prev" = "$url" ] && return 0
   token="$(get_env BOT_TOKEN)"
   if [ -z "$token" ]; then log "no BOT_TOKEN — notify skipped"; return 1; fi
   resp=$(curl -s --max-time 12 -H "Content-Type: application/json" \
     -d "{\"chat_id\":\"$chat_id\",\"text\":\"Приложение готово к работе. Открой калькулятор 👇\",\"reply_markup\":{\"inline_keyboard\":[[{\"text\":\"Открыть калькулятор\",\"web_app\":{\"url\":\"$url\"}}]]}}" \
     "https://api.telegram.org/bot${token}/sendMessage")
   if echo "$resp" | grep -q '"ok":true'; then
+    NOTIFIED_ONCE=1
     echo "$url" > "$NOTIFIED_FILE"
     log "sent ready message to chat $chat_id"
   else
@@ -290,7 +291,7 @@ tick() {
     fi
   fi
 
-  # 4. Уведомление в Telegram — только при явном NOTIFY_ON_READY=1 (по умолчанию молчим)
+  # 4. Уведомление в Telegram — одно при запуске сторожа, ротации его не повторяют
   maybe_notify "$url" || true
 }
 
