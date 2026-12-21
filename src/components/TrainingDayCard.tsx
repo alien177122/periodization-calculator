@@ -400,40 +400,7 @@ export default function TrainingDayCard({
                               );
                             })}
                           </div>
-                          {variant === 'split-preview' ? (
-                            <div className="training-load-menu__split-schemes">
-                              <div className="training-load-menu__scheme-col">
-                                <div className="training-load-menu__scheme-col-title">
-                                  Линейная схема
-                                </div>
-                                <ul
-                                  className="training-working-sets"
-                                  aria-label={`Линейные подходы: ${ex.name}`}
-                                  onMouseLeave={clearPlatePreview}>
-                                  {buildLinearWorkingSets(
-                                    ex.weight,
-                                    ex.scheme.sets,
-                                    ex.scheme.reps,
-                                  ).map(set =>
-                                    renderWorkingSet(set, `${ex.key}-linear-set-${set.set}`),
-                                  )}
-                                </ul>
-                              </div>
-                              <div className="training-load-menu__scheme-col">
-                                <div className="training-load-menu__scheme-col-title">
-                                  Пирамида нагрузки
-                                </div>
-                                <ul
-                                  className="training-working-sets training-working-sets--pyramid"
-                                  aria-label={`Пирамидальные подходы: ${ex.name}`}
-                                  onMouseLeave={clearPlatePreview}>
-                                  {computedPyramidSets.map(set =>
-                                    renderWorkingSet(set, `${ex.key}-pyramid-set-${set.set}`),
-                                  )}
-                                </ul>
-                              </div>
-                            </div>
-                          ) : mode === 'cluster' ? (
+                          {mode === 'cluster' ? (
                             <ul
                               className="training-working-sets"
                               aria-label={`Блоковые подходы: ${ex.name}`}
