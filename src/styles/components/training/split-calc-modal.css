@@ -247,6 +247,33 @@
   flex: initial;
 }
 
+/* Адаптив для широких экранов: ограничиваем ширину и делаем плитку плоской (одна строка). */
+@media (min-width: 768px) {
+  .split-calc-modal__body {
+    max-width: 1040px;
+    margin-inline: auto;
+  }
+
+  .split-week-section--bare .stack__ex {
+    grid-template-columns: 8px minmax(0, 1fr) auto auto auto 12px;
+    grid-template-areas: 'dot name kg scheme reps chev';
+    padding: 8px 12px;
+    min-height: 44px;
+    row-gap: 0;
+    column-gap: 14px;
+  }
+
+  .split-week-section--bare .stack__name {
+    white-space: normal;
+  }
+
+  .split-week-section--bare .stack__kg,
+  .split-week-section--bare .stack__scheme,
+  .split-week-section--bare .stack__reps {
+    white-space: nowrap;
+  }
+}
+
 /* Фрейм расчёта тянется до контейнера A (section.split-preview), стеки — на всю его ширину */
 .split-week-section--bare .split-preview {
   padding: var(--space-4, 16px) 0;
