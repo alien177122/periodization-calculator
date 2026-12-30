@@ -16,7 +16,7 @@ import {renderChapterContent} from './theory/chapterContent';
 import {getLearningStep, type LearningTrackStep} from '@training/shared/data/learning-track';
 import type {UserData} from '../types';
 
-type TheoryView = 'track' | 'chapters';
+type TheoryView = 'track' | 'chapters' | 'news';
 
 interface TheoryTabProps {
   userData: UserData;
@@ -45,7 +45,9 @@ export default function TheoryTab({userData, setUserData, token, onSaveError}: T
       ? 'track'
       : viewParam === 'chapters'
         ? 'chapters'
-        : 'track';
+        : viewParam === 'news'
+          ? 'news'
+          : 'track';
 
   const setButtonRef = useCallback((id: ChapterId, node: HTMLButtonElement | null) => {
     buttonRefs.current[id] = node;
@@ -74,6 +76,10 @@ export default function TheoryTab({userData, setUserData, token, onSaveError}: T
           behavior: 'smooth',
         });
       });
+      return;
+    }
+    if (next === 'news') {
+      navigateSearch({theoryView: 'news', chapter: null, learn: null});
       return;
     }
     navigateSearch({theoryView: 'chapters', learn: null});
@@ -113,8 +119,6 @@ export default function TheoryTab({userData, setUserData, token, onSaveError}: T
         }}
       />
 
-      <NewsFeed />
-
       <div className="ta-view-switch-wrap">
         <div className="ta-view-switch" role="group" aria-label="Разделы теории">
           <button
@@ -131,10 +135,19 @@ export default function TheoryTab({userData, setUserData, token, onSaveError}: T
             onClick={() => switchView('chapters')}>
             Все главы
           </button>
+          <button
+            type="button"
+            className={`ta-view-switch__btn${view === 'news' ? ' is-active' : ''}`}
+            aria-pressed={view === 'news'}
+            onClick={() => switchView('news')}>
+            Новости
+          </button>
         </div>
       </div>
 
-      {view === 'track' ? (
+      {view === 'news' ? (
+        <NewsFeed />
+      ) : view === 'track' ? (
         <LearningTrackView
           progress={progress}
           activeStepId={activeStep?.id ?? null}
