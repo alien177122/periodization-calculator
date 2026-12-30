@@ -2149,7 +2149,7 @@ html[data-theme='dark'] .app-shell .ta-shell.ta-shell--split {
   --pi-pl: 12px;
   --pi-pr: 28px;
   /* Поле должно вмещать 3-значное число (например 120 кг). */
-  min-width: 4.5rem;
+  min-width: 6rem;
 }
 
 .global-exercise-adder .pi-input {
