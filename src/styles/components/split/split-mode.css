@@ -5,6 +5,21 @@
   flex-direction: column;
   gap: var(--space-4);
   width: 100%;
+  /* Dark canvas: light text, dark surfaces (match theory dark mode). */
+  --ta-bg: #0a0a0b;
+  --ta-surface: #151a22;
+  --ta-surface-2: #1c222c;
+  --ta-border: rgba(148, 163, 184, 0.14);
+  --ta-border-strong: rgba(148, 163, 184, 0.28);
+  --ta-text: #f3efe6;
+  --ta-text-muted: #99a1ad;
+  --ta-text-dim: #6a7383;
+  --color-text-primary: #f3efe6;
+  --color-text-secondary: #99a1ad;
+  --color-bg-secondary: #151a22;
+  --color-border-subtle: rgba(148, 163, 184, 0.14);
+  --color-border-default: rgba(148, 163, 184, 0.28);
+  color: #f3efe6;
 }
 
 .split-mode-switch {
