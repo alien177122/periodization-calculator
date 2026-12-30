@@ -109,25 +109,25 @@ html[data-theme='light'][data-active-tab='journal'] .theory-hero.app-hero {
   background:
     radial-gradient(
       38% 56% at 12% 28%,
-      color-mix(in srgb, var(--app-hero-accent) 46%, transparent) 0%,
+      color-mix(in srgb, var(--app-hero-accent) 32%, transparent) 0%,
       transparent 70%
     ),
     radial-gradient(
       34% 52% at 88% 22%,
-      color-mix(in srgb, #7c3aed 42%, transparent) 0%,
+      color-mix(in srgb, #7c3aed 30%, transparent) 0%,
       transparent 70%
     ),
     radial-gradient(
       42% 60% at 74% 90%,
-      color-mix(in srgb, #22d3ee 38%, transparent) 0%,
+      color-mix(in srgb, #22d3ee 26%, transparent) 0%,
       transparent 70%
     ),
     radial-gradient(
       30% 46% at 22% 94%,
-      color-mix(in srgb, #ff3c8c 42%, transparent) 0%,
+      color-mix(in srgb, #ff3c8c 30%, transparent) 0%,
       transparent 72%
     );
-  filter: blur(20px) saturate(140%);
+  filter: blur(20px) saturate(120%);
 }
 
 /* Frosted glass shell — Ghost dual-tone via glass-surface.css (.ghost-glass / .app-hero__glass) */
