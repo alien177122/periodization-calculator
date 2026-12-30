@@ -79,7 +79,7 @@ export function AppHeroBody({label, title, subtitle, tab, onTitleClick}: AppHero
   return (
     <>
       <AppHeroAmbient />
-      <div className={`app-hero__glass${compact ? ' app-hero__glass--compact' : ''}`}>
+      <div className={`app-hero__glass${compact ? ' app-hero__glass--compact' : ''}`} data-refract="1" data-refract-bezel="14" data-refract-blur="10">
         <div
           className={`app-hero__editorial app-hero__editorial--enter${
             compact ? ' app-hero__editorial--compact' : ''
