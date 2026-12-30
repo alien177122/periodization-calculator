@@ -103,6 +103,32 @@ html[data-theme='light'][data-active-tab='journal'] .theory-hero.app-hero {
   border-radius: var(--glass-radius-panel);
 }
 
+/* Light theme: softer wash so glass doesn't look too bright on light canvas */
+html[data-theme='light'] .app-hero__ambient-wash {
+  background:
+    radial-gradient(
+      38% 56% at 12% 28%,
+      color-mix(in srgb, var(--app-hero-accent) 18%, transparent) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      34% 52% at 88% 22%,
+      color-mix(in srgb, #7c3aed 16%, transparent) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      42% 60% at 74% 90%,
+      color-mix(in srgb, #22d3ee 14%, transparent) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      30% 46% at 22% 94%,
+      color-mix(in srgb, #ff3c8c 16%, transparent) 0%,
+      transparent 72%
+    );
+  filter: blur(20px) saturate(90%);
+}
+
 .app-hero__ambient-wash {
   position: absolute;
   inset: -18%;
