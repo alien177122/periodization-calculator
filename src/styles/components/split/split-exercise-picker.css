@@ -245,7 +245,7 @@
 
 .split-ex-picker__card-body {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: stretch;
   gap: var(--space-2);
   padding: 6px 6px 6px var(--space-3);
@@ -347,22 +347,19 @@
 }
 
 .split-ex-picker__card-rm {
-  justify-self: end;
-  align-self: center;
-  width: max-content;
-  max-width: 6rem;
-  margin: 0;
-  padding: 3px 6px;
-  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  margin-top: 4px;
+  padding: 2px 6px;
+  border-radius: 4px;
   background: color-mix(in srgb, var(--surface) 88%, #000 12%);
   color: var(--text);
   font-size: 11px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   line-height: 1.2;
-  white-space: normal;
-  text-align: right;
-  word-break: break-word;
+  white-space: nowrap;
 }
 
 .split-ex-picker__card-rm--empty {

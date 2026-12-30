@@ -237,16 +237,16 @@ function SplitExerciseCard({
         <span className="split-ex-picker__card-copy">
           <strong className="split-ex-picker__card-name">{item.name}</strong>
           <span className="split-ex-picker__card-type">{item.typeLabel}</span>
+          {showOneRM ? (
+            saved && saved.oneRM > 0 ? (
+              <span className="split-ex-picker__card-rm">{saved.oneRM} кг 1ПМ</span>
+            ) : (
+              <span className="split-ex-picker__card-rm split-ex-picker__card-rm--empty">
+                1ПМ не задан
+              </span>
+            )
+          ) : null}
         </span>
-        {showOneRM ? (
-          saved && saved.oneRM > 0 ? (
-            <span className="split-ex-picker__card-rm">{saved.oneRM} кг 1ПМ</span>
-          ) : (
-            <span className="split-ex-picker__card-rm split-ex-picker__card-rm--empty">
-              1ПМ не задан
-            </span>
-          )
-        ) : null}
         <span className="split-ex-picker__card-aside" aria-hidden="true">
           <SplitMuscleIcon muscle={item.muscle} className="split-ex-picker__card-icon" />
           <span className="split-ex-picker__card-muscle">{item.muscleLabel}</span>
