@@ -729,14 +729,6 @@
   margin: 16px auto 24px;
   max-width: 1140px;
   padding: 0 32px;
-  width: 100
-/* View switch for training tab (Theory-style segmented control). */
-.split-view-switch-wrap {
-  display: flex;
-  justify-content: center;
-  margin: 16px auto 24px;
-  max-width: 1140px;
-  padding: 0 32px;
   width: 100%;
 }
 
