@@ -2114,14 +2114,13 @@ html[data-theme='dark'] .app-shell .ta-shell.ta-shell--split {
 
 .global-exercise-adder__weight-and-actions {
   display: flex;
-  flex-direction: row;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--space-5);
-  background: var(--surface);
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-4);
+  background: var(--ta-surface, var(--surface));
   padding: var(--space-4) var(--space-5);
-  border-radius: var(--radius-md);
-  border: var(--border-width) solid var(--border);
+  border-radius: var(--ta-radius-card, var(--radius-md));
+  border: var(--border-width-hairline, 1px) solid var(--ta-border, var(--border));
   box-shadow: var(--shadow-1);
 }
 
@@ -2130,6 +2129,7 @@ html[data-theme='dark'] .app-shell .ta-shell.ta-shell--split {
   gap: var(--space-4);
   align-items: flex-start;
   flex: 1 1 auto;
+  flex-wrap: wrap;
 }
 
 .global-exercise-adder__weight .pi-group {
