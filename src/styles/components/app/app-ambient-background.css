@@ -3,39 +3,39 @@
 /* Page canvas when logged in — dark: #0a0a0b; light: Apple cool gray */
 html:has(.app-shell),
 html:has(.app-ambient-bg):not(:has(.auth-screen)) {
-  background: #0a0a0b;
+  background: #000000;
 }
 
 html:has(.app-shell) body,
 html:has(.app-ambient-bg):not(:has(.auth-screen)) body {
-  background: #0a0a0b;
+  background: #000000;
 }
 
 #root:has(.app-shell),
 #root:has(.app-ambient-bg):not(:has(.auth-screen)) {
-  background: #0a0a0b;
+  background: #000000;
 }
 
 html[data-theme='light']:has(.app-shell),
 html[data-theme='light']:has(.app-ambient-bg):not(:has(.auth-screen)) {
-  background: var(--app-ambient-canvas, var(--bg-grouped, #f2f2f7));
+  background: #000000;
 }
 
 html[data-theme='light']:has(.app-shell) body,
 html[data-theme='light']:has(.app-ambient-bg):not(:has(.auth-screen)) body {
-  background: var(--app-ambient-canvas, var(--bg-grouped, #f2f2f7));
+  background: #000000;
 }
 
 html[data-theme='light'] #root:has(.app-shell),
 html[data-theme='light'] #root:has(.app-ambient-bg):not(:has(.auth-screen)) {
-  background: var(--app-ambient-canvas, var(--bg-grouped, #f2f2f7));
+  background: #000000;
 }
 
 .app-ambient-bg {
-  --app-ambient-bg: #0a0a0b;
-  --app-ambient-grain-opacity: 0.045;
+  --app-ambient-bg: #000000;
+  --app-ambient-grain-opacity: 0.03;
   --app-ambient-grain-blend: soft-light;
-  --app-ambient-mesh-opacity: 0.52;
+  --app-ambient-mesh-opacity: 0.35;
   --app-ambient-vignette: radial-gradient(
     ellipse 125% 105% at 50% 40%,
     transparent 32%,
@@ -49,10 +49,10 @@ html[data-theme='light'] #root:has(.app-ambient-bg):not(:has(.auth-screen)) {
 }
 
 html[data-theme='light'] .app-ambient-bg {
-  --app-ambient-bg: var(--app-ambient-canvas, var(--bg-grouped, #f2f2f7));
-  --app-ambient-grain-opacity: 0;
+  --app-ambient-bg: #000000;
+  --app-ambient-grain-opacity: 0.03;
   --app-ambient-grain-blend: soft-light;
-  --app-ambient-mesh-opacity: 0;
+  --app-ambient-mesh-opacity: 0.35;
   --app-ambient-vignette: radial-gradient(
     ellipse 120% 100% at 50% 45%,
     transparent 72%,
@@ -82,13 +82,18 @@ html[data-theme='light'] .app-ambient-bg__base {
   background:
     radial-gradient(
       ellipse 46% 90% at 0% 48%,
-      var(--glow-cyan, rgba(0, 212, 255, 0.16)) 0%,
+      rgba(255, 176, 32, 0.14) 0%,
       transparent 72%
     ),
     radial-gradient(
       ellipse 46% 90% at 100% 52%,
-      var(--glow-crimson, rgba(255, 45, 85, 0.14)) 0%,
+      rgba(217, 70, 239, 0.12) 0%,
       transparent 72%
+    ),
+    radial-gradient(
+      ellipse 60% 40% at 50% 100%,
+      rgba(250, 204, 21, 0.08) 0%,
+      transparent 70%
     );
   inset: 0;
   opacity: var(--app-ambient-mesh-opacity);
