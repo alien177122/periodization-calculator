@@ -691,9 +691,12 @@
   align-self: start;
   box-sizing: border-box;
   grid-area: pill;
-  justify-self: end;
+  justify-self: start;
   line-height: 1.35;
   margin-inline: 0;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
   /* Absolute cap — max-width:100% is circular with max-content tracks. */
   max-width: 11.5rem;
   text-align: center;
@@ -716,7 +719,9 @@
   display: flex;
   flex: 0 0 auto;
   gap: 8px;
-  align-items: flex-start;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
 }
 
 .ta-chapter-panel .ta-section-title:focus {
@@ -735,7 +740,7 @@
   font-weight: 600;
   line-height: 1;
   min-height: 44px;
-  padding: 0 18px;
+  padding: 0 16px;
   transition:
     background-color 180ms var(--ta-ease-micro),
     border-color 180ms var(--ta-ease-micro),
