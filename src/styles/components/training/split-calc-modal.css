@@ -310,9 +310,18 @@
   box-shadow: none;
 }
 
-/* Конструктор в модалке: без пустого верхнего поля, на десктопе — рядом с превью */
-.split-calc-modal__body--constructor {
-  padding-top: var(--space-2, 8px);
+/* Конструктор в модалке: без вложенного стеклянного контейнера. */
+.split-calc-modal__body--constructor .ta-shell.ta-shell--split {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.split-calc-modal__body--constructor .ta-shell.ta-shell--split::before,
+.split-calc-modal__body--constructor .ta-shell.ta-shell--split::after {
+  display: none;
 }
 
 .split-calc-modal__body--constructor .ta-shell--split > .ta-stack {

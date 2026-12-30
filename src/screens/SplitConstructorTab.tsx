@@ -99,7 +99,7 @@ export function SplitConstructorTab({
 
         {showWorkSections ? (
           <div className="split-constructor__layout">
-            <SectionBlock num="01" title="Конструктор сплита" variant="apple">
+            <SectionBlock num="01" title="Конструктор тренировки" variant="apple">
               <HintCard className="split-constructor__hint">
                 Выберите дни недели и упражнения, затем нажмите «Сохранить и рассчитать план».
                 Веса подхода можно ввести прямо в карточке упражнения.
