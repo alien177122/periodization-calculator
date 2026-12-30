@@ -217,6 +217,7 @@ export function SplitTab({
 
   return (
     <div className="split-tab">
+      <div className="split-tab__glow" aria-hidden="true" />
       <TrainingPageHeader title={cfg.title} onBack={cfg.onBack} />
 
       <div key={view} className="training-page-view training-page-view--forward">

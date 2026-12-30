@@ -51,10 +51,12 @@
   flex: 1 1 auto;
   margin: 0;
   text-align: center;
-  font-size: var(--type-18);
+  font-family: var(--ta-display-font, var(--font-display, inherit));
+  font-size: var(--type-24, 24px);
   font-weight: 600;
-  color: var(--color-text-primary);
+  color: var(--ta-text, var(--color-text-primary));
   line-height: 1.2;
+  letter-spacing: -0.01em;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -79,9 +81,27 @@
   min-width: 0;
 }
 
-/* Page transition (only on view change, only transform/opacity). */
+/* Neon glow on training tab (Theory-style). */
+.split-tab {
+  position: relative;
+}
+
+.split-tab__glow {
+  position: absolute;
+  width: 480px;
+  height: 480px;
+  top: 0;
+  right: -6%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--ta-sec-01, #ffb020) 12%, transparent), transparent 70%);
+  filter: blur(48px);
+  z-index: 0;
+  pointer-events: none;
+  animation: ta-glow-pulse 9s ease-in-out infinite alternate;
+}
 .training-page-view {
   width: 100%;
+  position: relative;
+  z-index: 1;
 }
 
 .training-page-view--forward {
