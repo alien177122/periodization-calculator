@@ -6,7 +6,6 @@ import '../styles/components/training/training-nav.css';
 import '../styles/components/training/split-calc-modal.css';
 import type {CustomSplit, ProgramSettings, UserData} from '../types';
 import type {CalculatorTabProps} from './CalculatorTab';
-import {TrainingPageHeader} from '../components/training/hub/TrainingPageHeader';
 import {saveUser} from '../utils/api';
 import {SplitCalculationModal} from '../components/training/SplitCalculationModal';
 import {SplitModalShell} from '../components/training/SplitModalShell';
@@ -174,7 +173,7 @@ export function SplitTab({
     base: {title: 'База силовых', onBack: () => go('calculations')},
     breakdown: {title: 'Разбор', onBack: () => go('calculations')},
   };
-  const cfg = headerConfig[view];
+  void headerConfig;
 
   const activeCalculationModal = modal?.kind === 'calculation' ? modal : null;
   const calculation = activeCalculationModal?.calcId
@@ -218,7 +217,37 @@ export function SplitTab({
   return (
     <div className="split-tab">
       <div className="split-tab__glow" aria-hidden="true" />
-      <TrainingPageHeader title={cfg.title} onBack={cfg.onBack} />
+      <div className="split-view-switch-wrap">
+        <div className="split-view-switch" role="group" aria-label="Разделы тренировки">
+          <button
+            type="button"
+            className={`split-view-switch__btn${view === 'calculations' ? ' is-active' : ''}`}
+            aria-pressed={view === 'calculations'}
+            onClick={() => go('calculations')}>
+            Расчёты
+          </button>
+          <button
+            type="button"
+            className={`split-view-switch__btn${view === 'base' ? ' is-active' : ''}`}
+            aria-pressed={view === 'base'}
+            onClick={() => go('base')}>
+            База силовых
+          </button>
+          <button
+            type="button"
+            className={`split-view-switch__btn${view === 'breakdown' ? ' is-active' : ''}`}
+            aria-pressed={view === 'breakdown'}
+            onClick={() => go('breakdown')}>
+            Калькулятор
+          </button>
+          <button
+            type="button"
+            className="split-view-switch__btn"
+            onClick={openConstructorModal}>
+            Конструктор
+          </button>
+        </div>
+      </div>
 
       <div key={view} className="training-page-view training-page-view--forward">
         <Suspense fallback={<TabPanelFallback tab="split" />}>
