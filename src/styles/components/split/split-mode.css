@@ -84,3 +84,37 @@
   border: var(--border-width) solid var(--border);
   border-radius: var(--radius-md);
 }
+
+/* Unified premium input style for training tab (Theory-style). */
+.split-tab .pi-label {
+  color: var(--ta-text-muted, #99a1ad);
+}
+.split-tab .pi-label--focused {
+  color: var(--ta-calc-accent, var(--ta-sec-01, #ffb020));
+}
+.split-tab .pi-label--error {
+  color: var(--ta-calc-error, #ff3b30);
+}
+.split-tab .pi-wrapper {
+  background: var(--ta-calc-surface, var(--ta-surface, #151a22));
+  border-color: var(--ta-calc-border, var(--ta-border, rgba(148,163,184,0.14)));
+}
+.split-tab .pi-wrapper:hover {
+  border-color: var(--ta-border-strong, rgba(148,163,184,0.28));
+}
+.split-tab .pi-wrapper--focused {
+  border-color: var(--ta-calc-accent, var(--ta-sec-01, #ffb020));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ta-calc-accent, var(--ta-sec-01, #ffb020)) 28%, transparent);
+}
+.split-tab .pi-wrapper--focused .pi-input {
+  font-weight: 600;
+  transform: scale(1.02);
+  transform-origin: left center;
+}
+.split-tab .pi-wrapper--error {
+  border-color: var(--ta-calc-error, #ff3b30);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ta-calc-error, #ff3b30) 22%, transparent);
+}
+.split-tab .pi-input {
+  color: var(--ta-text, #f3efe6);
+}
