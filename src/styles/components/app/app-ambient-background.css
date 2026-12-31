@@ -3,43 +3,43 @@
 /* Page canvas when logged in — dark: #0a0a0b; light: Apple cool gray */
 html:has(.app-shell),
 html:has(.app-ambient-bg):not(:has(.auth-screen)) {
-  background: #000000;
+  background: var(--app-ambient-canvas, var(--bg-grouped, #f2f2f7));
 }
 
 html:has(.app-shell) body,
 html:has(.app-ambient-bg):not(:has(.auth-screen)) body {
-  background: #000000;
+  background: var(--app-ambient-canvas, var(--bg-grouped, #f2f2f7));
 }
 
 #root:has(.app-shell),
 #root:has(.app-ambient-bg):not(:has(.auth-screen)) {
-  background: #000000;
+  background: var(--app-ambient-canvas, var(--bg-grouped, #f2f2f7));
 }
 
 html[data-theme='light']:has(.app-shell),
 html[data-theme='light']:has(.app-ambient-bg):not(:has(.auth-screen)) {
-  background: #000000;
+  background: var(--app-ambient-canvas, var(--bg-grouped, #f2f2f7));
 }
 
 html[data-theme='light']:has(.app-shell) body,
 html[data-theme='light']:has(.app-ambient-bg):not(:has(.auth-screen)) body {
-  background: #000000;
+  background: var(--app-ambient-canvas, var(--bg-grouped, #f2f2f7));
 }
 
 html[data-theme='light'] #root:has(.app-shell),
 html[data-theme='light'] #root:has(.app-ambient-bg):not(:has(.auth-screen)) {
-  background: #000000;
+  background: var(--app-ambient-canvas, var(--bg-grouped, #f2f2f7));
 }
 
 .app-ambient-bg {
-  --app-ambient-bg: #000000;
-  --app-ambient-grain-opacity: 0.03;
+  --app-ambient-bg: var(--app-ambient-canvas, var(--bg-grouped, #f2f2f7));
+  --app-ambient-grain-opacity: 0;
   --app-ambient-grain-blend: soft-light;
-  --app-ambient-mesh-opacity: 0.35;
+  --app-ambient-mesh-opacity: 0.25;
   --app-ambient-vignette: radial-gradient(
-    ellipse 125% 105% at 50% 40%,
-    transparent 32%,
-    rgba(0, 0, 0, 0.52) 100%
+    ellipse 120% 100% at 50% 45%,
+    transparent 72%,
+    rgba(0, 0, 0, 0.04) 100%
   );
   position: fixed;
   inset: 0;
@@ -49,10 +49,10 @@ html[data-theme='light'] #root:has(.app-ambient-bg):not(:has(.auth-screen)) {
 }
 
 html[data-theme='light'] .app-ambient-bg {
-  --app-ambient-bg: #000000;
-  --app-ambient-grain-opacity: 0.03;
+  --app-ambient-bg: var(--app-ambient-canvas, var(--bg-grouped, #f2f2f7));
+  --app-ambient-grain-opacity: 0;
   --app-ambient-grain-blend: soft-light;
-  --app-ambient-mesh-opacity: 0.35;
+  --app-ambient-mesh-opacity: 0.25;
   --app-ambient-vignette: radial-gradient(
     ellipse 120% 100% at 50% 45%,
     transparent 72%,
