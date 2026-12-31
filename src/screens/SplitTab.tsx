@@ -1,4 +1,4 @@
-import {lazy, Suspense, useCallback, useEffect, useMemo} from 'react';
+import {lazy, Suspense, useCallback, useEffect, useMemo, useState} from 'react';
 import {useURLState, navigateSearch} from '../hooks/useURLState';
 import {TabPanelFallback} from '../components/app/TabPanelFallback';
 import '../styles/tabs/split-tab.css';
@@ -96,11 +96,15 @@ export function SplitTab({
     if (missingCalcParam) navigateSearch({calc: null});
   }, [missingCalcParam]);
 
-  useEffect(() => {
-    window.scrollTo({top: 0, behavior: 'instant' as ScrollBehavior});
-  }, [view]);
+  // Не сбрасываем позицию прокрутки при смене подвкладки — пользователь
+  // остаётся на том же месте страницы.
 
+  const [direction, setDirection] = useState<'forward' | 'back'>('forward');
   const go = (next: SplitView) => {
+    const order: SplitView[] = ['calculations', 'breakdown'];
+    const prevIdx = order.indexOf(view);
+    const nextIdx = order.indexOf(next);
+    setDirection(nextIdx >= prevIdx ? 'forward' : 'back');
     navigateSearch({view: next});
   };
 
@@ -111,11 +115,26 @@ export function SplitTab({
     window.history.replaceState({...base, splitModal: true}, '', window.location.href);
   }, []);
 
+  const standardSplit = useMemo(() => resolveStandardSplit(userData), [userData]);
+
   const openCalculationModal = useCallback(
     (calcId: string | null) => {
+      // Стандартный расчёт без введённых упражнений: отправляем в калькулятор.
+      if (calcId === null) {
+        const required = [
+          'bench', 'legPress', 'legExt', 'curl', 'lateralRaise',
+          'squat', 'dbPress', 'pullUp', 'ohp', 'row', 'gluteBridge', 'legCurl',
+        ];
+        const have = new Set((standardSplit.oneRMs ?? []).map(e => e.exerciseKey));
+        const missing = required.some(key => !have.has(key));
+        if (missing) {
+          go('breakdown');
+          return;
+        }
+      }
       pushModal({calc: calcId ?? STANDARD_CALC_PARAM, modal: null});
     },
-    [pushModal],
+    [pushModal, standardSplit],
   );
 
   const openConstructorModal = useCallback(() => {
@@ -177,8 +196,6 @@ export function SplitTab({
   const calculation = activeCalculationModal?.calcId
     ? (calculations.find(entry => entry.id === activeCalculationModal.calcId) ?? null)
     : null;
-  const standardSplit = useMemo(() => resolveStandardSplit(userData), [userData]);
-
   const calculationModal = activeCalculationModal ? (
     <SplitCalculationModal
       calculation={activeCalculationModal.calcId ? calculation : null}
@@ -215,11 +232,7 @@ export function SplitTab({
   return (
     <div className="split-tab">
       <div className="split-tab__glow" aria-hidden="true" />
-      <TrainingHero onCTAClick={target => {
-        if (target === 'calculations') go('calculations');
-        else if (target === 'base') go('base');
-        else openConstructorModal();
-      }} />
+      <TrainingHero />
       <div className="split-view-switch-wrap">
         <div className="split-view-switch" role="group" aria-label="Разделы тренировки">
           <button
@@ -245,7 +258,7 @@ export function SplitTab({
         </div>
       </div>
 
-      <div key={view} className="training-page-view training-page-view--forward">
+      <div key={view} className={`training-page-view training-page-view--${direction}`}>
         <Suspense fallback={<TabPanelFallback tab="split" />}>
           {view === 'calculations' ? (
             <CalculationsPage

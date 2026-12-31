@@ -2,11 +2,7 @@ import { useEffect, useRef } from 'react'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { addPassiveScroll } from '../../lib/scroll'
 
-interface TrainingHeroProps {
-  onCTAClick?: (target: 'calculations' | 'base' | 'constructor') => void
-}
-
-export function TrainingHero({ onCTAClick }: TrainingHeroProps) {
+export function TrainingHero() {
   const heroRef = useRef<HTMLElement>(null)
   const reduced = useReducedMotion()
 
@@ -42,29 +38,13 @@ export function TrainingHero({ onCTAClick }: TrainingHeroProps) {
         <h1 id="training-hero-title" className="ta-hero-title">
           Практика
           <br />
-          <span className="ta-hero-title-accent">тренинга</span>
+          <span className="ta-hero-title-accent">тренировок</span>
         </h1>
         <p className="ta-hero-sub">
           Расчёты 1ПМ, периодизация на 8 недель, база силовых и конструктор сплита.
           Введи рабочие веса — получи личный план с прогрессией.
         </p>
 
-        <div className="ta-hero-cta">
-          <button
-            type="button"
-            className="ta-btn ta-btn-glass"
-            onClick={() => onCTAClick?.('calculations')}
-          >
-            Расчёты
-          </button>
-          <button
-            type="button"
-            className="ta-btn ta-btn-outline"
-            onClick={() => onCTAClick?.('base')}
-          >
-            База силовых →
-          </button>
-        </div>
       </div>
     </section>
   )

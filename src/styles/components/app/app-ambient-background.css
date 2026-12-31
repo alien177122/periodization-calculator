@@ -3,17 +3,17 @@
 /* Page canvas when logged in — dark: #0a0a0b; light: Apple cool gray */
 html:has(.app-shell),
 html:has(.app-ambient-bg):not(:has(.auth-screen)) {
-  background: var(--app-ambient-canvas, var(--bg-grouped, #f2f2f7));
+  background: var(--app-ambient-canvas, var(--bg, #0a0a0b));
 }
 
 html:has(.app-shell) body,
 html:has(.app-ambient-bg):not(:has(.auth-screen)) body {
-  background: var(--app-ambient-canvas, var(--bg-grouped, #f2f2f7));
+  background: var(--app-ambient-canvas, var(--bg, #0a0a0b));
 }
 
 #root:has(.app-shell),
 #root:has(.app-ambient-bg):not(:has(.auth-screen)) {
-  background: var(--app-ambient-canvas, var(--bg-grouped, #f2f2f7));
+  background: var(--app-ambient-canvas, var(--bg, #0a0a0b));
 }
 
 html[data-theme='light']:has(.app-shell),
@@ -32,7 +32,7 @@ html[data-theme='light'] #root:has(.app-ambient-bg):not(:has(.auth-screen)) {
 }
 
 .app-ambient-bg {
-  --app-ambient-bg: var(--app-ambient-canvas, var(--bg-grouped, #f2f2f7));
+  --app-ambient-bg: var(--app-ambient-canvas, var(--bg, #0a0a0b));
   --app-ambient-grain-opacity: 0;
   --app-ambient-grain-blend: soft-light;
   --app-ambient-mesh-opacity: 0.25;

@@ -44,8 +44,9 @@
 }
 
 .ta-view-switch__btn.is-active {
-  background: var(--ta-text);
-  color: var(--ta-surface);
+  background: var(--ta-surface-2, var(--surface-raised, #1c222c));
+  color: var(--ta-text, #f3efe6);
+  border: 1px solid var(--ta-border-strong, var(--border, rgba(148, 163, 184, 0.28)));
 }
 
 .ta-view-switch__btn:focus-visible {

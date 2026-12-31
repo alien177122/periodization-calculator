@@ -74,7 +74,7 @@ export function LearningArticlePanel({
 
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => {
-      panelRef.current?.scrollIntoView({block: 'start', behavior: reduced ? 'auto' : 'smooth'});
+      panelRef.current?.scrollIntoView({block: 'nearest', behavior: reduced ? 'auto' : 'smooth'});
       headingRef.current?.focus({preventScroll: true});
     });
     return () => window.cancelAnimationFrame(frame);

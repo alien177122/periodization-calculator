@@ -129,13 +129,13 @@
 }
 
 @keyframes training-page-in-forward {
-  from { opacity: 0; }
-  to   { opacity: 1; }
+  from { opacity: 0; transform: translate3d(40px, 0, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
 @keyframes training-page-in-back {
-  from { opacity: 0; }
-  to   { opacity: 1; }
+  from { opacity: 0; transform: translate3d(-40px, 0, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -725,10 +725,10 @@
   }
 }
 
-/* Training hero — shorter than theory hero */
+/* Training hero — compact vertical padding (user: half/third of theory hero) */
 .ta-hero--training {
+  padding: 48px 32px 48px;
   min-height: 50vh;
-  padding: 64px 32px 48px;
 }
 .split-view-switch-wrap {
   display: flex;
@@ -771,8 +771,9 @@
 }
 
 .split-view-switch__btn.is-active {
-  background: var(--ta-text, #f3efe6);
-  color: var(--ta-bg, #0a0a0b);
+  background: var(--ta-surface-2, var(--surface-raised, #1c222c));
+  color: var(--ta-text, #f3efe6);
+  border: 1px solid var(--ta-border-strong, var(--border, rgba(148, 163, 184, 0.28)));
 }
 
 .split-view-switch__btn:focus-visible {

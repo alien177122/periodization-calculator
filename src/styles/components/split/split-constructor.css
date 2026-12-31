@@ -2402,6 +2402,8 @@ html[data-theme='light'] .one-rm-display__value--empty {
    These rules only keep long RU labels wrapping on ≤430px. */
 .split-calculate-container {
   display: flex;
+  flex-direction: column;
+  gap: var(--space-3, 12px);
   justify-content: center;
   width: 100%;
   margin: var(--space-6) 0;

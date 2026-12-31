@@ -275,22 +275,22 @@
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--ta-sec-01);
+  color: var(--ta-sec-01, #ffb020);
   margin-bottom: 24px;
 }
 
 .ta-hero-title {
-  font-family: var(--ta-display-font);
+  font-family: var(--ta-display-font, var(--font-display, inherit));
   font-size: 32px;
   font-weight: 600;
   line-height: 1.02;
   letter-spacing: 0;
-  color: var(--ta-text);
+  color: var(--ta-text, #f3efe6);
   margin: 0 0 24px;
 }
 
 .ta-hero-title-accent {
-  background: linear-gradient(135deg, var(--ta-sec-01), var(--ta-sec-04));
+  background: linear-gradient(135deg, var(--ta-sec-01, #ffb020), var(--ta-sec-04, #d946ef));
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -300,7 +300,7 @@
 .ta-hero-sub {
   font-size: 32px;
   line-height: 1.6;
-  color: var(--ta-text-muted);
+  color: var(--ta-text-muted, #99a1ad);
   max-width: 640px;
   margin: 0 auto 40px;
 }
