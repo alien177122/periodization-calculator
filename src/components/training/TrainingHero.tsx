@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
-import { useReducedMotion } from '../hooks/useReducedMotion'
-import { addPassiveScroll } from '../lib/scroll'
+import { useReducedMotion } from '../../hooks/useReducedMotion'
+import { addPassiveScroll } from '../../lib/scroll'
 
 interface TrainingHeroProps {
   onCTAClick?: (target: 'calculations' | 'base' | 'constructor') => void
