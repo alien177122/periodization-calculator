@@ -736,9 +736,9 @@
 }
 
 .split-view-switch {
-  background: color-mix(in srgb, var(--ta-text, #f3efe6) 6%, transparent);
-  border: var(--border-width-hairline, 1px) solid var(--ta-border, var(--color-border-subtle));
-  border-radius: var(--ta-radius-pill, 999px);
+  background: color-mix(in srgb, var(--ta-text, #1a1a1a) 4%, transparent);
+  border: var(--border-width, 1px) solid var(--ta-border, var(--color-border-subtle));
+  border-radius: var(--ta-radius-pill, 6px);
   display: inline-grid;
   gap: 4px;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -750,14 +750,14 @@
 .split-view-switch__btn {
   background: transparent;
   border: 0;
-  border-radius: var(--ta-radius-pill, 999px);
+  border-radius: var(--ta-radius-pill, 6px);
   color: var(--ta-text-muted, var(--color-text-secondary));
   cursor: pointer;
   font-family: var(--ta-display-font, var(--font-display, inherit));
-  font-size: var(--type-14, 14px);
+  font-size: 16px;
   font-weight: 600;
-  min-height: 40px;
-  padding: 0 8px;
+  min-height: 44px;
+  padding: 0 16px;
   transition: background-color 180ms var(--ta-ease-micro, var(--ease-micro)), color 180ms var(--ta-ease-micro, var(--ease-micro));
   white-space: nowrap;
 }
