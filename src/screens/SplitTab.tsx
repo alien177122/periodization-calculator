@@ -25,9 +25,6 @@ const SplitConstructorTab = lazy(() =>
 const CalculatorTab = lazy(() =>
   import('./CalculatorTab').then(module => ({default: module.default})),
 );
-const StrengthBasePage = lazy(() =>
-  import('../components/training/hub/StrengthBasePage').then(module => ({default: module.StrengthBasePage})),
-);
 const CalculationsPage = lazy(() =>
   import('../components/training/hub/CalculationsPage').then(module => ({default: module.CalculationsPage})),
 );
@@ -38,7 +35,7 @@ type SplitView = 'base' | 'calculations' | 'breakdown';
 const STANDARD_CALC_PARAM = 'standard';
 
 function normalizeView(value: string | null): SplitView {
-  if (value === 'base' || value === 'breakdown') return value;
+  if (value === 'breakdown') return value;
   // Стартовый экран вкладки — «Расчёты» (главная страница тренировок).
   return 'calculations';
 }
@@ -234,13 +231,6 @@ export function SplitTab({
           </button>
           <button
             type="button"
-            className={`split-view-switch__btn${view === 'base' ? ' is-active' : ''}`}
-            aria-pressed={view === 'base'}
-            onClick={() => go('base')}>
-            База силовых
-          </button>
-          <button
-            type="button"
             className={`split-view-switch__btn${view === 'breakdown' ? ' is-active' : ''}`}
             aria-pressed={view === 'breakdown'}
             onClick={() => go('breakdown')}>
@@ -265,13 +255,6 @@ export function SplitTab({
               onDeleteCalculation={handleDeleteCalculation}
               onOpenCalculation={openCalculationModal}
               onOpenConstructor={openConstructorModal}
-            />
-          ) : view === 'base' ? (
-            <StrengthBasePage
-              userData={userData}
-              setUserData={setUserData}
-              token={token}
-              onSaveError={onSaveError}
             />
           ) : (
             <CalculatorTab {...calcProps} />
