@@ -385,11 +385,11 @@
   align-items: center;
   gap: 8px;
   align-self: flex-start;
-  font-size: 16px;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  padding: 6px 12px;
+  padding: 4px 8px;
   border-radius: var(--ta-radius-badge);
   background: var(--ta-sec-tint, var(--ta-sec-01-tint));
   color: var(--ta-sec, var(--ta-sec-01));
@@ -691,7 +691,7 @@
   align-self: start;
   box-sizing: border-box;
   grid-area: pill;
-  justify-self: start;
+  justify-self: center;
   line-height: 1.35;
   margin-inline: 0;
   min-height: 44px;
