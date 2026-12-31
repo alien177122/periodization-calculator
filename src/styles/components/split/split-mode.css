@@ -104,3 +104,37 @@
 .split-tab .pi-input {
   color: var(--ta-text, #f3efe6);
 }
+
+/* Unified premium input style for constructor modal (Theory-style). */
+.split-calc-modal__body .pi-label {
+  color: var(--ta-text-muted, #99a1ad);
+}
+.split-calc-modal__body .pi-label--focused {
+  color: var(--ta-calc-accent, var(--ta-sec-01, #ffb020));
+}
+.split-calc-modal__body .pi-label--error {
+  color: var(--ta-calc-error, #ff3b30);
+}
+.split-calc-modal__body .pi-wrapper {
+  background: var(--ta-calc-surface, var(--ta-surface, #f5f5f5));
+  border-color: var(--ta-calc-border, var(--ta-border, rgba(0,0,0,0.08)));
+}
+.split-calc-modal__body .pi-wrapper:hover {
+  border-color: var(--ta-border-strong, rgba(0,0,0,0.12));
+}
+.split-calc-modal__body .pi-wrapper--focused {
+  border-color: var(--ta-calc-accent, var(--ta-sec-01, #ffb020));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ta-calc-accent, var(--ta-sec-01, #ffb020)) 28%, transparent);
+}
+.split-calc-modal__body .pi-wrapper--focused .pi-input {
+  font-weight: 600;
+  transform: scale(1.02);
+  transform-origin: left center;
+}
+.split-calc-modal__body .pi-wrapper--error {
+  border-color: var(--ta-calc-error, #ff3b30);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ta-calc-error, #ff3b30) 22%, transparent);
+}
+.split-calc-modal__body .pi-input {
+  color: var(--ta-text, #1a1a1a);
+}
