@@ -19,7 +19,7 @@ export function TabNav({activeTab, onTabChange}: TabNavProps) {
   return (
     <nav className="tab-bar ta-mode-nav app-shell__nav" aria-label="Разделы приложения">
       <TabButton
-        label="Тренировка"
+        label="Практика"
         tab="split"
         activeTab={activeTab}
         onTabChange={onTabChange}

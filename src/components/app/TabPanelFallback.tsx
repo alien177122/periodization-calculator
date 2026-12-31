@@ -2,7 +2,7 @@ import type {AppTab} from './tabs';
 
 const TAB_LABELS: Record<AppTab, string> = {
   theory: 'Теория',
-  split: 'Тренировка',
+  split: 'Практика',
 };
 
 interface TabPanelFallbackProps {
