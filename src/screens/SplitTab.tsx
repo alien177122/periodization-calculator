@@ -7,6 +7,7 @@ import '../styles/components/training/split-calc-modal.css';
 import type {CustomSplit, ProgramSettings, UserData} from '../types';
 import type {CalculatorTabProps} from './CalculatorTab';
 import {saveUser} from '../utils/api';
+import {TrainingHero} from '../components/training/TrainingHero';
 import {SplitCalculationModal} from '../components/training/SplitCalculationModal';
 import {SplitModalShell} from '../components/training/SplitModalShell';
 import {
@@ -217,6 +218,11 @@ export function SplitTab({
   return (
     <div className="split-tab">
       <div className="split-tab__glow" aria-hidden="true" />
+      <TrainingHero onCTAClick={target => {
+        if (target === 'calculations') go('calculations');
+        else if (target === 'base') go('base');
+        else openConstructorModal();
+      }} />
       <div className="split-view-switch-wrap">
         <div className="split-view-switch" role="group" aria-label="Разделы тренировки">
           <button

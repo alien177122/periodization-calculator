@@ -725,7 +725,11 @@
   }
 }
 
-/* View switch for training tab (Theory-style segmented control). */
+/* Training hero — shorter than theory hero */
+.ta-hero--training {
+  min-height: 50vh;
+  padding: 64px 32px 48px;
+}
 .split-view-switch-wrap {
   display: flex;
   justify-content: center;
