@@ -12,7 +12,7 @@ interface ExerciseDossierProps {
 export function ExerciseDossier({selectedExercise}: ExerciseDossierProps) {
   return (
     <div className="pv-dossier">
-      <MuscleMap selectedExercise={selectedExercise} />
+      <MuscleMap key={selectedExercise ?? 'all'} selectedExercise={selectedExercise} />
     </div>
   );
 }

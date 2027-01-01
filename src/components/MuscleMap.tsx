@@ -1,4 +1,4 @@
-import {useEffect, useMemo, useState} from 'react';
+import {useMemo, useState} from 'react';
 import type {SVGProps} from 'react';
 import {MUSCLE_META, MUSCLE_ORDER} from '@training/shared/data/muscles';
 import {
@@ -131,24 +131,20 @@ export function MuscleMap({selectedExercise}: {selectedExercise?: string}) {
   const [manualId, setManualId] = useState<string | null>(null);
   const [compareId, setCompareId] = useState<string | null>(null);
 
-  // Выбор упражнения в форме калькулятора сбрасывает ручной выбор карты.
-  useEffect(() => {
-    setManualId(null);
-    setCompareId(null);
-  }, [selectedExercise]);
-
   // Ручной выбор чипа важнее привязки к форме; пока пользователь не выбрал чип,
-  // карта следует за selectedExercise.
+  // карта следует за selectedExercise. Сброс ручного выбора при смене упражнения
+  // формы выполняется через key в ExerciseDossier (полный remount).
   const activeId =
     manualId && exercises.some(e => e.id === manualId)
       ? manualId
       : (mappedId ?? exercises[0]?.id ?? '');
   const active = useMemo(() => exercises.find(e => e.id === activeId) ?? exercises[0], [exercises, activeId]);
 
-  // Сравнение не может сравнивать упражнение с самим собой после смены active.
-  useEffect(() => {
-    if (compareId && compareId === activeId) setCompareId(null);
-  }, [activeId, compareId]);
+  const selectManual = (id: string) => {
+    setManualId(id);
+    // Нельзя сравнивать упражнение с самим собой после переключения чипа.
+    setCompareId(current => (current === id ? null : current));
+  };
 
   if (!active) return null;
 
@@ -170,16 +166,16 @@ export function MuscleMap({selectedExercise}: {selectedExercise?: string}) {
             aria-label={`Показать карту стимула: ${ex.name}`}
             tabIndex={ex.id === active.id ? 0 : -1}
             className={`pv-mmap__chip${ex.id === active.id ? ' pv-mmap__chip--on' : ''}`}
-            onClick={() => setManualId(ex.id)}
+            onClick={() => selectManual(ex.id)}
             onKeyDown={event => {
               if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
                 event.preventDefault();
                 const next = exercises[(index + 1) % exercises.length];
-                if (next) setManualId(next.id);
+                if (next) selectManual(next.id);
               } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
                 event.preventDefault();
                 const prev = exercises[(index - 1 + exercises.length) % exercises.length];
-                if (prev) setManualId(prev.id);
+                if (prev) selectManual(prev.id);
               }
             }}>
             {ex.name}
