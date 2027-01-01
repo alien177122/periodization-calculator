@@ -95,6 +95,10 @@ export default function CalculatorTab({
   }, [token, userData.exercises.length, pendingLockedResult, activeResult?.exerciseKey]);
 
   const showResult = activeResult && !pendingLockedResult;
+  const hasHistory = history.length > 0;
+  const historyNum = '04';
+  const volumeNum = hasHistory ? '05' : '04';
+  const dossierNum = hasHistory ? '06' : '05';
 
   return (
     <div className="ta-shell">
@@ -192,7 +196,7 @@ export default function CalculatorTab({
         ) : null}
 
         {history.length > 0 ? (
-          <SectionBlock num="05" title="История расчётов" variant="apple">
+          <SectionBlock num={historyNum} title="История расчётов" variant="apple">
             <ul className="ta-calc-history-list">
               {history.map(item => {
                 const ex = EXERCISES[item.exerciseKey];
@@ -210,11 +214,11 @@ export default function CalculatorTab({
           </SectionBlock>
         ) : null}
 
-        <SectionBlock num="04" title="Распределение объёма" variant="apple">
+        <SectionBlock num={volumeNum} title="Распределение объёма" variant="apple">
           <VolumeDonut />
         </SectionBlock>
 
-        <SectionBlock num="05" title="Карта стимула по мышцам" variant="apple">
+        <SectionBlock num={dossierNum} title="Карта стимула по мышцам" variant="apple">
           <ExerciseDossier selectedExercise={selectedExercise} />
         </SectionBlock>
       </div>

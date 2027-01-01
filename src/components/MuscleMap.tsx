@@ -1,4 +1,4 @@
-import {useMemo, useState} from 'react';
+import {useEffect, useMemo, useState} from 'react';
 import type {SVGProps} from 'react';
 import {MUSCLE_META, MUSCLE_ORDER} from '@training/shared/data/muscles';
 import {
@@ -127,12 +127,28 @@ const CALC_TO_MUSCLE: Record<string, string> = {
 export function MuscleMap({selectedExercise}: {selectedExercise?: string}) {
   const exercises = MUSCLE_MAPS.exercises;
   const mapped = selectedExercise ? CALC_TO_MUSCLE[selectedExercise] : undefined;
-  const [internalId, setInternalId] = useState(exercises[0]?.id ?? '');
+  const mappedId = mapped && exercises.some(e => e.id === mapped) ? mapped : undefined;
+  const [manualId, setManualId] = useState<string | null>(null);
   const [compareId, setCompareId] = useState<string | null>(null);
-  // selectedExercise takes precedence; otherwise keep the user's manual pick
+
+  // Выбор упражнения в форме калькулятора сбрасывает ручной выбор карты.
+  useEffect(() => {
+    setManualId(null);
+    setCompareId(null);
+  }, [selectedExercise]);
+
+  // Ручной выбор чипа важнее привязки к форме; пока пользователь не выбрал чип,
+  // карта следует за selectedExercise.
   const activeId =
-    mapped && exercises.some(e => e.id === mapped) ? mapped : internalId;
+    manualId && exercises.some(e => e.id === manualId)
+      ? manualId
+      : (mappedId ?? exercises[0]?.id ?? '');
   const active = useMemo(() => exercises.find(e => e.id === activeId) ?? exercises[0], [exercises, activeId]);
+
+  // Сравнение не может сравнивать упражнение с самим собой после смены active.
+  useEffect(() => {
+    if (compareId && compareId === activeId) setCompareId(null);
+  }, [activeId, compareId]);
 
   if (!active) return null;
 
@@ -154,16 +170,16 @@ export function MuscleMap({selectedExercise}: {selectedExercise?: string}) {
             aria-label={`Показать карту стимула: ${ex.name}`}
             tabIndex={ex.id === active.id ? 0 : -1}
             className={`pv-mmap__chip${ex.id === active.id ? ' pv-mmap__chip--on' : ''}`}
-            onClick={() => setInternalId(ex.id)}
+            onClick={() => setManualId(ex.id)}
             onKeyDown={event => {
               if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
                 event.preventDefault();
                 const next = exercises[(index + 1) % exercises.length];
-                if (next) setInternalId(next.id);
+                if (next) setManualId(next.id);
               } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
                 event.preventDefault();
                 const prev = exercises[(index - 1 + exercises.length) % exercises.length];
-                if (prev) setInternalId(prev.id);
+                if (prev) setManualId(prev.id);
               }
             }}>
             {ex.name}
@@ -246,24 +262,39 @@ export function MuscleMap({selectedExercise}: {selectedExercise?: string}) {
         return (
           <div className="pv-mmap__compare-block" aria-label={`Сравнение ${active.name} и ${other.name}`}>
             <h5 className="pv-mmap__compare-title">{active.name} vs {other.name}</h5>
-            <div className="pv-bars">
+            <div className="pv-cmp-legend" aria-hidden="true">
+              <span className="pv-cmp-legend__item">
+                <i className="pv-cmp-legend__dot pv-cmp-legend__dot--a" />
+                {active.name}
+              </span>
+              <span className="pv-cmp-legend__item">
+                <i className="pv-cmp-legend__dot pv-cmp-legend__dot--b" />
+                {other.name}
+              </span>
+            </div>
+            <div className="pv-cmp">
               {muscles.map(id => {
                 const a = active.stimulus[id] ?? 0;
                 const b = other.stimulus[id] ?? 0;
                 const meta = (MUSCLE_META as Record<string, {label: string; color: string}>)[id];
                 const label = (MUSCLE_EXTRA_LABELS as Record<string, string>)[id] ?? meta?.label ?? id;
                 return (
-                  <div key={id} className="pv-bars__row pv-bars__row--compare">
-                    <span className="pv-bars__label">{label}</span>
-                    <span className="pv-bars__track">
-                      <span className="pv-bars__fill" style={{width: `${Math.max(a, 2)}%`, background: meta?.color ?? 'var(--ta-sec-01)', opacity: 0.9}} />
-                    </span>
-                    <span className="pv-bars__value">{a} / {b}</span>
+                  <div key={id} className="pv-cmp__row">
+                    <div className="pv-cmp__head">
+                      <span className="pv-cmp__label">{label}</span>
+                      <span className="pv-cmp__values">{a} / {b}</span>
+                    </div>
+                    <div className="pv-cmp__track" aria-hidden="true">
+                      <span className="pv-cmp__fill pv-cmp__fill--a" style={{width: `${Math.max(a, 2)}%`, background: meta?.color ?? 'var(--ta-sec-01)'}} />
+                    </div>
+                    <div className="pv-cmp__track" aria-hidden="true">
+                      <span className="pv-cmp__fill pv-cmp__fill--b" style={{width: `${Math.max(b, 2)}%`}} />
+                    </div>
                   </div>
                 );
               })}
             </div>
-            <p className="pv-mmap__compare-hint">Значения: {active.name} / {other.name} (0–100).</p>
+            <p className="pv-mmap__compare-hint">Первая полоса — {active.name}, вторая — {other.name}; значения 0–100.</p>
           </div>
         );
       })()}
